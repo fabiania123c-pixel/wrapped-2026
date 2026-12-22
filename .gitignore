@@ -1,0 +1,5 @@
+# Nunca subir datos personales al repositorio
+salida/
+*.xlsx
+*.csv
+.env
