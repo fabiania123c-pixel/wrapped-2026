@@ -138,6 +138,14 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .s8{background:var(--b);justify-content:space-between;overflow:hidden}
 .s8 .big,.sreg .big{font-size:13cqw;white-space:nowrap}
 .duo{display:flex;justify-content:center;align-items:center;gap:6cqw}
+.names{display:flex;flex-wrap:wrap;gap:2cqw}
+.duo.tri{flex-wrap:nowrap;gap:4cqw}.duo.tri .av{width:22cqw;height:22cqw;font-size:9cqw}
+.names span{display:inline-flex;align-items:center;gap:1.8cqw;background:#fff;color:var(--d);border-radius:99px;padding:1.6cqw 3.2cqw 1.6cqw 2cqw;font-weight:700;font-size:max(12px,3.4cqw);opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s}
+.in .names span{opacity:1;transform:none}.names .flag{width:5.6cqw;height:auto;border-radius:2px}.names .mas{background:rgba(255,255,255,.2);color:#fff;padding-left:3.2cqw}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.chips div{display:flex;flex-direction:column;align-items:center;gap:1cqw;padding:2.6cqw 1cqw;border-radius:3cqw;background:rgba(255,255,255,.1);opacity:.45;transform:translateY(10px);transition:opacity .5s,transform .5s,background .5s}
+.in .chips div{transform:none}.in .chips div.on{opacity:1;background:#fff;color:var(--d)}
+.chips .flag{width:8cqw;height:auto;border-radius:2px}.chips b{font-size:max(11px,3cqw);font-weight:800}.chips small{font:900 6cqw/1 "Big Shoulders Display",sans-serif}
 .av{width:30cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font:900 12cqw/1 "Big Shoulders Display",sans-serif;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.5,.4,1) .4s}
 .in .av{transform:scale(1)}
 .pp{display:flex;flex-direction:column;align-items:center;gap:2.4cqw;text-align:center}
@@ -425,13 +433,14 @@ function secEstilo(){const C=D.compras,{L,V}=lv(C);
   return `<section class="sec s7" data-ink="light" data-lvl="3"><p class="k rv">Local vs. visitante</p>
 <div class="board rv d1"><div class="${L>=V?'w':''}"><span>LOCAL</span><b data-count="${L}">0</b><small>en tienda</small></div><i>–</i><div class="${V>L?'w':''}"><span>VISITANTE</span><b data-count="${V}">0</b><small>online</small></div></div>
 <p class="sub rv d2" style="max-width:86%">${msg}</p>${card}</section>`}
-function secCumple(){const Cu=D.cumple,g=Cu.gemelos;
-  const who=Cu.n===1?`<b>${E(g[0])}</b>`:Cu.n===2?`<b>${E(g[0])}</b> y <b>${E(g[1])}</b>`:`<b>${E(g[0])}</b>, <b>${E(g[1])}</b> y ${Cu.n-2} ${Cu.n-2===1?'compañero':'compañeros'} más`;
-  const av=[[Cu.ini_yo,D.nombre,'#fff','var(--m)']].concat(g.slice(0,2).map((n,k)=>[Cu.ini[k],n,k?'var(--sky)':'var(--d)',k?'var(--d)':'#fff']));
+function secCumple(){const Cu=D.cumple,rg=regData(),fecha=Cu?Cu.fecha:rg.R.fecha;
+  const av=Cu?[[Cu.ini_yo,D.nombre,'#fff','var(--m)']].concat(Cu.gemelos.slice(0,2).map((n,k)=>[Cu.ini[k],n,k?'var(--sky)':'var(--d)',k?'var(--d)':'#fff'])):[];
+  const nm=regNames(),own=Cu?Cu.n:0,extra=rg?Math.max(0,rg.tot-own-nm.length):0;
+  const chips=nm.length?`<p class="k rv d2" style="margin:0 0 2.4cqw">${av.length?'Y en el resto del grupo:':'En el grupo, ese día también cumplen:'}</p><div class="names">${nm.map(([n,p],k)=>`<span style="transition-delay:${.9+k*.12}s">${flagSVG(p)}${E(n)}</span>`).join('')}${extra?`<span class="mas" style="transition-delay:${.9+nm.length*.12}s">+${extra} más</span>`:''}</div>`:'';
   return `<section class="sec s8" data-ink="light" data-lvl="4"><div class="conf">${Array.from({length:30},()=>`<i style="left:${rnd()*100}%;background:${rnd()>.5?'#fff':'#8cc0ff'};animation-duration:${3+rnd()*3}s;animation-delay:${-rnd()*5}s"></i>`).join('')}</div>
-<div><p class="k rv">Dato curioso</p><p class="disp big rv d1">${U(Cu.fecha)}</p><p class="sub rv d1" style="font-weight:600">Tu cumpleaños no es solo tuyo.</p></div>
-<div class="duo">${av.map(([i,n,bg,fg],k)=>`<div class="pp"><div class="av" style="background:${bg};color:${fg};transition-delay:${.4+k*.3}s">${E(i)}</div><b>${E(n)}</b></div>`).join('')}</div>
-<p class="sub rv d3" style="font-weight:600">Lo compartes con ${who} de ${E(D.empresa)}. Ya tienen con quién celebrar.</p></section>`}
+<div><p class="k rv">Tu cumpleaños no es solo tuyo</p><p class="disp big rv d1">${U(fecha)}</p></div>
+${av.length?`<div class="duo${av.length>2?' tri':''}">${av.map(([i,n,bg,fg],k)=>`<div class="pp"><div class="av" style="background:${bg};color:${fg};transition-delay:${.4+k*.3}s">${E(i)}</div><b>${E(av.length>2?n.split(' ')[0]:n)}</b></div>`).join('')}</div>`:''}
+<div>${chips}<p class="sub rv d3" style="font-weight:600;margin-top:4cqw">${cumTxt()}</p></div></section>`}
 const ARQ={nomada:['NÓMADA','Nómada',C=>[`${C.arquetipo.n_tiendas} tiendas`,`${C.n_marcas} marcas`,'Siempre en ruta'],(C,p)=>`Recorriste ${C.arquetipo.n_tiendas} tiendas distintas en el año. Solo el <b>${p}% del equipo</b> tiene tu espíritu.`],
  explorador:['EXPLORADOR','Explorador',C=>[`${C.n_marcas} marcas`,TIE(C),'Curioso'],(C,p)=>`Probaste ${C.n_marcas} marcas del grupo. Solo el <b>${p}% del equipo</b> explora como tú.`],
  fiel:['FIEL','Fiel',C=>[`${Math.round(C.arquetipo.n_top/C.n*100)}% ${C.arquetipo.marca_top}`,`${C.arquetipo.n_top} de ${C.n}`,'Fiel a la casa'],(C,p)=>`${C.arquetipo.n_top} de tus ${C.n} compras fueron en ${E(C.arquetipo.marca_top)}. Cuando encuentras tu casa, no la cambias.`],
@@ -441,6 +450,16 @@ function secArq(){const C=D.compras,A=ARQ[C.arquetipo.tipo];let rg='';for(let k=
   return `<section class="sec s9" data-ink="light" data-lvl="4"><svg class="rings" viewBox="0 0 200 200" aria-hidden="true">${rg}</svg><p class="k rv">Tu arquetipo de la temporada</p>
 <p class="disp rv d1 pulse">${A[0]}</p><div><div class="tags rv d2">${A[2](C).map(t=>`<span>${E(t)}</span>`).join('')}</div><p class="sub rv d3" style="margin-top:4cqw">${A[3](C,C.arquetipo.pct)}</p></div></section>`}
 const PAISES=[['Ecuador','🇪🇨'],['Perú','🇵🇪'],['Chile','🇨🇱'],['Bolivia','🇧🇴']];
+const FLAGS={Ecuador:[['h','#FFD100',0,.5],['h','#0072CE',.5,.25],['h','#EF3340',.75,.25],['c','#7a4a1f']],Perú:[['v','#D91023',0,1/3],['v','#fff',1/3,1/3],['v','#D91023',2/3,1/3]],
+ Chile:[['h','#fff',0,.5],['h','#D52B1E',.5,.5],['r','#0039A6'],['s','#fff']],Bolivia:[['h','#D52B1E',0,1/3],['h','#F9E300',1/3,1/3],['h','#007934',2/3,1/3]]};
+function flagSVG(p){const W=30,H=20;return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="flag" aria-label="${E(p)}">${(FLAGS[p]||[]).map(([t,c,a,b])=>t==='h'?`<rect x="0" y="${a*H}" width="${W}" height="${b*H+.3}" fill="${c}"/>`:t==='v'?`<rect x="${a*W}" y="0" width="${b*W+.3}" height="${H}" fill="${c}"/>`:t==='r'?`<rect x="0" y="0" width="${H/2}" height="${H/2}" fill="${c}"/>`:t==='s'?`<circle cx="${H/4}" cy="${H/4}" r="1.8" fill="${c}"/>`:`<circle cx="${W/2}" cy="${H/2}" r="2.6" fill="${c}"/>`).join('')}<rect x=".5" y=".5" width="${W-1}" height="${H-1}" fill="none" stroke="rgba(0,0,0,.18)"/></svg>`}
+function drawFlag(x,p,X,Y,W,H){(FLAGS[p]||[]).forEach(([t,c,a,b])=>{x.fillStyle=c;if(t==='h')x.fillRect(X,Y+a*H,W,b*H+.5);else if(t==='v')x.fillRect(X+a*W,Y,b*W+.5,H);else if(t==='r')x.fillRect(X,Y,H/2,H/2);else if(t==='s'){x.beginPath();x.arc(X+H/4,Y+H/4,H*.09,0,7);x.fill()}else{x.beginPath();x.arc(X+W/2,Y+H/2,H*.13,0,7);x.fill()}})}
+function regNames(){const rg=regData();return rg&&rg.R.nombres?rg.R.nombres:[]}
+function cumTxt(){const Cu=D.cumple,rg=regData(),own=Cu?Cu.n:0,otros=rg?Math.max(0,rg.tot-own):0;
+  let t;if(Cu){const g=Cu.gemelos;const who=Cu.n===1?`<b>${E(g[0])}</b>`:Cu.n===2?`<b>${E(g[0])}</b> y <b>${E(g[1])}</b>`:`<b>${E(g[0])}</b>, <b>${E(g[1])}</b> y ${Cu.n-2} ${Cu.n-2===1?'compañero':'compañeros'} más`;
+    t=`Lo compartes con ${who} de ${E(D.empresa)}`+(otros?` y con <b>${otros} ${otros===1?'persona':'personas'} más</b> del grupo`:'')}
+  else t=`Lo compartes con <b>${otros} ${otros===1?'persona':'personas'}</b> del grupo`;
+  return t+'. Ya tienen con quién celebrar.'}
 function colItems(){const K=D.colectivo,it=[];if(K.horas>0)it.push([K.horas,'horas de formación entre todos']);if(K.compras>0)it.push([K.compras,'compras con el código del equipo']);if(K.productos>0)it.push([K.productos,'productos desde nike.cl entre todos']);if(K.gc>=K.personas/2)it.push([K.gc,'Game Changers entregados entre compañeros']);if(it.length<2)it.unshift([K.personas,'compañeros en el mismo equipo']);return it}
 function eqData(){const Q=D.equipo;if(!Q||Q.total<5)return null;const ref=Q.despues>=Q.antes;return {Q,ref,n:ref?Q.despues:Q.antes}}
 function secEquipo(){const e=eqData();const {Q,ref,n}=e;const N=Math.min(Q.total,96),me=Math.min(N-1,Math.round(Q.antes/Math.max(1,Q.total-1)*(N-1)));
@@ -477,15 +496,13 @@ function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"
 function build(){
   NAME=D.camiseta;NUM=D.camiseta_num||'26';STRIPES=D.rayas||3;TEN.share=TEN.share||[fmt(D.ingreso?D.ingreso.dias:365),'días en la cancha'];
   const S=[secIntro(),secQuestion()];
-  if(eqData())S.push(secEquipo());
   if(D.formacion)S.push(secForm());
   if(D.gc)S.push(secGC());
   const C=D.compras;
   if(C){S.push(secCompras(),secMarca());if(C.topfan)S.push(secTopfan());if(C.tienda)S.push(secTienda());S.push(secEstilo())}
   else if(D.online_solo)S.push(secOnline(),secVisita());
   else if(D.colectivo&&D.colectivo.compradores)S.push(secSinCompras());
-  if(D.cumple)S.push(secCumple());
-  if(regData())S.push(secRegion());
+  if(D.cumple||regData())S.push(secCumple());
   if(C&&C.arquetipo)S.push(secArq());
   S.push(secCol());
   if(selData())S.push(secSeleccion());
@@ -708,9 +725,9 @@ function safeD(){const rx=FORBID[TH.themeOf(D.empresa)];if(!rx||!D.compras)retur
   if(C.tienda){if(bad(C.tienda.nombre))delete C.tienda;else C.tienda.otras=C.tienda.otras.filter(t=>!bad(t))}
   if(C.arquetipo&&C.arquetipo.tipo==='fiel'&&bad(C.arquetipo.marca_top))delete C.arquetipo;
   return S}
-const VIDKEYS=['intro','ing','form','gc','compras','sincompras','online','region','marca','arq','kit'];
+const VIDKEYS=['intro','ing','form','gc','compras','sincompras','online','cumple','marca','arq','kit'];
 const SECMAP={seq:'equipo',sreg:'region',ssel:'seleccion',son:'online',svis:'visita',snc:'sincompras',s0:'intro',s1:'ing',s2:'form',s3:'gc',s4:'compras',s5:'marca',tf:'tf',s6:'tienda',s7:'estilo',s8:'cumple',s9:'arq',s10:'col',s12:'kit'};
-const DURS={online:4.2,region:4.6,sincompras:4.6,intro:3.2,ing:4.2,form:4.6,gc:3.8,compras:4.2,marca:3.8,arq:4.4,kit:4.6};
+const DURS={online:4.2,cumple:4.6,sincompras:4.6,intro:3.2,ing:4.2,form:4.6,gc:3.8,compras:4.2,marca:3.8,arq:4.4,kit:4.6};
 function slideFor(sec){const key=['seq','sreg','ssel','son','svis'].find(c=>sec.classList.contains(c))||[...sec.classList].find(c=>SECMAP[c]);if(!key)return null;const f=SECMAP[key];
   if(f==='ing'){if(!TEN.done&&D.ingreso)return null;return {f,v:TEN.vid||{k:'Este año',big:['TEMPORADA','2026'],n:365,l:'días con la camiseta de Marathon'}}}
   const SC=safeD().compras;
@@ -841,13 +858,17 @@ function makeDrawer(x,K,PH){
     tiles(y,PAISES.map(([p,f])=>({f,t:count(R.tam[p]||0,.5),s:p,on:true,me:p===D.pais})),'sel');
     dy=rv(.9);rich(`Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${D.pais} ${fl}`,7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
 
-  cumple(){const Cu=D.cumple,g=Cu.gemelos;x.fillStyle=COL.b;x.fillRect(0,0,390,PH);
+  cumple(){const Cu=D.cumple,rg=regData(),fecha=Cu?Cu.fecha:rg.R.fecha;x.fillStyle=COL.b;x.fillRect(0,0,390,PH);
     for(let i=0;i<30;i++){const sd=Math.sin(i*99.13)*.5+.5,sd2=Math.sin(i*41.7)*.5+.5,dur=3+sd2*3,ph=((LT+sd*5)/dur)%1;x.fillStyle=sd>.5?'#fff':COL.sky;x.save();x.translate(390*Math.abs(Math.sin(i*12.9898)),-PH*.06+ph*PH*1.12);x.rotate(ph*12+i);x.fillRect(-U,-2*U,2*U,4*U);x.restore()}
-    let y=k('Dato curioso',66,'#fff');let dy=rv(.2);y=disp([strip(Cu.fecha).toUpperCase()],7*U,y+dy,17*U,'#fff')-dy;x.globalAlpha=1;y=k('Tu cumpleaños no es solo tuyo.',y,'#fff',.2);
-    const av=[[Cu.ini_yo,D.nombre,'#fff',COL.m]].concat(g.slice(0,2).map((n,i)=>[Cu.ini[i],n,i?COL.sky:COL.d,i?COL.d:'#fff'])),r=(av.length>2?22:30)*U/2,gap=6*U,tw=av.length*2*r+(av.length-1)*gap,cy=PH*.5;
-    av.forEach(([ini,nm,bg,fg],i)=>{const p=ease((LT-.4-i*.3)/.5),cx=195-tw/2+r+i*(2*r+gap);if(p>0){x.save();x.translate(cx,cy);x.scale(p,p);x.fillStyle=bg;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.fillStyle=fg;font(r*.8,900,BD);x.textAlign='center';x.fillText(strip(ini),0,r*.28);x.restore()}x.textAlign='center';font(Math.max(14,4.2*U),800);x.fillStyle='#fff';x.globalAlpha=Math.max(0,p);x.fillText(strip(nm).split(' ').slice(0,2).join(' '),cx,cy+r+22);x.globalAlpha=1;x.textAlign='left'});
-    const who=Cu.n===1?`<b>${g[0]}</b>`:Cu.n===2?`<b>${g[0]}</b> y <b>${g[1]}</b>`:`<b>${g[0]}</b>, <b>${g[1]}</b> y ${Cu.n-2} ${Cu.n-2===1?'compañero':'compañeros'} más`;
-    dy=rv(.8);rich(`Lo compartes con ${who} de ${D.empresa}. Ya tienen con quién celebrar.`,7*U,BOT-70+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
+    let y=k('Tu cumpleaños no es solo tuyo',66,'#fff');let dy=rv(.2);disp([strip(fecha).toUpperCase()],7*U,y+dy,13*U,'#fff');x.globalAlpha=1;
+    if(Cu){const g=Cu.gemelos,av=[[Cu.ini_yo,D.nombre,'#fff',COL.m]].concat(g.slice(0,2).map((n,i)=>[Cu.ini[i],n,i?COL.sky:COL.d,i?COL.d:'#fff'])),r=(av.length>2?22:28)*U/2,gap=6*U,tw=av.length*2*r+(av.length-1)*gap,cy=PH*.42;
+      av.forEach(([ini,nm,bg,fg],i)=>{const p=ease((LT-.4-i*.3)/.5),cx=195-tw/2+r+i*(2*r+gap);if(p>0){x.save();x.translate(cx,cy);x.scale(p,p);x.fillStyle=bg;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.fillStyle=fg;font(r*.8,900,'"Big Shoulders Display", Impact, sans-serif');x.textAlign='center';x.fillText(strip(ini),0,r*.28);x.restore()}x.textAlign='center';font(Math.max(14,4.2*U),800);x.fillStyle='#fff';x.globalAlpha=Math.max(0,p);x.fillText(strip(nm).split(' ').slice(0,av.length>2?1:2).join(' '),cx,cy+r+22);x.globalAlpha=1;x.textAlign='left'})}
+    let by=BOT-62;const nm=regNames(),own=Cu?Cu.n:0,extra=rg?Math.max(0,rg.tot-own-nm.length):0;
+    if(nm.length){const sz=Math.max(12,3.4*U),ph=sz+2*1.6*U,items=nm.map(([n,p])=>({n,p})).concat(extra?[{n:`+${extra} más`}]:[]);font(sz,700);
+      const rows=[[]];let lw=0;items.forEach(it=>{const w=x.measureText(it.n).width+(it.p?5.6*U+1.8*U:0)+5.2*U;if(lw+w>CW&&rows[rows.length-1].length){rows.push([]);lw=0}rows[rows.length-1].push([it,w]);lw+=w+2*U});
+      let py=by-rows.length*(ph+2*U)-6;x.globalAlpha=1;const lab=k(Cu?'Y en el resto del grupo:':'En el grupo, ese día también cumplen:',py-30,'#fff',.6);let idx=0;
+      rows.forEach(r=>{let px=7*U;r.forEach(([it,w])=>{const p=ease((LT-.9-idx*.12)/.4);idx++;x.globalAlpha=Math.max(0,p);x.fillStyle=it.p?'#fff':'rgba(255,255,255,.2)';rr(px,py,w,ph,ph/2);x.fill();let tx=px+(it.p?2*U:3.2*U);if(it.p){drawFlag(x,it.p,tx,py+ph/2-5.6*U*.33,5.6*U,5.6*U*.66);tx+=5.6*U+1.8*U}font(sz,700);x.fillStyle=it.p?COL.d:'#fff';x.textAlign='left';x.fillText(it.n,tx,py+ph/2+sz*.35);px+=w+2*U});py+=ph+2*U});x.globalAlpha=1}
+    dy=rv(.8);rich(cumTxt(),7*U,by+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
   arq(){const Co=D.compras,A=ARQ[Co.arquetipo.tipo];x.fillStyle=COL.m;x.fillRect(0,0,390,PH);
     x.save();x.translate(195,PH/2);x.rotate(LT*2*Math.PI/40);const sc=160*U/200;for(let i=0;i<10;i++){const r=(10+i*9.5)*sc;x.strokeStyle=i%2?COL.sky:'#fff';x.globalAlpha=.42-i*.03;x.lineWidth=(i%3?1:3)*sc*.5;x.setLineDash(i%2?[2*sc,6*sc]:[40*sc,14*sc]);x.beginPath();x.arc(0,0,r,0,7);x.stroke()}x.restore();x.setLineDash([]);x.globalAlpha=1;
     k('Tu arquetipo de la temporada',66,'#fff');let dy=rv(.2);disp(A[0].split('<br>'),7*U,PH*.32+dy,22*U,'#fff',{pulse:true});x.globalAlpha=1;
@@ -918,7 +939,7 @@ async function enter(e){
       if(want!==TH.id&&!DEMO){try{sessionStorage.setItem('wr_ci',v)}catch(_){}location.replace(TH.url(want));return}
       TOKEN=res.token;D=res.data;build();lg.classList.add('out');setTimeout(()=>lg.remove(),700);ci.blur();
     }
-  }catch(_){msg.textContent='No pudimos conectar. Revisa tu internet e intenta de nuevo.'}
+  }catch(_){console.error(_);msg.textContent='No pudimos conectar. Revisa tu internet e intenta de nuevo.'}
   btn.disabled=false;btn.textContent='Ver mi temporada';
 }
 document.getElementById('lform').addEventListener('submit',enter);
