@@ -5,5 +5,5 @@ window.CFG = {
   SUPABASE_ANON_KEY: "sb_publishable_kSgQ1b2hDu4tyJq3eUi--g_No5ejiE6",
   VIDEO_URL: "video-ceo.mp4",
   VIDEO_NOMBRE: "Felipe Bayly",
-  VIDEO_CARGO: "GM Marathon Andina"
+  VIDEO_CARGO: "GM Marathon Regional"
 };

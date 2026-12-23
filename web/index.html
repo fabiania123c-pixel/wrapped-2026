@@ -394,7 +394,7 @@ function secCol(){const K=D.colectivo;
 <div class="st rv d2"><p class="disp" data-count="${K.compras}">0</p><p>compras con el código del equipo</p></div>
 ${K.gc?`<div class="st rv d3"><p class="disp" data-count="${K.gc}">0</p><p>Game Changers entregados entre compañeros</p></div>`:''}</section>`}
 function secVideo(){return `<section class="sec s11" data-ink="light" data-lvl="1"><p class="disp rv" style="font-size:14cqw">ANTES DEL PITAZO FINAL, ALGUIEN QUIERE DECIRTE ALGO</p>
-<div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower"><b>${E(CFG.VIDEO_NOMBRE||'Felipe Bayly')}</b><span>${E(CFG.VIDEO_CARGO||'GM Marathon Andina')}</span></div></div></section>`}
+<div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower"><b>${E(CFG.VIDEO_NOMBRE||'Felipe Bayly')}</b><span>${E(CFG.VIDEO_CARGO||'GM Marathon Regional')}</span></div></div></section>`}
 function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"><div class="lights"></div><div><p class="k rv">Y esto es solo tuyo</p><p class="disp rv d1">TU CAMISETA 2026</p></div>
 <div class="kitbox" id="kitbox" aria-label="Tu camiseta 3D"></div><p class="why rv d2" id="why"></p>
 <div class="acts rv d3"><button class="btn" id="again" type="button">Ver de nuevo</button><button class="btn pri" id="share" type="button">Compartir</button></div></section>`}
@@ -618,14 +618,29 @@ async function makeVideoUI(){
   ovb.appendChild(btnEl('Descargar video',false,()=>dl(out.blob,name)));
   log('camiseta',{tipo:'video',fmt:out.ext});
 }
+/* marcas/tiendas de otras verticales: nunca salen en lo que se comparte */
+const FORBID={Superdeporte:/nike|adidas|reebok/i,Fibran:/nike|adidas|reebok/i,Medeport:/marathon|nike/i,Equinox:/marathon|adidas|reebok/i};
+function safeD(){const rx=FORBID[D.empresa];if(!rx||!D.compras)return D;const S=JSON.parse(JSON.stringify(D)),C=S.compras,bad=t=>rx.test(String(t||''));
+  C.marcas=C.marcas.filter(m=>!bad(m[0]));
+  if(C.topfan&&bad(C.topfan.marca))delete C.topfan;
+  if(C.rareza&&bad(C.rareza.marca))delete C.rareza;
+  if(C.tienda){if(bad(C.tienda.nombre))delete C.tienda;else C.tienda.otras=C.tienda.otras.filter(t=>!bad(t))}
+  if(C.arquetipo&&(bad(C.arquetipo.marca_top)||(C.arquetipo.tipo==='fiel'&&bad(D.compras.marcas[0][0]))))delete C.arquetipo;
+  return S}
 const VIDKEYS=['intro','ing','form','gc','compras','sincompras','marca','arq','kit'];
 const SECMAP={snc:'sincompras',s0:'intro',s1:'ing',s2:'form',s3:'gc',s4:'compras',s5:'marca',tf:'tf',s6:'tienda',s7:'estilo',s8:'cumple',s9:'arq',s10:'col',s12:'kit'};
 const DURS={sincompras:4.6,intro:3.2,ing:4.2,form:4.6,gc:3.8,compras:4.2,marca:3.8,arq:4.4,kit:4.6};
 function slideFor(sec){const key=[...sec.classList].find(c=>SECMAP[c]);if(!key)return null;const f=SECMAP[key];
   if(f==='ing'){if(!TEN.done&&D.ingreso)return null;return {f,v:TEN.vid||{k:'Este año',big:['TEMPORADA','2026'],n:365,l:'días con la camiseta de Marathon'}}}
+  const SC=safeD().compras;
+  if(f==='marca'&&!(SC&&SC.marcas.length))return null;
+  if(f==='tf'&&!(SC&&SC.topfan))return null;
+  if(f==='tienda'&&!(SC&&SC.tienda))return null;
+  if(f==='arq'&&!(SC&&SC.arquetipo))return null;
   return {f}}
 function vidSlides(){return secs.map(slideFor).filter(s=>s&&VIDKEYS.includes(s.f)).map(s=>Object.assign(s,{d:DURS[s.f]}))}
 function makeDrawer(x,K,PH){
+  const D=safeD();
   const U=3.9,COL={m:'#1b5fb0',d:'#0b2556',n:'#061636',b:'#2f7be0',ice:'#dbe9ff',sky:'#8cc0ff',r:'#d93a33',g:'#ffc233'};
   const BD='"Big Shoulders Display", Impact, sans-serif',IN='Inter, sans-serif',CW=390-14*U,BOT=PH-9*PH/100;
   const logo=document.querySelector('.top img'),kitC=kit&&kit.R?kit.R.domElement:null,kitF=kitC?null:face(true);
