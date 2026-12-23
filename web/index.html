@@ -136,7 +136,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .in .hand{animation:spin 1s cubic-bezier(.2,1.2,.4,1) both;animation-iteration-count:1}
 </style><style>
 .s8{background:var(--b);justify-content:space-between;overflow:hidden}
-.s8 .big{font-size:17cqw}
+.s8 .big,.sreg .big{font-size:13cqw;white-space:nowrap}
 .duo{display:flex;justify-content:center;align-items:center;gap:6cqw}
 .av{width:30cqw;height:30cqw;border-radius:50%;display:grid;place-items:center;font:900 12cqw/1 "Big Shoulders Display",sans-serif;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.5,.4,1) .4s}
 .in .av{transform:scale(1)}
@@ -155,6 +155,20 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .tags span{background:#fff;color:var(--m);border-radius:99px;padding:1.6cqw 3.4cqw;font-weight:800;font-size:max(13px,3.6cqw)}
 </style><style>
 .s10{background:var(--ice);color:var(--d);justify-content:center;gap:5cqw}
+.seq{background:var(--m);justify-content:space-between}.seq .huge{font-size:40cqw;color:#fff}.seq .sub b{color:#fff}
+.line{display:flex;flex-wrap:wrap;gap:1.4cqw}.line b{width:4.6cqw;height:4.6cqw;border-radius:50%;background:rgba(255,255,255,.2);transform:scale(0);transition:transform .4s}
+.seq.in .line b{transform:scale(1)}.line b.a{background:var(--d)}.line b.d{background:var(--sky)}.seq.in .line b.me{background:#fff;transform:scale(1.7);box-shadow:0 0 0 2px var(--d)}
+.sreg{background:var(--n);justify-content:space-between}
+.ssel{background:var(--m);justify-content:space-between}.ssel .huge{font-size:34cqw;color:#fff}
+.ctry{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.ctry div{background:rgba(255,255,255,.07);border-radius:4cqw;padding:3.4cqw 3.8cqw;display:flex;flex-direction:column;gap:.6cqw;opacity:.4;transform:translateY(12px);transition:opacity .5s,transform .5s,background .5s}
+.ctry em{font-style:normal;font-size:8cqw;line-height:1}.ctry b{font:900 7.4cqw/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em}.ctry small{font-weight:600;font-size:max(12px,3.4cqw);opacity:.85}
+.sreg.in .ctry div,.ssel.in .ctry div{transform:none}.sreg.in .ctry div.on{opacity:1;background:#fff;color:var(--d)}.ssel.in .ctry div.on{opacity:1;background:rgba(255,255,255,.14)}
+.ssel .ctry div.me{background:#fff!important;color:var(--d)}
+.board{display:flex;align-items:center;gap:4cqw;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:5cqw;padding:4cqw 6cqw}
+.board div{display:flex;flex-direction:column;align-items:center;gap:.6cqw;opacity:.5}.board div.w{opacity:1}
+.board span{font-weight:800;font-size:max(11px,3.2cqw);letter-spacing:.14em;color:var(--sky)}.board b{font:900 26cqw/1 "Big Shoulders Display",sans-serif;color:#fff}
+.board small{font-size:max(11px,3.1cqw);opacity:.8}.board i{font:900 14cqw/1 "Big Shoulders Display",sans-serif;color:var(--sky);font-style:normal}
 .s10 .t{font-size:12cqw;color:var(--m)}
 .st .disp{font-size:20cqw;color:var(--d)}
 .st p{margin:0;font-weight:600;font-size:max(14px,4cqw)}
@@ -185,6 +199,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .ovm img,.ovm video{max-height:100%;max-width:100%;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#000}
 .ovb{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}
 .ovb .btn{flex:none;width:100%}
+.inapp{margin:0;font-size:12.5px;line-height:1.35;opacity:.85;text-align:center}
 .ovb a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .prog{width:70%;max-width:260px;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:#fff;transition:width .2s linear}
@@ -252,7 +267,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .web{padding:3cqw}.web p{font-size:12.5px;line-height:1.3}
 .rare{padding:2.6cqw 3.4cqw;font-size:13px}
 .av{width:22cqw;height:22cqw;font-size:9cqw}
-.s8 .big{font-size:14cqw}
+.s8 .big,.sreg .big{font-size:12cqw}
 .s4 .huge,.s3 .huge{font-size:36cqw}
 .bags{gap:1.4cqw!important}
 .tf .pct{font-size:17cqw}.crowd{gap:.7cqw}
@@ -274,7 +289,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
   const q=new URLSearchParams(location.search).get('m'),pth=location.pathname.replace(/\/+$/,'').split('/').pop().replace(/\.html$/,'');
   const id=INFO[q]?q:(INFO[pth]?pth:'marathon'),I=INFO[id],M=MAPS[id]||{};
   const TH=window.TH=Object.assign({id},I);
-  TH.of={Superdeporte:'marathon',Fibran:'marathon',Medeport:'medeport',Equinox:'equinox'};
+  TH.themeOf=e=>/equinox/i.test(e||'')?'equinox':/medeport/i.test(e||'')?'medeport':'marathon';
   TH.url=k=>k==='marathon'?'/':'/'+k;
   const keys=Object.keys(M).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[()]/g,'\\$&'));
   const rx=keys.length?new RegExp(keys.join('|'),'gi'):null;
@@ -299,8 +314,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <img alt=""><script>(function(i){i.src=TH.logo;i.alt=TH.name})(document.currentScript.previousElementSibling)</script>
 <span class="demo" id="demo" hidden>Modo demo</span>
 <div><p class="k" style="font-weight:600">Terminó la temporada</p><h1 class="disp">TU TEMPORADA 2026</h1></div>
-<form id="lform" autocomplete="off"><label for="ci">Ingresa tu número de cédula</label>
-<input id="ci" name="ci" inputmode="numeric" pattern="[0-9]*" maxlength="13" placeholder="1712345678" required>
+<form id="lform" autocomplete="off"><label for="ci">Ingresa tu cédula, DNI o RUT</label>
+<input id="ci" name="ci" inputmode="numeric" pattern="[0-9]*" maxlength="13" placeholder="Solo números" required>
 <button id="lbtn" type="submit">Ver mi temporada</button>
 <p class="lmsg" id="lmsg" role="alert"></p></form>
 </div>
@@ -362,7 +377,7 @@ function secForm(){const F=D.formacion,above=F.horas>=F.mediana&&F.mediana>0,r=F
   const top=F.top<=50?` Estás en el <b>top ${F.top}% de ${E(D.empresa)}</b>.`:' Cada hora suma.';
   const hm=above?Math.max(8,F.mediana/F.horas*100):100,hy=above?100:Math.max(8,F.horas/F.mediana*100);
   return `<section class="sec s2" data-ink="light" data-lvl="2"><div><p class="k rv">En 2026 te entrenaste</p><p class="disp huge rv d1 pulse"><span data-count="${F.horas}">0</span> H</p>
-<p class="sub rv d2" style="font-weight:600">de formación. Es como correr <b>${F.maratones} maratones</b> seguidas:</p></div>
+<p class="sub rv d2" style="font-weight:600">de formación. Es como correr <b>${F.maratones} ${F.maratones===1?'maratón':'maratones'}</b>${F.maratones===1?'':' seguidas'}:</p></div>
 <div class="meds" aria-hidden="true">${Array.from({length:Math.min(F.maratones,60)},(_,k)=>`<i style="animation-delay:${.5+k*.025}s"></i>`).join('')}</div>
 <div class="rv d3"><div class="vs"><div style="--h:${hm}%;background:rgba(255,255,255,.18)">Mediana<br>${F.mediana} h</div><div style="--h:${hy}%;background:#fff;color:var(--d)">Tú<br>${F.horas} h</div></div>
 <p class="sub" style="margin-top:3cqw">${comp}${top}</p></div></section>`}
@@ -399,13 +414,17 @@ function secTienda(){const T=D.compras.tienda,pos=[[6,10],[71,10],[6,62],[71,62]
 <p class="sub rv d2" style="font-weight:600"><b>${T.n} ${T.n===1?'compra':'compras'}</b> ahí.${extra}</p></div>
 <div class="mall rv d2" aria-hidden="true"><i class="fl" style="top:50%"></i>${boxes}</div>
 ${T.n_tiendas>1?`<p class="sub rv d3">En total compraste en <b>${T.n_tiendas} tiendas distintas</b>.</p>`:'<span></span>'}</section>`}
-function secEstilo(){const C=D.compras;
-  const dev=C.devoluciones===0?`<p class="rare rv d3" style="max-width:88%">Y <b>0 devoluciones</b> en todo el año: compras con precisión de penal.</p>`:'';
-  if(C.online>0)return `<section class="sec s7" data-ink="light" data-lvl="3"><p class="k rv">Tu estilo de compra</p><p class="disp huge rv d1 pulse" style="font-size:24cqw">TIENDA<br>+ WEB</p>
-<p class="sub rv d2" style="max-width:84%">${C.online} de tus compras fueron online. Eres del <b>${C.pct_online_equipo}% del equipo</b> que también juega de visitante.</p>${dev}</section>`;
-  return `<section class="sec s7" data-ink="light" data-lvl="3"><p class="k rv">Tu estilo de compra</p><p class="disp huge rv d1 pulse">100%</p><p class="disp rv d1" style="font-size:12cqw">TIENDA FÍSICA</p>
-<p class="sub rv d2" style="max-width:84%">Te gusta probarte las cosas antes de llevarlas.</p>${dev}
-<div class="web rv d3"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#0b2556" stroke-width="2"/><circle cx="12" cy="18.5" r="1.2" fill="#0b2556"/></svg><p><b>¿Sabías que tu código también funciona online?</b> Compra en la tienda web de Marathon desde tu celular, en minutos y sin filas. La próxima temporada, juega también de visitante.</p></div></section>`}
+function lv(C){const V=C.online||0,L=C.local!=null?C.local:Math.max(0,C.n-V);return {L,V}}
+function secEstilo(){const C=D.compras,{L,V}=lv(C);
+  let msg,card='';
+  if(V===0){msg='Jugaste todo el año de local: te gusta probarte las cosas antes de llevarlas.';card=`<div class="web rv d3"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#0b2556" stroke-width="2"/><circle cx="12" cy="18.5" r="1.2" fill="#0b2556"/></svg><p><b>¿Sabías que tu código también funciona online?</b> Compra en la tienda web de Marathon desde tu celular, en minutos y sin filas. La próxima temporada, juega también de visitante.</p></div>`}
+  else if(L===0){msg='Jugaste todo el año de visitante.';card=`<p class="rare rv d3" style="max-width:88%"><b>Todavía no te vemos en casa.</b> En 2027 ven a la tienda: pruébatelo, siéntelo y llévatelo hoy.</p>`}
+  else if(V>L){msg=`Este año jugaste más de visitante. Eres del <b>${C.pct_online_equipo}% del equipo</b> que compra online.`;card=`<p class="rare rv d3" style="max-width:88%"><b>Te extrañamos en casa:</b> ven a la tienda, pruébatelo y llévatelo hoy.</p>`}
+  else{msg=`Ganó la casa. Y eres del <b>${C.pct_online_equipo}% del equipo</b> que también juega de visitante.`}
+  if(!card&&C.devoluciones===0)card=`<p class="rare rv d3" style="max-width:88%">Y <b>0 devoluciones</b> en todo el año: compras con precisión de penal.</p>`;
+  return `<section class="sec s7" data-ink="light" data-lvl="3"><p class="k rv">Local vs. visitante</p>
+<div class="board rv d1"><div class="${L>=V?'w':''}"><span>LOCAL</span><b data-count="${L}">0</b><small>en tienda</small></div><i>–</i><div class="${V>L?'w':''}"><span>VISITANTE</span><b data-count="${V}">0</b><small>online</small></div></div>
+<p class="sub rv d2" style="max-width:86%">${msg}</p>${card}</section>`}
 function secCumple(){const Cu=D.cumple,g=Cu.gemelos;
   const who=Cu.n===1?`<b>${E(g[0])}</b>`:Cu.n===2?`<b>${E(g[0])}</b> y <b>${E(g[1])}</b>`:`<b>${E(g[0])}</b>, <b>${E(g[1])}</b> y ${Cu.n-2} ${Cu.n-2===1?'compañero':'compañeros'} más`;
   const av=[[Cu.ini_yo,D.nombre,'#fff','var(--m)']].concat(g.slice(0,2).map((n,k)=>[Cu.ini[k],n,k?'var(--sky)':'var(--d)',k?'var(--d)':'#fff']));
@@ -414,17 +433,41 @@ function secCumple(){const Cu=D.cumple,g=Cu.gemelos;
 <div class="duo">${av.map(([i,n,bg,fg],k)=>`<div class="pp"><div class="av" style="background:${bg};color:${fg};transition-delay:${.4+k*.3}s">${E(i)}</div><b>${E(n)}</b></div>`).join('')}</div>
 <p class="sub rv d3" style="font-weight:600">Lo compartes con ${who} de ${E(D.empresa)}. Ya tienen con quién celebrar.</p></section>`}
 const ARQ={nomada:['NÓMADA','Nómada',C=>[`${C.arquetipo.n_tiendas} tiendas`,`${C.n_marcas} marcas`,'Siempre en ruta'],(C,p)=>`Recorriste ${C.arquetipo.n_tiendas} tiendas distintas en el año. Solo el <b>${p}% del equipo</b> tiene tu espíritu.`],
- explorador:['EXPLORADOR','Explorador',C=>[`${C.n_marcas} marcas`,`${C.arquetipo.n_tiendas} tiendas`,'Curioso'],(C,p)=>`Probaste ${C.n_marcas} marcas del grupo. Solo el <b>${p}% del equipo</b> explora como tú.`],
+ explorador:['EXPLORADOR','Explorador',C=>[`${C.n_marcas} marcas`,TIE(C),'Curioso'],(C,p)=>`Probaste ${C.n_marcas} marcas del grupo. Solo el <b>${p}% del equipo</b> explora como tú.`],
  fiel:['FIEL','Fiel',C=>[`${Math.round(C.arquetipo.n_top/C.n*100)}% ${C.arquetipo.marca_top}`,`${C.arquetipo.n_top} de ${C.n}`,'Fiel a la casa'],(C,p)=>`${C.arquetipo.n_top} de tus ${C.n} compras fueron en ${E(C.arquetipo.marca_top)}. Cuando encuentras tu casa, no la cambias.`],
- equilibrio:['TODO<br>TERRENO','Todoterreno',C=>[`${C.n_marcas} marcas`,`${C.arquetipo.n_tiendas} tiendas`,'Juegas en todas'],(C,p)=>`Repartes tus compras entre ${C.n_marcas} marcas y ${C.arquetipo.n_tiendas} tiendas. Te adaptas a cualquier cancha.`]};
+ equilibrio:['TODO<br>TERRENO','Todoterreno',C=>[`${C.n_marcas} marcas`,TIE(C),'Juegas en todas'],(C,p)=>C.arquetipo.n_tiendas!=null?`Repartes tus compras entre ${C.n_marcas} marcas y ${C.arquetipo.n_tiendas} tiendas. Te adaptas a cualquier cancha.`:`Repartes tus compras entre ${C.n_marcas} marcas${C.online&&C.n>C.online?', en tienda y online':''}. Te adaptas a cualquier cancha.`]};
+function TIE(C){return C.arquetipo.n_tiendas!=null?`${C.arquetipo.n_tiendas} tiendas`:(C.online&&C.n>C.online?'Tienda + web':C.online?'Online':'Tienda')}
 function secArq(){const C=D.compras,A=ARQ[C.arquetipo.tipo];let rg='';for(let k=0;k<10;k++){const r=10+k*9.5;rg+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${k%2?'#8cc0ff':'#fff'}" stroke-opacity="${.42-k*.03}" stroke-width="${k%3?1:3}" stroke-dasharray="${k%2?'2 6':'40 14'}"/>`}
   return `<section class="sec s9" data-ink="light" data-lvl="4"><svg class="rings" viewBox="0 0 200 200" aria-hidden="true">${rg}</svg><p class="k rv">Tu arquetipo de la temporada</p>
 <p class="disp rv d1 pulse">${A[0]}</p><div><div class="tags rv d2">${A[2](C).map(t=>`<span>${E(t)}</span>`).join('')}</div><p class="sub rv d3" style="margin-top:4cqw">${A[3](C,C.arquetipo.pct)}</p></div></section>`}
+const PAISES=[['Ecuador','🇪🇨'],['Perú','🇵🇪'],['Chile','🇨🇱'],['Bolivia','🇧🇴']];
+function colItems(){const K=D.colectivo,it=[];if(K.horas>0)it.push([K.horas,'horas de formación entre todos']);if(K.compras>0)it.push([K.compras,'compras con el código del equipo']);if(K.productos>0)it.push([K.productos,'productos desde nike.cl entre todos']);if(K.gc>=K.personas/2)it.push([K.gc,'Game Changers entregados entre compañeros']);if(it.length<2)it.unshift([K.personas,'compañeros en el mismo equipo']);return it}
+function eqData(){const Q=D.equipo;if(!Q||Q.total<5)return null;const ref=Q.despues>=Q.antes;return {Q,ref,n:ref?Q.despues:Q.antes}}
+function secEquipo(){const e=eqData();const {Q,ref,n}=e;const N=Math.min(Q.total,96),me=Math.min(N-1,Math.round(Q.antes/Math.max(1,Q.total-1)*(N-1)));
+  const dots=Array.from({length:N},(_,k)=>`<b class="${k===me?'me':k<me?'a':'d'}" style="transition-delay:${.5+k*Math.min(.03,1.4/N)}s"></b>`).join('');
+  return `<section class="sec seq" data-ink="light" data-lvl="2"><div><p class="k rv">${ref?'Desde que llegaste':'Cuando llegaste'}</p><p class="disp huge rv d1 pulse" data-count="${n}">0</p>
+<p class="sub rv d1" style="font-weight:600">${ref?`compañeros se unieron a ${E(D.empresa)}. Para ellos, <b>tú ya eras parte de la casa</b>.`:`compañeros ya te esperaban en ${E(D.empresa)}. Este año te recibieron; <b>el próximo, recibes tú</b>.`}</p></div>
+<div class="line" aria-hidden="true">${dots}</div><p class="sub rv d3">${ref?'Cada punto claro llegó después de ti.':'Cada punto oscuro ya estaba cuando llegaste.'} El blanco eres tú.</p></section>`}
+function regData(){const R=D.region;if(!R||!R.gemelos||!R.fecha)return null;const tot=Object.values(R.gemelos).reduce((a,b)=>a+b,0);return tot?{R,tot,np:Object.keys(R.gemelos).length}:null}
+function secRegion(){const {R,tot,np}=regData();
+  return `<section class="sec sreg" data-ink="light" data-lvl="4"><div><p class="k rv">Tu cumpleaños no tiene fronteras</p><p class="disp big rv d1">${U(R.fecha)}</p><p class="sub rv d1" style="font-weight:600">Ese día también soplan velas en:</p></div>
+<div class="ctry">${PAISES.map(([p,f],k)=>{const n=R.gemelos[p]||0;return `<div class="${n?'on':''}" style="transition-delay:${.4+k*.25}s"><em>${f}</em><b>${E(p.toUpperCase())}</b><small>${n?`${n} ${n===1?'persona':'personas'}`:'—'}</small></div>`}).join('')}</div>
+<p class="sub rv d3" style="font-weight:600"><b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.</p></section>`}
+function selData(){const R=D.region;return R&&R.tam?R:null}
+function secSeleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl=(PAISES.find(x=>x[0]===D.pais)||['',''])[1];
+  return `<section class="sec ssel" data-ink="light" data-lvl="4"><div><p class="k rv">Y no jugaste solo</p><p class="disp huge rv d1 pulse" data-count="${tot}">0</p><p class="sub rv d1" style="font-weight:600">colaboradores en 4 países. <b>Una sola camiseta.</b></p></div>
+<div class="ctry">${PAISES.map(([p,f],k)=>`<div class="on${p===D.pais?' me':''}" style="transition-delay:${.4+k*.2}s"><em>${f}</em><b data-count="${R.tam[p]||0}">0</b><small>${E(p)}</small></div>`).join('')}</div>
+<p class="sub rv d3" style="font-weight:600">Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${E(D.pais||'')} ${fl}</p></section>`}
+function secOnline(){const O=D.online_solo,nb=Math.min(O.productos,45),cols=nb>30?9:nb>16?7:6;
+  const extra=(O.jugadores>=1?` Con eso vistes a <b>${O.jugadores} ${O.jugadores===1?'jugador':'jugadores'}</b> de pies a cabeza.`:'')+(O.mas_que>=50?` Más que el <b>${O.mas_que}% de tus compañeros</b>.`:'');
+  return `<section class="sec s4 son" data-ink="dark" data-lvl="3"><div><p class="k rv">Este año sumaste</p><p class="disp huge rv d1 pulse" data-count="${O.productos}">0</p><p class="disp rv d1" style="font-size:13cqw">${O.productos===1?'PRODUCTO':'PRODUCTOS'}</p></div>
+<div class="bags" aria-hidden="true" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:nb},(_,k)=>bag(k)).join('')}</div><p class="sub rv d3" style="font-weight:600">desde ${E(O.canal)}.${extra}</p></section>`}
+function secVisita(){const O=D.online_solo;
+  return `<section class="sec s7 svis" data-ink="light" data-lvl="3"><p class="k rv">Tu cancha favorita este año</p><p class="disp huge rv d1 pulse" style="font-size:22cqw">${U(O.canal)}</p>
+<p class="sub rv d2" style="max-width:84%">Jugaste de visitante y lo hiciste bien.</p><p class="rare rv d3" style="max-width:88%"><b>Reto 2027:</b> vívelo también en tienda. Pruébatelo, siéntelo y llévatelo: la cancha se vive en casa.</p></section>`}
 function secCol(){const K=D.colectivo;
   return `<section class="sec s10" data-ink="dark" data-lvl="4"><p class="disp t rv">${U(K.empresa)}, EN 2026</p>
-<div class="st rv d1"><p class="disp" data-count="${K.horas}">0</p><p>horas de formación entre todos</p></div>
-<div class="st rv d2"><p class="disp" data-count="${K.compras}">0</p><p>compras con el código del equipo</p></div>
-${K.gc>=K.personas/2?`<div class="st rv d3"><p class="disp" data-count="${K.gc}">0</p><p>Game Changers entregados entre compañeros</p></div>`:''}</section>`}
+${colItems().map(([n,l],k)=>`<div class="st rv d${k+1}"><p class="disp" data-count="${n}">0</p><p>${l}</p></div>`).join('')}</section>`}
 function secVideo(){return `<section class="sec s11" data-ink="light" data-lvl="1"><p class="disp rv" style="font-size:14cqw">ANTES DEL PITAZO FINAL, ALGUIEN QUIERE DECIRTE ALGO</p>
 <div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower">${CFG.VIDEO_NOMBRE?`<b>${E(CFG.VIDEO_NOMBRE)}</b>`:''}<span>${E(CFG.VIDEO_CARGO||'')}</span></div></div></section>`}
 function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"><div class="lights"></div><div><p class="k rv">Y esto es solo tuyo</p><p class="disp rv d1">TU CAMISETA 2026</p></div>
@@ -434,14 +477,18 @@ function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"
 function build(){
   NAME=D.camiseta;NUM=D.camiseta_num||'26';STRIPES=D.rayas||3;TEN.share=TEN.share||[fmt(D.ingreso?D.ingreso.dias:365),'días en la cancha'];
   const S=[secIntro(),secQuestion()];
+  if(eqData())S.push(secEquipo());
   if(D.formacion)S.push(secForm());
   if(D.gc)S.push(secGC());
   const C=D.compras;
   if(C){S.push(secCompras(),secMarca());if(C.topfan)S.push(secTopfan());if(C.tienda)S.push(secTienda());S.push(secEstilo())}
+  else if(D.online_solo)S.push(secOnline(),secVisita());
   else if(D.colectivo&&D.colectivo.compradores)S.push(secSinCompras());
   if(D.cumple)S.push(secCumple());
+  if(regData())S.push(secRegion());
   if(C&&C.arquetipo)S.push(secArq());
   S.push(secCol());
+  if(selData())S.push(secSeleccion());
   if(CFG.VIDEO_URL)S.push(secVideo());
   S.push(secKit());
   feed.innerHTML=S.join('');
@@ -624,14 +671,16 @@ const shotBtn=document.getElementById('shot');
 shotBtn.onclick=()=>{const sec=secs[cur],sl=sec&&slideFor(sec);if(!sl)return;const url=stillImg(sl);ovm.innerHTML='';const im=new Image();im.alt='Esta pantalla de Tu Temporada 2026';im.src=url;ovm.appendChild(im);
   ovp.textContent='Súbela a tu estado de WhatsApp o historia de Instagram.';ovb.innerHTML='';
   ovb.appendChild(btnEl('Compartir esta pantalla',true,async()=>{const b=await (await fetch(url)).blob();const ok=await shareFile(b,'mi-temporada-2026-'+sl.f+'.png');if(!ok)ovp.textContent='Imagen descargada. Si no ves la descarga, mantén presionada la imagen para guardarla.'}));
-  ov.classList.add('on');log('camiseta',{tipo:'pantalla',s:sl.f})};
+  inappNote();ov.classList.add('on');log('camiseta',{tipo:'pantalla',s:sl.f})};
+const INAPP=/WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/i.test(navigator.userAgent);
+function inappNote(){if(!INAPP)return;const n=document.createElement('p');n.className='inapp';n.innerHTML='Si no se guarda, abre este link en <b>Chrome o Safari</b>: toca ⋮ o ··· arriba y elige “Abrir en el navegador”.';ovb.appendChild(n)}
 function openShare(){
   const url=shareImg();ovm.innerHTML='';const im=new Image();im.alt='Imagen para compartir de Tu Temporada 2026';im.src=url;ovm.appendChild(im);
   ovp.textContent='Súbela a tu estado de WhatsApp o historia de Instagram. También puedes crear un video con música.';
   ovb.innerHTML='';
   ovb.appendChild(btnEl('Compartir imagen',true,async()=>{const b=await (await fetch(url)).blob();const ok=await shareFile(b,'mi-temporada-2026.png');if(!ok)ovp.textContent='Imagen descargada. Si no ves la descarga, mantén presionada la imagen para guardarla.'}));
   if(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream)ovb.appendChild(btnEl('Crear video con música 🎵',false,makeVideoUI));
-  ov.classList.add('on')}
+  inappNote();ov.classList.add('on')}
 async function makeVideoUI(){
   if(VBUSY)return;VBUSY=true;
   const ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();
@@ -651,18 +700,18 @@ async function makeVideoUI(){
   log('camiseta',{tipo:'video',fmt:out.ext});
 }
 /* marcas/tiendas de otras verticales: nunca salen en lo que se comparte */
-const FORBID={Superdeporte:/nike|\bnk\b|adidas|reebok/i,Fibran:/nike|\bnk\b|adidas|reebok/i,Medeport:/marathon|superdeporte|nike|\bnk\b/i,Equinox:/marathon|superdeporte|adidas|reebok/i};
-function safeD(){const rx=FORBID[D.empresa];if(!rx||!D.compras)return D;const S=JSON.parse(JSON.stringify(D)),C=S.compras,bad=t=>rx.test(String(t||''));
+const FORBID={marathon:/nike|\bnk\b|adidas|reebok/i,medeport:/marathon|superdeporte|nike|\bnk\b/i,equinox:/marathon|superdeporte|adidas|reebok/i};
+function safeD(){const rx=FORBID[TH.themeOf(D.empresa)];if(!rx||!D.compras)return D;const S=JSON.parse(JSON.stringify(D)),C=S.compras,bad=t=>rx.test(String(t||''));
   C.marcas=bad(C.marcas[0]&&C.marcas[0][0])?[]:C.marcas.filter(m=>!bad(m[0]));
   if(C.topfan&&bad(C.topfan.marca))delete C.topfan;
   if(C.rareza&&bad(C.rareza.marca))delete C.rareza;
   if(C.tienda){if(bad(C.tienda.nombre))delete C.tienda;else C.tienda.otras=C.tienda.otras.filter(t=>!bad(t))}
   if(C.arquetipo&&C.arquetipo.tipo==='fiel'&&bad(C.arquetipo.marca_top))delete C.arquetipo;
   return S}
-const VIDKEYS=['intro','ing','form','gc','compras','sincompras','marca','arq','kit'];
-const SECMAP={snc:'sincompras',s0:'intro',s1:'ing',s2:'form',s3:'gc',s4:'compras',s5:'marca',tf:'tf',s6:'tienda',s7:'estilo',s8:'cumple',s9:'arq',s10:'col',s12:'kit'};
-const DURS={sincompras:4.6,intro:3.2,ing:4.2,form:4.6,gc:3.8,compras:4.2,marca:3.8,arq:4.4,kit:4.6};
-function slideFor(sec){const key=[...sec.classList].find(c=>SECMAP[c]);if(!key)return null;const f=SECMAP[key];
+const VIDKEYS=['intro','ing','form','gc','compras','sincompras','online','region','marca','arq','kit'];
+const SECMAP={seq:'equipo',sreg:'region',ssel:'seleccion',son:'online',svis:'visita',snc:'sincompras',s0:'intro',s1:'ing',s2:'form',s3:'gc',s4:'compras',s5:'marca',tf:'tf',s6:'tienda',s7:'estilo',s8:'cumple',s9:'arq',s10:'col',s12:'kit'};
+const DURS={online:4.2,region:4.6,sincompras:4.6,intro:3.2,ing:4.2,form:4.6,gc:3.8,compras:4.2,marca:3.8,arq:4.4,kit:4.6};
+function slideFor(sec){const key=['seq','sreg','ssel','son','svis'].find(c=>sec.classList.contains(c))||[...sec.classList].find(c=>SECMAP[c]);if(!key)return null;const f=SECMAP[key];
   if(f==='ing'){if(!TEN.done&&D.ingreso)return null;return {f,v:TEN.vid||{k:'Este año',big:['TEMPORADA','2026'],n:365,l:'días con la camiseta de Marathon'}}}
   const SC=safeD().compras;
   if(f==='marca'&&!(SC&&SC.marcas.length))return null;
@@ -693,6 +742,9 @@ function makeDrawer(x,K,PH){
   const count=(n,d)=>fmt(n*ease((LT-d)/.9));
   function rr(a,b,w,h,r,topOnly){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.lineTo(a+w-r,b);x.quadraticCurveTo(a+w,b,a+w,b+r);if(topOnly){x.lineTo(a+w,b+h);x.lineTo(a,b+h)}else{x.lineTo(a+w,b+h-r);x.quadraticCurveTo(a+w,b+h,a+w-r,b+h);x.lineTo(a+r,b+h);x.quadraticCurveTo(a,b+h,a,b+h-r)}x.lineTo(a,b+r);x.quadraticCurveTo(a,b,a+r,b);x.closePath()}
   function card(html,y,d,bg,col,bcol){const dy=rv(d);const sz=Math.max(14,3.9*U),pad=4.4*U,h=richH(html,CW-2*pad,sz,600)+2*pad-sz*.3;x.fillStyle=bg||'#fff';rr(7*U,y+dy,CW,h,4*U);x.fill();rich(html,7*U+pad,y+dy+pad-4,CW-2*pad,sz,col||COL.d,600,null,null,bcol||COL.m);x.globalAlpha=1;return y+h}
+  function tiles(y,items,mode){const tw=(CW-3*U)/2,th=86;items.forEach((it,i)=>{const p=ease((LT-.4-i*.22)/.5),tx=7*U+(i%2)*(tw+3*U),ty=y+Math.floor(i/2)*(th+3*U)+(1-p)*12;
+      const lit=mode==='reg'?it.on&&p>.5:true;x.globalAlpha=mode==='reg'&&!it.on?.4:Math.max(.4,p);x.fillStyle=it.me||(mode==='reg'&&lit)?'#fff':'rgba(255,255,255,'+(mode==='sel'?.14:.07)+')';rr(tx,ty,tw,th,4*U);x.fill();
+      const fc=it.me||(mode==='reg'&&lit)?COL.d:'#fff';x.textAlign='left';font(8*U*.9,400);x.fillStyle=fc;x.fillText(it.f,tx+3.8*U,ty+32);font(7.4*U,900,'"Big Shoulders Display", Impact, sans-serif');x.fillText(it.t,tx+3.8*U,ty+60);font(Math.max(12,3.4*U),600);x.fillText(it.s,tx+3.8*U,ty+78);x.globalAlpha=1})}
   const DR={
   intro(){x.fillStyle=COL.m;x.fillRect(0,0,390,PH);
     const rows=[['TEMPORADA','o'],['2026','f'],[NAME,'dk'],['EN LA CANCHA','o'],['MARATHON','f'],['TEMPORADA','o'],[D.empresa.toUpperCase(),'dk']],sz=21*U;
@@ -710,7 +762,7 @@ function makeDrawer(x,K,PH){
     if(v.tk){dy=rv(.8);const ty=y+20+dy,th=84;x.strokeStyle=COL.sky;x.lineWidth=2;x.setLineDash([6,5]);rr(7*U,ty,CW,th,3*U);x.stroke();x.setLineDash([]);font(13*U,900,BD);x.fillStyle=COL.m;x.fillText(String(v.tk[0]),7*U+4*U,ty+th/2+16);rich(v.tk[1],7*U+34*U,ty+14,CW-38*U,Math.max(13,3.6*U),COL.d,600);x.globalAlpha=1}},
   form(){const Fo=D.formacion;x.fillStyle=COL.d;x.fillRect(0,0,390,PH);let y=k('En 2026 te entrenaste',66,'#fff');
     let dy=rv(.2);y=disp([count(Fo.horas,.2)+' H'],7*U,y+8+dy,34*U,'#fff',{pulse:true})-dy;
-    dy=rv(.45);y=rich(`de formación. Es como correr <b>${Fo.maratones} maratones</b> seguidas:`,7*U,y+dy,CW,Math.max(14,4.1*U),'#fff',600)-dy;x.globalAlpha=1;
+    dy=rv(.45);y=rich(`de formación. Es como correr <b>${Fo.maratones} ${Fo.maratones===1?'maratón':'maratones'}</b>${Fo.maratones===1?'':' seguidas'}:`,7*U,y+dy,CW,Math.max(14,4.1*U),'#fff',600)-dy;x.globalAlpha=1;
     const n=Math.min(Fo.maratones,60),cs=(CW-11*1.4*U)/12;for(let i=0;i<n;i++){const p=ease((LT-.5-i*.025)/.35);if(p<=0)continue;const cx=7*U+(i%12)*(cs+1.4*U)+cs/2,cy=y+14+Math.floor(i/12)*(cs+1.4*U)+cs/2;x.save();x.translate(cx,cy);x.scale(p,p);const gr=x.createRadialGradient(-cs*.15,-cs*.2,0,0,0,cs/2);gr.addColorStop(0,'#fff');gr.addColorStop(.55,COL.sky);gr.addColorStop(1,COL.m);x.fillStyle=gr;x.beginPath();x.arc(0,0,cs/2,0,7);x.fill();x.restore()}
     const above=Fo.horas>=Fo.mediana&&Fo.mediana>0,hm=above?Math.max(8,Fo.mediana/Fo.horas*100):100,hy=above?100:Math.max(8,Fo.horas/Fo.mediana*100),bh=22*PH/100,by=BOT-70,bw=(CW-3*U)/2,gp=ease((LT-.5)/1.2);
     [[hm,'rgba(255,255,255,.18)','#fff','Mediana',Fo.mediana],[hy,'#fff',COL.d,'Tú',Fo.horas]].forEach(([h,bg,fc,l,v],i)=>{const hh=bh*h/100*gp,bx=7*U+i*(bw+3*U);x.fillStyle=bg;rr(bx,by-hh,bw,hh,2*U,true);x.fill();if(hh>30){x.fillStyle=fc;font(Math.max(12,3.3*U),800);x.textAlign='center';x.fillText(l,bx+bw/2,by-hh+2*U+12);x.fillText(v+' h',bx+bw/2,by-hh+2*U+26);x.textAlign='left'}});
@@ -751,14 +803,44 @@ function makeDrawer(x,K,PH){
     const pos=[[6,10],[71,10],[6,62],[71,62]],bx=(px,py,w,h,me,t,d)=>{const p=ease((LT-d)/.5);if(p<=0)return;const X=7*U+CW*px/100,Y=my+mh*py/100;x.save();x.translate(X+w/2,Y+h/2);x.scale(p,p);x.fillStyle='rgba(11,37,86,.15)';rr(-w/2,-h/2+U,w,h,2*U);x.fill();x.fillStyle=me?COL.m:'#fff';rr(-w/2,-h/2,w,h,2*U);x.fill();x.fillStyle=me?'#fff':COL.d;font(Math.max(9,2.6*U),800);x.textAlign='center';const ws=strip(t).split(' '),l2=[ws[0],ws.slice(1).join(' ')].filter(Boolean);l2.forEach((l,i)=>x.fillText(l.length>16?l.slice(0,15)+'…':l,0,(i-(l2.length-1)/2)*12+4));x.textAlign='left';x.restore()};
     T.otras.slice(0,4).forEach((n,i)=>bx(pos[i][0],pos[i][1],19*U,15*U,false,n,.5+i*.18));bx(37,24,25*U,19*U,true,T.nombre,.4);
     if(T.n_tiendas>1){dy=rv(.8);rich(`En total compraste en <b>${T.n_tiendas} tiendas distintas</b>.`,7*U,BOT-40+dy,CW,Math.max(14,4.1*U),COL.d,400);x.globalAlpha=1}},
-  estilo(){const Co=D.compras;x.fillStyle=COL.d;x.fillRect(0,0,390,PH);x.textAlign='center';let y=PH*.2;
-    y=k('Tu estilo de compra',y,'#fff',0,'center')+8;let dy=rv(.2);
-    if(Co.online>0){y=disp(['TIENDA','+ WEB'],195,y+dy,24*U,'#fff',{pulse:true,align:'center'})-dy;x.globalAlpha=1;dy=rv(.45);y=rich(`${Co.online} de tus compras fueron online. Eres del <b>${Co.pct_online_equipo}% del equipo</b> que también juega de visitante.`,195,y+16+dy,CW*.9,Math.max(14,4.1*U),'#fff',400,null,'center')-dy}
-    else{y=disp(['100%'],195,y+dy,36*U,'#fff',{pulse:true,align:'center'});y=disp(['TIENDA FÍSICA'],195,y,12*U,'#fff',{align:'center'})-dy;x.globalAlpha=1;dy=rv(.45);y=rich('Te gusta probarte las cosas antes de llevarlas.',195,y+16+dy,CW*.84,Math.max(14,4.1*U),'#fff',400,null,'center')-dy}
-    x.globalAlpha=1;x.textAlign='left';
-    if(Co.devoluciones===0)y=card('Y <b>0 devoluciones</b> en todo el año: compras con precisión de penal.',y+18,.8)-0;
-    if(!(Co.online>0)){const dy2=rv(1.1),pad=4*U,sz=Math.max(13,3.6*U),tx='<b>¿Sabías que tu código también funciona online?</b> Compra en la tienda web de Marathon desde tu celular, en minutos y sin filas. La próxima temporada, juega también de visitante.',h=richH(tx,CW-2*pad-38,sz,400,sz*1.35)+2*pad-sz*.3,cy=y+18+dy2;
-      x.fillStyle='#fff';rr(7*U,cy,CW,h,4*U);x.fill();x.strokeStyle=COL.d;x.lineWidth=2;rr(7*U+pad+2,cy+h/2-16,18,32,4);x.stroke();x.fillStyle=COL.d;x.beginPath();x.arc(7*U+pad+11,cy+h/2+10,2,0,7);x.fill();rich(tx,7*U+pad+38,cy+pad-4,CW-2*pad-38,sz,COL.d,400,sz*1.35);x.globalAlpha=1}},
+  estilo(){const Co=D.compras,{L,V}=lv(Co);x.fillStyle=COL.d;x.fillRect(0,0,390,PH);x.textAlign='center';let y=PH*.17;
+    y=k('Local vs. visitante',y,'#fff',0,'center')+14;let dy=rv(.2);const bw=CW*.92,bh=150,bx=195-bw/2;x.fillStyle='rgba(0,0,0,.35)';rr(bx,y+dy,bw,bh,5*U);x.fill();x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=1;rr(bx,y+dy,bw,bh,5*U);x.stroke();
+    [[L,'LOCAL','en tienda',195-bw/4-8,L>=V],[V,'VISITANTE','online',195+bw/4+8,V>L]].forEach(([n,t,sm,cx,w])=>{x.globalAlpha=Math.max(0,1-dy/26)*(w?1:.5);x.textAlign='center';font(Math.max(11,3.2*U),800);x.fillStyle=COL.sky;x.fillText(t,cx,y+dy+28);font(26*U*.92,900,'"Big Shoulders Display", Impact, sans-serif');x.fillStyle='#fff';x.fillText(count(n,.2),cx,y+dy+118);font(Math.max(11,3.1*U),600);x.fillText(sm,cx,y+dy+140)});
+    x.globalAlpha=Math.max(0,1-dy/26);font(14*U,900,'"Big Shoulders Display", Impact, sans-serif');x.fillStyle=COL.sky;x.fillText('–',195,y+dy+100);x.globalAlpha=1;y+=bh+22;
+    let msg,cd=null;
+    if(V===0){msg='Jugaste todo el año de local: te gusta probarte las cosas antes de llevarlas.'}
+    else if(L===0){msg='Jugaste todo el año de visitante.';cd='<b>Todavía no te vemos en casa.</b> En 2027 ven a la tienda: pruébatelo, siéntelo y llévatelo hoy.'}
+    else if(V>L){msg=`Este año jugaste más de visitante. Eres del <b>${Co.pct_online_equipo}% del equipo</b> que compra online.`;cd='<b>Te extrañamos en casa:</b> ven a la tienda, pruébatelo y llévatelo hoy.'}
+    else msg=`Ganó la casa. Y eres del <b>${Co.pct_online_equipo}% del equipo</b> que también juega de visitante.`;
+    if(!cd&&Co.devoluciones===0)cd='Y <b>0 devoluciones</b> en todo el año: compras con precisión de penal.';
+    dy=rv(.45);y=rich(msg,195,y+dy,CW*.9,Math.max(14,4.1*U),'#fff',400,null,'center')-dy;x.globalAlpha=1;x.textAlign='left';
+    if(cd)card(cd,y+16,.8)},
+  online(){const O=D.online_solo;x.fillStyle=COL.ice;x.fillRect(0,0,390,PH);let y=k('Este año sumaste',66,COL.d);
+    let dy=rv(.2);y=disp([count(O.productos,.2)],7*U,y+14+dy,44*U,COL.m,{pulse:true});y=disp([O.productos===1?'PRODUCTO':'PRODUCTOS'],7*U,y-6,13*U,COL.d)+16;x.globalAlpha=1;
+    const nb=Math.min(O.productos,45),cols=nb>30?9:nb>16?7:6,cw=(CW-(cols-1)*2.4*U)/cols;
+    for(let i=0;i<nb;i++){const p=ease((LT-.5-i*.035)/.35);if(p<=0)continue;const bx=7*U+(i%cols)*(cw+2.4*U),byy=y+Math.floor(i/cols)*(cw*1.2+2.4*U);if(byy>BOT-110)break;x.save();x.globalAlpha=p;x.translate(bx,byy+(1-p)*12);x.scale(cw/40,cw/40);
+      x.strokeStyle=i%3?COL.sky:COL.d;x.lineWidth=3;x.beginPath();x.moveTo(13,14);x.lineTo(13,10);x.arc(20,10,7,Math.PI,0);x.lineTo(27,14);x.stroke();x.fillStyle=i%3?COL.m:COL.d;x.beginPath();x.moveTo(5,14);x.lineTo(35,14);x.lineTo(33,46);x.lineTo(7,46);x.fill();x.restore()}
+    const extra=(O.jugadores>=1?` Con eso vistes a <b>${O.jugadores} ${O.jugadores===1?'jugador':'jugadores'}</b> de pies a cabeza.`:'')+(O.mas_que>=50?` Más que el <b>${O.mas_que}% de tus compañeros</b>.`:'');
+    dy=rv(.8);rich(`desde ${O.canal}.${extra}`,7*U,BOT-90+dy,CW,Math.max(14,4.1*U),COL.d,600);x.globalAlpha=1},
+  visita(){const O=D.online_solo;x.fillStyle=COL.d;x.fillRect(0,0,390,PH);x.textAlign='center';let y=PH*.22;
+    y=k('Tu cancha favorita este año',y,'#fff',0,'center')+10;let dy=rv(.2);y=disp([O.canal.toUpperCase()],195,y+dy,22*U,'#fff',{pulse:true,align:'center'})-dy;x.globalAlpha=1;
+    dy=rv(.45);y=rich('Jugaste de visitante y lo hiciste bien.',195,y+16+dy,CW*.86,Math.max(14,4.1*U),'#fff',400,null,'center')-dy;x.globalAlpha=1;x.textAlign='left';
+    card('<b>Reto 2027:</b> vívelo también en tienda. Pruébatelo, siéntelo y llévatelo: la cancha se vive en casa.',y+20,.8)},
+  equipo(){const e=eqData(),{Q,ref,n}=e;x.fillStyle=COL.m;x.fillRect(0,0,390,PH);let y=k(ref?'Desde que llegaste':'Cuando llegaste',66,'#fff');
+    let dy=rv(.2);y=disp([count(n,.2)],7*U,y+12+dy,40*U,'#fff',{pulse:true})-dy;x.globalAlpha=1;
+    dy=rv(.3);y=rich(ref?`compañeros se unieron a ${D.empresa}. Para ellos, <b>tú ya eras parte de la casa</b>.`:`compañeros ya te esperaban en ${D.empresa}. Este año te recibieron; <b>el próximo, recibes tú</b>.`,7*U,y+dy,CW,Math.max(14,4.1*U),'#fff',600)-dy;x.globalAlpha=1;
+    const N=Math.min(Q.total,96),me=Math.min(N-1,Math.round(Q.antes/Math.max(1,Q.total-1)*(N-1))),cols=14,cs=(CW-(cols-1)*1.4*U)/cols;
+    for(let i=0;i<N;i++){const p=ease((LT-.5-i*Math.min(.03,1.4/N))/.35);if(p<=0)continue;const cx=7*U+(i%cols)*(cs+1.4*U)+cs/2,cy=y+22+Math.floor(i/cols)*(cs+1.4*U)+cs/2;x.save();x.translate(cx,cy);x.scale(p*(i===me?1.7:1),p*(i===me?1.7:1));x.fillStyle=i===me?'#fff':i<me?COL.d:COL.sky;x.beginPath();x.arc(0,0,cs/2,0,7);x.fill();x.restore()}
+    dy=rv(.8);rich((ref?'Cada punto claro llegó después de ti.':'Cada punto oscuro ya estaba cuando llegaste.')+' El blanco eres tú.',7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',400);x.globalAlpha=1},
+  region(){const {R,tot,np}=regData();x.fillStyle=COL.n;x.fillRect(0,0,390,PH);let y=k('Tu cumpleaños no tiene fronteras',66,'#fff');
+    let dy=rv(.2);y=disp([R.fecha.toUpperCase()],7*U,y+dy,17*U,'#fff')-dy;x.globalAlpha=1;y=k('Ese día también soplan velas en:',y+4,'#fff',.2)+14;
+    tiles(y,PAISES.map(([p,f])=>{const n=R.gemelos[p]||0;return {f,t:p.toUpperCase(),s:n?`${n} ${n===1?'persona':'personas'}`:'—',on:!!n}}),'reg');
+    dy=rv(.9);rich(`<b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.`,7*U,BOT-60+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
+  seleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl=(PAISES.find(z=>z[0]===D.pais)||['',''])[1];x.fillStyle=COL.m;x.fillRect(0,0,390,PH);let y=k('Y no jugaste solo',66,'#fff');
+    let dy=rv(.2);y=disp([count(tot,.2)],7*U,y+12+dy,34*U,'#fff',{pulse:true})-dy;x.globalAlpha=1;y=rich('colaboradores en 4 países. <b>Una sola camiseta.</b>',7*U,y,CW,Math.max(14,4.1*U),'#fff',600)+14;
+    tiles(y,PAISES.map(([p,f])=>({f,t:count(R.tam[p]||0,.5),s:p,on:true,me:p===D.pais})),'sel');
+    dy=rv(.9);rich(`Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${D.pais} ${fl}`,7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
+
   cumple(){const Cu=D.cumple,g=Cu.gemelos;x.fillStyle=COL.b;x.fillRect(0,0,390,PH);
     for(let i=0;i<30;i++){const sd=Math.sin(i*99.13)*.5+.5,sd2=Math.sin(i*41.7)*.5+.5,dur=3+sd2*3,ph=((LT+sd*5)/dur)%1;x.fillStyle=sd>.5?'#fff':COL.sky;x.save();x.translate(390*Math.abs(Math.sin(i*12.9898)),-PH*.06+ph*PH*1.12);x.rotate(ph*12+i);x.fillRect(-U,-2*U,2*U,4*U);x.restore()}
     let y=k('Dato curioso',66,'#fff');let dy=rv(.2);y=disp([strip(Cu.fecha).toUpperCase()],7*U,y+dy,17*U,'#fff')-dy;x.globalAlpha=1;y=k('Tu cumpleaños no es solo tuyo.',y,'#fff',.2);
@@ -771,7 +853,7 @@ function makeDrawer(x,K,PH){
     k('Tu arquetipo de la temporada',66,'#fff');let dy=rv(.2);disp(A[0].split('<br>'),7*U,PH*.32+dy,22*U,'#fff',{pulse:true});x.globalAlpha=1;
     dy=rv(.45);let tx=7*U,ty=BOT-150+dy;font(Math.max(13,3.6*U),800);A[2](Co).forEach(t=>{t=strip(t);font(Math.max(13,3.6*U),800);const tw=x.measureText(t).width+6.8*U;if(tx+tw>390-7*U){tx=7*U;ty+=34}x.fillStyle='#fff';rr(tx,ty,tw,28,14);x.fill();x.fillStyle=COL.m;x.fillText(t,tx+3.4*U,ty+19);tx+=tw+2*U});
     dy=rv(.8);rich(A[3](Co,Co.arquetipo.pct),7*U,ty+46+dy,CW,Math.max(14,4.1*U),'#fff',400);x.globalAlpha=1},
-  col(){const Kc=D.colectivo;x.fillStyle=COL.ice;x.fillRect(0,0,390,PH);const items=[[Kc.horas,'horas de formación entre todos'],[Kc.compras,'compras con el código del equipo']];if(Kc.gc>=Kc.personas/2)items.push([Kc.gc,'Game Changers entregados entre compañeros']);
+  col(){const Kc=D.colectivo;x.fillStyle=COL.ice;x.fillRect(0,0,390,PH);const items=colItems();
     let y=PH/2-(70+items.length*110)/2;let dy=rv(0);y=disp([`${strip(Kc.empresa).toUpperCase()}, EN 2026`],7*U,y+dy,12*U,COL.m)-dy+5*U;x.globalAlpha=1;
     items.forEach(([n,l],i)=>{dy=rv(.2+i*.25);y=disp([count(n,.2+i*.25)],7*U,y+dy,20*U,COL.d)-dy;x.globalAlpha=Math.max(0,1-dy/26);y=rich(l,7*U,y+dy-2,CW,Math.max(14,4*U),COL.d,600)-dy+5*U;x.globalAlpha=1})},
   kit(){const gr=x.createRadialGradient(195,PH*.42,0,195,PH*.42,PH*.55);gr.addColorStop(0,COL.b);gr.addColorStop(.45,COL.m);gr.addColorStop(1,COL.d);x.fillStyle=gr;x.fillRect(0,0,390,PH);
@@ -780,7 +862,7 @@ function makeDrawer(x,K,PH){
     const src=kitC||kitF;if(src){const p=ease((LT-.3)/.6),bw=390,bh=PH*.47,s=Math.min(bw/src.width,bh/src.height)*(.85+.15*p);x.globalAlpha=p;try{x.drawImage(src,195-src.width*s/2,PH*.31+bh/2-src.height*s/2,src.width*s,src.height*s)}catch(_){}x.globalAlpha=1}
     dy=rv(.8);x.textAlign='center';font(Math.max(14,4.1*U),600);x.fillStyle='rgba(255,255,255,.9)';x.fillText('Diseño único con mis datos de la temporada',195,PH*.82+dy);font(22,800);x.fillStyle='#fff';x.fillText('#TuTemporadaMarathon',195,PH*.82+44+dy);x.textAlign='left';x.globalAlpha=1}
   };
-  const LIGHT={ing:1,compras:1,tienda:1,col:1,sincompras:1};
+  const LIGHT={ing:1,compras:1,tienda:1,col:1,sincompras:1,online:1};
   return {
     draw(s,lt,off,tag){x.save();x.setTransform(K,0,0,K,0,off*K);x.beginPath();x.rect(0,0,390,PH);x.clip();LT=lt;x.globalAlpha=1;x.textBaseline='alphabetic';DR[s.f](s);
       try{x.fillStyle='rgba(255,255,255,.4)';const w=22*logo.naturalWidth/logo.naturalHeight;x.fillRect(13,13,w+2,24);x.drawImage(logo,14,14,w,22)}catch(_){}
@@ -826,12 +908,13 @@ async function enter(e){
   try{
     let res;
     if(DEMO){const r=await fetch('demo.json');res={token:null,data:await r.json()}}
-    else res=await rpc('wrapped_get_recap',{p_cedula:v});
+    else{res=await rpc('wrapped_get_recap',{p_cedula:v});
+      if(res&&res.error==='no_encontrado'&&(/[-kK]/.test(ci.value)||v.length===9))res=await rpc('wrapped_get_recap',{p_cedula:v.slice(0,-1)})}
     if(!res||res.error){
       msg.textContent=res&&res.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':'No encontramos esa cédula. Revisa el número e intenta otra vez.';
       if(audio){audio.el.pause()}
     }else{
-      const want=TH.of[res.data.empresa]||'marathon';
+      const want=TH.themeOf(res.data.empresa);
       if(want!==TH.id&&!DEMO){try{sessionStorage.setItem('wr_ci',v)}catch(_){}location.replace(TH.url(want));return}
       TOKEN=res.token;D=res.data;build();lg.classList.add('out');setTimeout(()=>lg.remove(),700);ci.blur();
     }
