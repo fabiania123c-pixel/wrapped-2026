@@ -6,10 +6,14 @@ window.CFG = {
   // Si una marca tiene url vacía, esa pantalla no aparece.
   VIDEOS: {
     marathon: { url: "video-ceo.mp4",      nombre: "Felipe Bayly", cargo: "GM Marathon Regional" },
-    equinox:  { url: "",                   nombre: "",             cargo: "" },
-    medeport: { url: "",                   nombre: "",             cargo: "" }
+    equinox:  { url: "video-equinox.mp4",  nombre: "Rodrigo Amenábar", cargo: "GM Equinox Regional" },
+    medeport: { url: "video-medeport.mp4", nombre: "Margarita Ormaza", cargo: "GM Brands Regional" }
   },
 
   // Canción de cada marca (archivo dentro de la carpeta web)
-  CANCIONES: { marathon: "marathon.mp3", equinox: "marathon.mp3", medeport: "marathon.mp3" }
+  CANCIONES: {
+    marathon: "marathon.mp3",
+    equinox:  { file: "equinox.mp3", bpm: 126, off: 0.355 },
+    medeport: "marathon.mp3"
+  }
 };

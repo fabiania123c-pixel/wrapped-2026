@@ -263,8 +263,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 /* ---------- marcas: Marathon (Superdeporte, Fibran), Equinox y Medeport comparten esta plantilla ---------- */
 (function(){
   const MAPS={
-    equinox:{'0x174f96':'0xd93000','#1b5fb0':'#ff3900','#0b2556':'#111111','#061636':'#000000','#040e26':'#000000','#2f7be0':'#ff6a33','#dbe9ff':'#f2f2f2','#8cc0ff':'#ffb299','#a9bdf5':'#ffcfbf','#14408a':'#c22b00','#d93a33':'#ff3900','#ffd7d4':'#ffd0bf',
-      'rgba(11,37,86':'rgba(17,17,17','rgba(6,22,54':'rgba(0,0,0','rgba(4,14,38':'rgba(0,0,0','rgba(27,95,176':'rgba(255,57,0','rgba(217,58,51':'rgba(255,57,0'},
+    equinox:{'0x174f96':'0xa8401c','#1b5fb0':'#d9531e','#0b2556':'#141414','#061636':'#050505','#040e26':'#050505','#2f7be0':'#e2703f','#dbe9ff':'#f2f0ee','#8cc0ff':'#efaa8a','#a9bdf5':'#f3cbb8','#14408a':'#a8401c','#d93a33':'#d9531e','#ffd7d4':'#f5d3c4',
+      'rgba(11,37,86':'rgba(20,20,20','rgba(6,22,54':'rgba(5,5,5','rgba(4,14,38':'rgba(5,5,5','rgba(27,95,176':'rgba(217,83,30','rgba(217,58,51':'rgba(217,83,30'},
     medeport:{'0x174f96':'0x1c1c1c','#1b5fb0':'#231f20','#0b2556':'#000000','#061636':'#000000','#040e26':'#000000','#2f7be0':'#4d4d4d','#dbe9ff':'#f0f0f0','#8cc0ff':'#a0a2a4','#a9bdf5':'#c9cacb','#14408a':'#111111','#d93a33':'#a0a2a4','#ffd7d4':'#e6e6e6',
       'rgba(11,37,86':'rgba(35,31,32','rgba(6,22,54':'rgba(0,0,0','rgba(4,14,38':'rgba(0,0,0','rgba(27,95,176':'rgba(77,77,77','rgba(217,58,51':'rgba(160,162,164'}};
   const INFO={
@@ -426,7 +426,7 @@ function secCol(){const K=D.colectivo;
 <div class="st rv d2"><p class="disp" data-count="${K.compras}">0</p><p>compras con el código del equipo</p></div>
 ${K.gc?`<div class="st rv d3"><p class="disp" data-count="${K.gc}">0</p><p>Game Changers entregados entre compañeros</p></div>`:''}</section>`}
 function secVideo(){return `<section class="sec s11" data-ink="light" data-lvl="1"><p class="disp rv" style="font-size:14cqw">ANTES DEL PITAZO FINAL, ALGUIEN QUIERE DECIRTE ALGO</p>
-<div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower"><b>${E(CFG.VIDEO_NOMBRE||'Felipe Bayly')}</b><span>${E(CFG.VIDEO_CARGO||'GM Marathon Regional')}</span></div></div></section>`}
+<div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower">${CFG.VIDEO_NOMBRE?`<b>${E(CFG.VIDEO_NOMBRE)}</b>`:''}<span>${E(CFG.VIDEO_CARGO||'')}</span></div></div></section>`}
 function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"><div class="lights"></div><div><p class="k rv">Y esto es solo tuyo</p><p class="disp rv d1">TU CAMISETA 2026</p></div>
 <div class="kitbox" id="kitbox" aria-label="Tu camiseta 3D"></div><p class="why rv d2" id="why"></p>
 <div class="acts rv d3"><button class="btn" id="again" type="button">Ver de nuevo</button><button class="btn pri" id="share" type="button">Compartir</button></div></section>`}
@@ -472,7 +472,7 @@ function lightCrowdNC(s){const cr=s.querySelector('.crowd');if(!cr)return;const 
 let audio=null,muted=false;
 function makeAudio(){
   const el=new Audio('marathon.mp3');el.loop=true;el.preload='auto';el.volume=.9;
-  const BPM=117.5,OFF=.05;let lastB=-1;
+  const BPM=TH.bpm||117.5,OFF=TH.off!=null?TH.off:.05;let lastB=-1;
   const pulse=()=>{if(!el.paused){const b=Math.floor((el.currentTime-OFF)*BPM/60);if(b!==lastB&&b>=0){lastB=b;ph.classList.add('beat');setTimeout(()=>ph.classList.remove('beat'),120)}}requestAnimationFrame(pulse)};requestAnimationFrame(pulse);
   let duck=1;
   const base={el,crowd:{start(){}},level(){},swoosh(){},coins(){},duck(d){duck=d;const s=el.volume,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/800);el.volume=Math.max(0,Math.min(1,s+(.9*duck-s)*k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
@@ -790,7 +790,7 @@ function makeDrawer(x,K,PH){
 }
 function stillImg(s){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');const K=1080/390;makeDrawer(x,K,1920/K).draw(s,8,0,true);return c.toDataURL('image/png')}
 function makeVideo(ac,onP){return new Promise(async(res,rej)=>{
-  const W=720,H=1280,FPS=30,BPM=117.5,K=W/390,PH=H/K;
+  const W=720,H=1280,FPS=30,BPM=TH.bpm||117.5,K=W/390,PH=H/K;
   const SL=vidSlides(),DUR=SL.reduce((a,s)=>a+s.d,0);
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const DW=makeDrawer(x,K,PH);
   const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(_){return false}});
@@ -844,7 +844,7 @@ try{const pre=sessionStorage.getItem('wr_ci');if(pre){sessionStorage.removeItem(
 }
 </script>
 <script>
-TH.song=((window.CFG&&CFG.CANCIONES)||{})[TH.id]||'marathon.mp3';
+{const c=((window.CFG&&CFG.CANCIONES)||{})[TH.id]||'marathon.mp3';TH.song=typeof c==='string'?c:c.file;TH.bpm=c.bpm;TH.off=c.off}
 if(window.CFG&&CFG.VIDEOS){const v=CFG.VIDEOS[TH.id]||{};CFG.VIDEO_URL=v.url||'';CFG.VIDEO_NOMBRE=v.nombre||'';CFG.VIDEO_CARGO=v.cargo||''}
 document.querySelectorAll('img[src="logo.jpg"]').forEach(i=>{i.src=TH.logo;i.alt=TH.name});
 document.querySelectorAll('.note').forEach(n=>n.textContent='Tu Temporada 2026 · '+TH.name);
