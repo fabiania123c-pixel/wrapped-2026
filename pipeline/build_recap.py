@@ -11,7 +11,8 @@ Uso:
 import argparse, json, os, re, unicodedata, datetime as dt
 import pandas as pd
 
-EMPRESAS = {"SUPERDEPORTE S.A.": "Superdeporte", "FIBRAN": "Fibran"}   # empresas de este lanzamiento
+EMPRESAS = {"SUPERDEPORTE S.A.": "Superdeporte", "FIBRAN": "Fibran",
+            "MUNDO DEPORTIVO MEDEPORT": "Medeport", "EQUINOX ECUADOR S.A.": "Equinox"}
 CORTE = pd.Timestamp("2026-12-31")
 NO_FISICAS = {"CD E-COMMERCE", "BODEGA MOVIL", "OUTLET MOVIL", "TIENDA MOVIL SUPERDEPORTE", "STAND MOVIL"}
 ONLINE = {"CD E-COMMERCE"}
@@ -61,12 +62,19 @@ def main():
     ap.add_argument("--out", default="salida")
     ap.add_argument("--load", action="store_true")
     ap.add_argument("--sql", action="store_true")
+    ap.add_argument("--empresas", default="", help="ej: Medeport,Equinox (vacío = todas)")
+    ap.add_argument("--excluir", default="", help="recap_data.json ya cargado: sus cédulas no se procesan")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
     b = pd.read_excel(a.base, sheet_name="Datos", dtype={K: str})
     b[K] = b[K].astype(str).str.replace(r"\D", "", regex=True).str.zfill(10)
-    b = b[b["EMPRESA"].isin(EMPRESAS)].copy()
+    sel = {k for k, v in EMPRESAS.items() if not a.empresas or v in a.empresas.split(",")}
+    b = b[b["EMPRESA"].isin(sel)].copy()
+    if a.excluir:
+        ya = {r["cedula"] for r in json.load(open(a.excluir, encoding="utf-8"))}
+        print("Excluidas por ya estar cargadas en otra empresa:", int(b[K].isin(ya).sum()))
+        b = b[~b[K].isin(ya)].copy()
     dup = b[K].duplicated(keep=False)
     b = b.drop_duplicates(K, keep="first")
     b["ing"] = pd.to_datetime(b["FECHA DE INGRESO A LA EMPRESA"], errors="coerce")

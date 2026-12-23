@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/equinox", "destination": "/index.html" },
+    { "source": "/medeport", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/equinox/", "destination": "/equinox", "permanent": false },
+    { "source": "/medeport/", "destination": "/medeport", "permanent": false }
+  ]
+}

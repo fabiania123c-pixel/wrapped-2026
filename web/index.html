@@ -218,7 +218,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .login{position:absolute;inset:0;z-index:30;background:radial-gradient(90% 60% at 50% 20%,#2f7be0,var(--m) 50%,var(--d));display:flex;flex-direction:column;justify-content:center;padding:8cqw;gap:5cqw;transition:opacity .6s,transform .6s}
 .login.out{opacity:0;transform:scale(1.04);pointer-events:none}
 .login img{width:46cqw;align-self:flex-start;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
-.login h1{font-size:22cqw}
+.login h1{font-size:19cqw}
 .login p{margin:0}
 .login form{display:grid;gap:3cqw;margin-top:2cqw}
 .login label{font-weight:700;font-size:max(14px,4cqw)}
@@ -259,6 +259,38 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .sub{font-size:13.5px}
 }
 </style>
+<script>
+/* ---------- marcas: Marathon (Superdeporte, Fibran), Equinox y Medeport comparten esta plantilla ---------- */
+(function(){
+  const MAPS={
+    equinox:{'0x174f96':'0xd93000','#1b5fb0':'#ff3900','#0b2556':'#111111','#061636':'#000000','#040e26':'#000000','#2f7be0':'#ff6a33','#dbe9ff':'#f2f2f2','#8cc0ff':'#ffb299','#a9bdf5':'#ffcfbf','#14408a':'#c22b00','#d93a33':'#ff3900','#ffd7d4':'#ffd0bf',
+      'rgba(11,37,86':'rgba(17,17,17','rgba(6,22,54':'rgba(0,0,0','rgba(4,14,38':'rgba(0,0,0','rgba(27,95,176':'rgba(255,57,0','rgba(217,58,51':'rgba(255,57,0'},
+    medeport:{'0x174f96':'0x1c1c1c','#1b5fb0':'#231f20','#0b2556':'#000000','#061636':'#000000','#040e26':'#000000','#2f7be0':'#4d4d4d','#dbe9ff':'#f0f0f0','#8cc0ff':'#a0a2a4','#a9bdf5':'#c9cacb','#14408a':'#111111','#d93a33':'#a0a2a4','#ffd7d4':'#e6e6e6',
+      'rgba(11,37,86':'rgba(35,31,32','rgba(6,22,54':'rgba(0,0,0','rgba(4,14,38':'rgba(0,0,0','rgba(27,95,176':'rgba(77,77,77','rgba(217,58,51':'rgba(160,162,164'}};
+  const INFO={
+    marathon:{name:'Marathon',up:'MARATHON',logo:'logo.jpg',tag:'#TuTemporadaMarathon',heart:'💙',web:'la tienda web de Marathon'},
+    equinox:{name:'Equinox',up:'EQUINOX',logo:'logo-equinox.jpg',tag:'#TuTemporadaEquinox',heart:'🧡',web:'la tienda web'},
+    medeport:{name:'Medeport',up:'MEDEPORT',logo:'logo-medeport.jpg',tag:'#TuTemporadaMedeport',heart:'🖤',web:'la tienda web'}};
+  const q=new URLSearchParams(location.search).get('m'),pth=location.pathname.replace(/\/+$/,'').split('/').pop().replace(/\.html$/,'');
+  const id=INFO[q]?q:(INFO[pth]?pth:'marathon'),I=INFO[id],M=MAPS[id]||{};
+  const TH=window.TH=Object.assign({id},I);
+  TH.of={Superdeporte:'marathon',Fibran:'marathon',Medeport:'medeport',Equinox:'equinox'};
+  TH.url=k=>k==='marathon'?'/':'/'+k;
+  const keys=Object.keys(M).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[()]/g,'\\$&'));
+  const rx=keys.length?new RegExp(keys.join('|'),'gi'):null;
+  TH.recolor=t=>rx?t.replace(rx,m=>M[m.toLowerCase()]):t;
+  TH.rebrand=t=>id==='marathon'?t:t
+    .split("'MARATHON'").join("'"+I.up+"'")
+    .split('camiseta de Marathon').join('camiseta de '+I.name)
+    .split('la tienda web de Marathon').join(I.web)
+    .split('#TuTemporadaMarathon').join(I.tag)
+    .split('en Marathon 💙').join('en '+I.name+' '+I.heart)
+    .split("fillText('marathon'").join("fillText('"+I.name.toLowerCase()+"'");
+  if(rx)document.querySelectorAll('style').forEach(st=>{st.textContent=TH.recolor(st.textContent)});
+  document.title='Tu Temporada 2026 · '+I.name;
+})();
+</script>
+
 <div class="stage">
 <div class="phone" id="ph" data-ink="light">
 <div class="top"><img src="logo.jpg" alt="marathon"><span style="display:flex;gap:8px"><button class="mute" id="shot" type="button" aria-label="Compartir esta pantalla" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="mute" id="mute" type="button" aria-label="Silenciar música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></span></div>
@@ -281,7 +313,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <script src="config.js"></script>
 <script src="three.min.js"></script>
 <script src="Tone.js"></script>
-<script>
+<script type="text/plain" id="app">
 {
 document.documentElement.classList.add('js');
 const CFG=window.CFG||{};
@@ -619,13 +651,13 @@ async function makeVideoUI(){
   log('camiseta',{tipo:'video',fmt:out.ext});
 }
 /* marcas/tiendas de otras verticales: nunca salen en lo que se comparte */
-const FORBID={Superdeporte:/nike|adidas|reebok/i,Fibran:/nike|adidas|reebok/i,Medeport:/marathon|nike/i,Equinox:/marathon|adidas|reebok/i};
+const FORBID={Superdeporte:/nike|\bnk\b|adidas|reebok/i,Fibran:/nike|\bnk\b|adidas|reebok/i,Medeport:/marathon|superdeporte|nike|\bnk\b/i,Equinox:/marathon|superdeporte|adidas|reebok/i};
 function safeD(){const rx=FORBID[D.empresa];if(!rx||!D.compras)return D;const S=JSON.parse(JSON.stringify(D)),C=S.compras,bad=t=>rx.test(String(t||''));
-  C.marcas=C.marcas.filter(m=>!bad(m[0]));
+  C.marcas=bad(C.marcas[0]&&C.marcas[0][0])?[]:C.marcas.filter(m=>!bad(m[0]));
   if(C.topfan&&bad(C.topfan.marca))delete C.topfan;
   if(C.rareza&&bad(C.rareza.marca))delete C.rareza;
   if(C.tienda){if(bad(C.tienda.nombre))delete C.tienda;else C.tienda.otras=C.tienda.otras.filter(t=>!bad(t))}
-  if(C.arquetipo&&(bad(C.arquetipo.marca_top)||(C.arquetipo.tipo==='fiel'&&bad(D.compras.marcas[0][0]))))delete C.arquetipo;
+  if(C.arquetipo&&C.arquetipo.tipo==='fiel'&&bad(C.arquetipo.marca_top))delete C.arquetipo;
   return S}
 const VIDKEYS=['intro','ing','form','gc','compras','sincompras','marca','arq','kit'];
 const SECMAP={snc:'sincompras',s0:'intro',s1:'ing',s2:'form',s3:'gc',s4:'compras',s5:'marca',tf:'tf',s6:'tienda',s7:'estilo',s8:'cumple',s9:'arq',s10:'col',s12:'kit'};
@@ -799,6 +831,8 @@ async function enter(e){
       msg.textContent=res&&res.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':'No encontramos esa cédula. Revisa el número e intenta otra vez.';
       if(audio){audio.el.pause()}
     }else{
+      const want=TH.of[res.data.empresa]||'marathon';
+      if(want!==TH.id&&!DEMO){try{sessionStorage.setItem('wr_ci',v)}catch(_){}location.replace(TH.url(want));return}
       TOKEN=res.token;D=res.data;build();lg.classList.add('out');setTimeout(()=>lg.remove(),700);ci.blur();
     }
   }catch(_){msg.textContent='No pudimos conectar. Revisa tu internet e intenta de nuevo.'}
@@ -806,7 +840,15 @@ async function enter(e){
 }
 document.getElementById('lform').addEventListener('submit',enter);
 if(DEMO)document.getElementById('demo').hidden=false;
+try{const pre=sessionStorage.getItem('wr_ci');if(pre){sessionStorage.removeItem('wr_ci');ci.value=pre;document.getElementById('lform').requestSubmit()}}catch(_){}
 }
+</script>
+<script>
+TH.song=((window.CFG&&CFG.CANCIONES)||{})[TH.id]||'marathon.mp3';
+if(window.CFG&&CFG.VIDEOS){const v=CFG.VIDEOS[TH.id]||{};CFG.VIDEO_URL=v.url||'';CFG.VIDEO_NOMBRE=v.nombre||'';CFG.VIDEO_CARGO=v.cargo||''}
+document.querySelectorAll('img[src="logo.jpg"]').forEach(i=>{i.src=TH.logo;i.alt=TH.name});
+document.querySelectorAll('.note').forEach(n=>n.textContent='Tu Temporada 2026 · '+TH.name);
+(function(){const sc=document.createElement('script');sc.textContent=TH.rebrand(TH.recolor(document.getElementById('app').textContent)).split("'marathon.mp3'").join(JSON.stringify(TH.song));document.body.appendChild(sc)})();
 </script>
 </body>
 </html>
