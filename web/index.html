@@ -166,9 +166,9 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .play::after{content:"";border-left:5cqw solid var(--m);border-top:3cqw solid transparent;border-bottom:3cqw solid transparent;margin-left:1cqw}
 .cap{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;font-weight:600;font-size:max(14px,3.8cqw)}
 .cap small{display:block;opacity:.75;font-weight:400}
-.lower{position:absolute;left:0;bottom:15%;max-width:88%;pointer-events:none;background:linear-gradient(90deg,rgba(11,37,86,.95),rgba(27,95,176,.9));border-left:1.6cqw solid var(--r);padding:2cqw 4cqw 2cqw 3cqw;border-radius:0 2cqw 2cqw 0;transition:opacity .6s}
-.lower b{display:block;font:900 max(18px,6cqw)/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
-.lower span{display:block;margin-top:.8cqw;font:600 max(11px,3.2cqw)/1.1 Inter,sans-serif;color:var(--sky)}
+.lower{position:absolute;left:0;top:5%;max-width:94%;pointer-events:none;background:linear-gradient(90deg,rgba(11,37,86,.95),rgba(27,95,176,.9));border-left:1.6cqw solid var(--r);padding:2cqw 4cqw 2cqw 3cqw;border-radius:0 2cqw 2cqw 0;transition:opacity .6s}
+.lower b{display:block;white-space:nowrap;font:900 max(15px,4.6cqw)/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.lower span{display:block;white-space:nowrap;margin-top:.6cqw;font:600 max(10px,2.9cqw)/1.1 Inter,sans-serif;color:var(--sky)}
 </style><style>
 .s12{background:radial-gradient(70% 45% at 50% 42%,#2f7be0,var(--m) 45%,var(--d) 100%);justify-content:space-between;align-items:center;text-align:center;padding-bottom:6cqh}
 .s12 .disp{font-size:13cqw}
@@ -424,7 +424,7 @@ function secCol(){const K=D.colectivo;
   return `<section class="sec s10" data-ink="dark" data-lvl="4"><p class="disp t rv">${U(K.empresa)}, EN 2026</p>
 <div class="st rv d1"><p class="disp" data-count="${K.horas}">0</p><p>horas de formación entre todos</p></div>
 <div class="st rv d2"><p class="disp" data-count="${K.compras}">0</p><p>compras con el código del equipo</p></div>
-${K.gc?`<div class="st rv d3"><p class="disp" data-count="${K.gc}">0</p><p>Game Changers entregados entre compañeros</p></div>`:''}</section>`}
+${K.gc>=K.personas/2?`<div class="st rv d3"><p class="disp" data-count="${K.gc}">0</p><p>Game Changers entregados entre compañeros</p></div>`:''}</section>`}
 function secVideo(){return `<section class="sec s11" data-ink="light" data-lvl="1"><p class="disp rv" style="font-size:14cqw">ANTES DEL PITAZO FINAL, ALGUIEN QUIERE DECIRTE ALGO</p>
 <div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower">${CFG.VIDEO_NOMBRE?`<b>${E(CFG.VIDEO_NOMBRE)}</b>`:''}<span>${E(CFG.VIDEO_CARGO||'')}</span></div></div></section>`}
 function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"><div class="lights"></div><div><p class="k rv">Y esto es solo tuyo</p><p class="disp rv d1">TU CAMISETA 2026</p></div>
@@ -771,7 +771,7 @@ function makeDrawer(x,K,PH){
     k('Tu arquetipo de la temporada',66,'#fff');let dy=rv(.2);disp(A[0].split('<br>'),7*U,PH*.32+dy,22*U,'#fff',{pulse:true});x.globalAlpha=1;
     dy=rv(.45);let tx=7*U,ty=BOT-150+dy;font(Math.max(13,3.6*U),800);A[2](Co).forEach(t=>{t=strip(t);font(Math.max(13,3.6*U),800);const tw=x.measureText(t).width+6.8*U;if(tx+tw>390-7*U){tx=7*U;ty+=34}x.fillStyle='#fff';rr(tx,ty,tw,28,14);x.fill();x.fillStyle=COL.m;x.fillText(t,tx+3.4*U,ty+19);tx+=tw+2*U});
     dy=rv(.8);rich(A[3](Co,Co.arquetipo.pct),7*U,ty+46+dy,CW,Math.max(14,4.1*U),'#fff',400);x.globalAlpha=1},
-  col(){const Kc=D.colectivo;x.fillStyle=COL.ice;x.fillRect(0,0,390,PH);const items=[[Kc.horas,'horas de formación entre todos'],[Kc.compras,'compras con el código del equipo']];if(Kc.gc)items.push([Kc.gc,'Game Changers entregados entre compañeros']);
+  col(){const Kc=D.colectivo;x.fillStyle=COL.ice;x.fillRect(0,0,390,PH);const items=[[Kc.horas,'horas de formación entre todos'],[Kc.compras,'compras con el código del equipo']];if(Kc.gc>=Kc.personas/2)items.push([Kc.gc,'Game Changers entregados entre compañeros']);
     let y=PH/2-(70+items.length*110)/2;let dy=rv(0);y=disp([`${strip(Kc.empresa).toUpperCase()}, EN 2026`],7*U,y+dy,12*U,COL.m)-dy+5*U;x.globalAlpha=1;
     items.forEach(([n,l],i)=>{dy=rv(.2+i*.25);y=disp([count(n,.2+i*.25)],7*U,y+dy,20*U,COL.d)-dy;x.globalAlpha=Math.max(0,1-dy/26);y=rich(l,7*U,y+dy-2,CW,Math.max(14,4*U),COL.d,600)-dy+5*U;x.globalAlpha=1})},
   kit(){const gr=x.createRadialGradient(195,PH*.42,0,195,PH*.42,PH*.55);gr.addColorStop(0,COL.b);gr.addColorStop(.45,COL.m);gr.addColorStop(1,COL.d);x.fillStyle=gr;x.fillRect(0,0,390,PH);
