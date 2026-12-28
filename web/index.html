@@ -560,8 +560,6 @@ function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"
 function build(){
   NAME=D.camiseta;NUM=D.camiseta_num||'26';STRIPES=D.rayas||3;TEN.share=TEN.share||[fmt(D.ingreso?D.ingreso.dias:365),'días en la cancha'];
   const S=[secIntro(),secQuestion()];
-  if(posData())S.push(secPosicion());
-  if(D.promo&&D.promo.n)S.push(secPromo());
   if(D.formacion)S.push(secForm());
   if(D.gc)S.push(secGC());
   const C=D.compras;
@@ -794,7 +792,7 @@ async function makeVideoUI(){
   log('camiseta',{tipo:'video',fmt:out.ext});
 }
 /* marcas/tiendas de otras verticales: nunca salen en lo que se comparte */
-const FORBID={marathon:/nike|\bnk\b|adidas|reebok/i,medeport:/marathon|superdeporte|nike|\bnk\b/i,equinox:/marathon|superdeporte|adidas|reebok/i};
+const FORBID={marathon:/nike|\bnk\b|adidas|reebok/i,medeport:/marathon|superdeporte|nike|\bnk\b/i,equinox:/marathon|superdeporte|adidas|reebok|\btaf\b|under ?armou?r|\bua\b/i};
 function safeD(){const rx=FORBID[TH.themeOf(D.empresa)];if(!rx||!D.compras)return D;const S=JSON.parse(JSON.stringify(D)),C=S.compras,bad=t=>rx.test(String(t||''));
   C.marcas=bad(C.marcas[0]&&C.marcas[0][0])?[]:C.marcas.filter(m=>!bad(m[0]));
   if(C.topfan&&bad(C.topfan.marca))delete C.topfan;
