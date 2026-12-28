@@ -393,11 +393,12 @@ function posData(){const A=D.antig;if(!A||esNuevo())return null;const a=A.anios;
   const t=a<1?['FICHAJE','Fichaje']:a<2?['PROMESA','Promesa']:a<5?['TITULAR','Titular']:a<10?['CAPITÁN','Capitán']:['LEYENDA<br>DE LA CASA','Leyenda de la casa'];
   const y=Math.floor(a),m=Math.max(1,Math.round(a*12)),dur=y>=1?`${y} ${y===1?'temporada':'temporadas'}`:`${m} ${m===1?'mes':'meses'}`;
   return {t,dur,pct:A.pct,lvl:a<1?0:a<2?1:a<5?2:a<10?3:4}}
-function secFichaje(){const I=D.ingreso,n=diasHoy(),antes=D.equipo?D.equipo.antes:0;
-  TEN.done=true;TEN.share=[fmt(n),'días en la cancha'];TEN.vid={k:`El ${I.texto} firmaste con ${D.empresa}`,big:['FICHAJE',String(I.anio)],n,l:'días con la camiseta de Marathon'};
-  return `<section class="sec s1 fich" data-ink="dark" data-lvl="1"><p class="k rv">El ${E(I.texto)} firmaste con ${E(D.empresa)}</p><p class="disp big rv d1">FICHAJE<br>${I.anio}</p>
+function fichInner(){const I=D.ingreso,n=diasHoy(),antes=D.equipo?D.equipo.antes:0;
+  TEN.share=[fmt(n),'días en la cancha'];TEN.vid={k:`El ${I.texto} firmaste con ${D.empresa}`,big:['FICHAJE',String(I.anio)],n,l:'días con la camiseta de Marathon'};
+  return `<p class="k rv">El ${E(I.texto)} firmaste con ${E(D.empresa)}</p><p class="disp big rv d1">FICHAJE<br>${I.anio}</p>
 <p class="disp huge rv d2 pulse" data-count="${n}">0</p><p class="k rv d2">días con la camiseta de Marathon</p>
-<p class="sub rv d3" style="font-weight:600">${antes?`<b>${fmt(antes)} compañeros</b> ya te estaban esperando. `:''}Estamos muy felices de que seas parte del equipo. Lo mejor de tu primera temporada completa está por venir. ⚽</p></section>`}
+<p class="sub rv d3" style="font-weight:600">${antes?`<b>${fmt(antes)} compañeros</b> ya te estaban esperando. `:''}Estamos muy felices de que seas parte del equipo. Lo mejor de tu primera temporada completa está por venir. ⚽</p>`}
+function secFichaje(){TEN.done=true;return `<section class="sec s1 fich" data-ink="dark" data-lvl="1">${fichInner()}</section>`}
 function secPosicion(){const P=posData(),L=['Fichaje','Promesa','Titular','Capitán','Leyenda'];
   return `<section class="sec spos" data-ink="light" data-lvl="2"><div><p class="k rv">Tu posición en la cancha</p><p class="disp big rv d1 pulse">${P.t[0]}</p>
 <p class="sub rv d1" style="font-weight:600">Con ${P.dur} en ${E(D.empresa)}.${P.pct<=30?` Solo el <b>${P.pct}% del equipo</b> llegó tan lejos.`:''}</p></div>
@@ -410,15 +411,16 @@ function secPromo(){const P=D.promo;
 <div class="names">${P.nombres.map((n,k)=>`<span style="transition-delay:${.6+k*.12}s">${E(n)}</span>`).join('')}${P.n>P.nombres.length?`<span class="mas">+${P.n-P.nombres.length} más</span>`:''}</div></section>`}
 function secQuestion(){
   if(!D.ingreso){TEN.done=true;TEN.share=['365','días en la cancha'];TEN.vid=null;return `<section class="sec s1 neutral" data-ink="dark" data-lvl="1">${neutralHTML()}</section>`}
-  const otras=['Superdeporte','Fibran','Medeport','Equinox'].filter(x=>!D.empresa.startsWith(x));
+  const NV=esNuevo(),GR=TH.themeOf(D.empresa)==='marathon'?'EL GRUPO MARATHON':'EL GRUPO';
+  const otras=['Superdeporte','Fibran','Medeport','Equinox'].filter(x=>NV||!D.empresa.startsWith(x));
   return `<section class="sec s1 qsec" data-ink="dark" data-lvl="1" style="justify-content:flex-start;padding-top:64px"><div id="qbox">
 <p class="k rv">Antes de seguir, una pregunta rápida</p>
-<p class="disp q rv d1">¿HAS PERMANECIDO DE FORMA CONSECUTIVA EN ${U(D.empresa)} DESDE QUE INGRESASTE POR PRIMERA VEZ?</p>
-<div class="qopts rv d2"><button type="button" id="qyes">Sí</button><button type="button" id="qno">No</button></div>
-<div class="yr" id="yrbox" hidden><label for="yr">¿En qué año ingresaste por primera vez?</label><select id="yr"></select>
+<p class="disp q rv d1">${NV?`¿ES TU PRIMERA VEZ JUGANDO EN ${GR}?`:`¿HAS PERMANECIDO DE FORMA CONSECUTIVA EN ${U(D.empresa)} DESDE QUE INGRESASTE POR PRIMERA VEZ?`}</p>
+<div class="qopts rv d2"><button type="button" id="qyes">${NV?'Sí, es mi primera vez':'Sí'}</button><button type="button" id="qno">${NV?'No, ya había jugado aquí':'No'}</button></div>
+<div class="yr" id="yrbox" hidden><label for="yr">${NV?'¿En qué año jugaste con nosotros por primera vez?':'¿En qué año ingresaste por primera vez?'}</label><select id="yr"></select>
 <p class="lb">¿Dónde jugaste antes? <span style="font-weight:400;opacity:.7">(opcional)</span></p>
 <div class="chips" id="chips">${otras.map(o=>`<button type="button">${E(o)}</button>`).join('')}<button type="button">Otra</button></div>
-<button class="go" id="qok" type="button">Ver mi recorrido</button></div>
+<button class="go" id="qok" type="button">${NV?'Ver mi regreso':'Ver mi recorrido'}</button></div>
 <button class="skip" id="qskip" type="button">Prefiero saltar esta pregunta</button></div><div id="abox" hidden></div></section>`}
 function neutralHTML(){return `<p class="k rv">Este año</p><p class="disp big rv d1">TEMPORADA<br>2026</p><p class="disp huge rv d2 pulse" data-count="365">0</p><p class="k rv d2">días con la camiseta de Marathon</p>`}
 function secForm(){const F=D.formacion,above=F.horas>=F.mediana&&F.mediana>0,r=F.mediana?F.horas/F.mediana:0;
@@ -557,7 +559,7 @@ function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"
 
 function build(){
   NAME=D.camiseta;NUM=D.camiseta_num||'26';STRIPES=D.rayas||3;TEN.share=TEN.share||[fmt(D.ingreso?D.ingreso.dias:365),'días en la cancha'];
-  const S=[secIntro(),esNuevo()?secFichaje():secQuestion()];
+  const S=[secIntro(),secQuestion()];
   if(posData())S.push(secPosicion());
   if(D.promo&&D.promo.n)S.push(secPromo());
   if(D.formacion)S.push(secForm());
@@ -657,24 +659,29 @@ document.addEventListener('keydown',e=>{if(!secs.length||e.target.closest&&e.tar
 
 /* ---------- tenure question ---------- */
 function wireQuestion(){
-  const I=D.ingreso,qs=secs[TEN.q];
+  const I=D.ingreso,qs=secs[TEN.q],NV=esNuevo(),GRt=TH.themeOf(D.empresa)==='marathon'?'el Grupo Marathon':'el grupo';
   const qbox=qs.querySelector('#qbox'),abox=qs.querySelector('#abox'),yrbox=qs.querySelector('#yrbox'),yr=qs.querySelector('#yr');
-  yr.innerHTML='<option value="">Elige el año</option>'+Array.from({length:Math.max(0,I.anio-1960)},(_,k)=>I.anio-1-k).map(y=>`<option>${y}</option>`).join('');
+  yr.innerHTML='<option value="">Elige el año</option>'+Array.from({length:Math.max(0,I.anio-1960+(NV?1:0))},(_,k)=>I.anio-(NV?0:1)-k).map(y=>`<option>${y}</option>`).join('');
   let origin='';
   qs.querySelector('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('sel');[...b.parentNode.children].forEach(x=>x.classList.remove('sel'));if(on)b.classList.add('sel');origin=on?b.textContent:''});
   const show=html=>{qbox.hidden=true;abox.hidden=false;abox.innerHTML=html+'<p class="next rv d4">Desliza para seguir ↓</p><button class="skip" id="qre" type="button">Cambiar mi respuesta</button>';TEN.done=true;feed.classList.remove('lock');count(qs)};
-  qs.querySelector('#qyes').onclick=e=>{e.target.classList.add('sel');NUM=D.camiseta_num;TEN.share=[fmt(I.dias),'días en la cancha'];saveAnswer(true);
+  qs.querySelector('#qyes').onclick=e=>{if(NV){e.target.classList.add('sel');NUM=D.camiseta_num;saveAnswer(true);qs.classList.add('fich');show(fichInner());return}
+    e.target.classList.add('sel');NUM=D.camiseta_num;TEN.share=[fmt(I.dias),'días en la cancha'];saveAnswer(true);
     const tk=I.anio>=2026?`Llegaste en ${E(I.mes_anio.split(' de ')[0])} y ya juegas como local.`:`Desde ${E(I.mes_anio)} juegas con la camiseta de ${E(D.empresa)}.`;
     TEN.vid={k:I.texto,big:['DESDE TU','PRIMER DÍA'],n:I.dias,l:'días con la camiseta de Marathon',tk:[I.anio,tk]};show(`<p class="k rv">${E(I.texto)}</p><p class="disp big rv d1">DESDE TU<br>PRIMER DÍA</p><p class="disp huge rv d2 pulse" data-count="${I.dias}">0</p><p class="k rv d2">días con la camiseta de Marathon</p><div class="ticket rv d3"><b>${I.anio}</b><p>${tk}</p></div>`)};
   qs.querySelector('#qno').onclick=e=>{e.target.classList.add('sel');qs.querySelector('#qyes').classList.remove('sel');yrbox.hidden=false;if(qs.scrollHeight>qs.clientHeight+2)qs.classList.add('qn');yr.focus()};
   qs.querySelector('#qok').onclick=()=>{qs.scrollTop=0;
-    const y=+yr.value;if(!y||y>=I.anio){yr.style.borderColor='#d93a33';return}
+    const y=+yr.value;if(!y||(NV?y>I.anio:y>=I.anio)){yr.style.borderColor='#d93a33';return}
+    if(NV){const n=diasHoy(),t=2026-y+1;NUM=String(y).slice(-2);saveAnswer(false,y,origin);
+      TEN.share=[fmt(n),'días desde mi regreso'];TEN.vid={k:`Tu primera temporada con ${GRt} fue en ${y}`,big:['DE VUELTA','EN CASA'],n,l:'días desde tu regreso',tk:[I.anio,`Volviste en ${I.mes_anio} con ${D.empresa}.`]};
+      const path=origin&&origin!=='Otra'?`<div class="path rv d3"><span><small>Antes</small>${E(origin)}</span><i>→</i><span class="now"><small>Hoy</small>${E(D.empresa)}</span></div>`:'';
+      show(`<p class="k rv">Tu primera temporada con ${GRt} fue en ${y}</p><p class="disp big rv d1">DE VUELTA<br>EN CASA</p><p class="disp huge rv d2 pulse" data-count="${n}">0</p><p class="k rv d2">días desde tu regreso</p>${path}<p class="sub rv d3" style="margin-top:5cqw;font-weight:600">Qué bueno tenerte de vuelta. Tu experiencia hace más grande a este equipo.</p><div class="ticket rv d4"><b>${I.anio}</b><p>Volviste en ${E(I.mes_anio)} con ${E(D.empresa)}.</p></div>`);return}
     const t=2026-y+1;NUM=String(y).slice(-2);TEN.share=[String(t),'temporadas en el grupo'];TEN.vid={k:`Desde ${y} con ${TH.themeOf(D.empresa)==='marathon'?'el Grupo Marathon':'el grupo'}`,big:['GRAN','RECORRIDO'],n:t,l:'temporadas con el grupo',tk:[I.anio,`Desde ${I.mes_anio} juegas de forma consecutiva con ${D.empresa}.`]};saveAnswer(false,y,origin);
     const path=origin&&origin!=='Otra'?`<div class="path rv d3"><span><small>Antes</small>${E(origin)}</span><i>→</i><span class="now"><small>Hoy</small>${E(D.empresa)}</span></div>`:'';
     show(`<p class="k rv">Desde ${y} con ${TH.themeOf(D.empresa)==='marathon'?'el Grupo Marathon':'el grupo'}</p><p class="disp big rv d1">GRAN<br>RECORRIDO</p><p class="disp huge rv d2 pulse" data-count="${t}">0</p><p class="k rv d2">temporadas con el grupo</p>${path}<p class="sub rv d3" style="margin-top:5cqw;font-weight:600">Tu experiencia y todo tu recorrido por el grupo hacen más grande a este equipo.</p><div class="ticket rv d4"><b>${I.anio}</b><p>Desde ${E(I.mes_anio)} juegas de forma consecutiva con ${E(D.empresa)}.</p></div>`)};
-  qs.querySelector('#qskip').onclick=()=>{if(TEN.done)return;TEN.share=['365','días en la cancha'];TEN.vid=null;show(neutralHTML())};
+  qs.querySelector('#qskip').onclick=()=>{if(TEN.done)return;if(NV){qs.classList.add('fich');show(fichInner());return}TEN.share=['365','días en la cancha'];TEN.vid=null;show(neutralHTML())};
   feed.addEventListener('scroll',()=>{const top=qs.offsetTop;if(!TEN.done&&feed.scrollTop>top+4){feed.scrollTop=top;feed.classList.add('lock')}},{passive:true});
-  abox.addEventListener('click',e=>{if(e.target.id!=='qre')return;qs.classList.remove('qn');TEN.done=false;NUM=D.camiseta_num;abox.hidden=true;abox.innerHTML='';qbox.hidden=false;yrbox.hidden=true;yr.value='';origin='';qs.querySelectorAll('.qopts button,#chips button').forEach(b=>b.classList.remove('sel'));feed.classList.add('lock')});
+  abox.addEventListener('click',e=>{if(e.target.id!=='qre')return;qs.classList.remove('qn','fich');TEN.done=false;NUM=D.camiseta_num;abox.hidden=true;abox.innerHTML='';qbox.hidden=false;yrbox.hidden=true;yr.value='';origin='';qs.querySelectorAll('.qopts button,#chips button').forEach(b=>b.classList.remove('sel'));feed.classList.add('lock')});
 }
 /* ---------- jersey ---------- */
 const P=[[95,20],[122,8],[150,30],[178,8],[205,20],[272,62],[246,124],[214,108],[214,304],[86,304],[86,108],[54,124],[28,62]];
@@ -1008,6 +1015,8 @@ function makeVideo(ac,onP){return new Promise(async(res,rej)=>{
 const lg=document.getElementById('login'),ci=document.getElementById('ci'),msg=document.getElementById('lmsg'),btn=document.getElementById('lbtn');
 async function enter(e){
   e.preventDefault();
+  /* RUT chileno: solo se prueba sin dígito verificador si el dígito es correcto (evita abrir el recap de otra persona por un error de tipeo) */
+  const rutOK=t=>{const r=String(t).toUpperCase().replace(/[^0-9K]/g,'');if(r.length<8||r.length>9||/K./.test(r))return false;const b=r.slice(0,-1),d=r.slice(-1);let m=2,sum=0;for(let i=b.length-1;i>=0;i--){sum+=+b[i]*m;m=m===7?2:m+1}const x=11-sum%11,dv=x===11?'0':x===10?'K':String(x);return dv===d&&d!=='K'};
   const v=ci.value.replace(/\D/g,'');
   if(v.length<6){msg.textContent='Escribe tu número de cédula completo.';return}
   btn.disabled=true;btn.textContent='Buscando tu temporada…';msg.textContent='';
@@ -1016,9 +1025,9 @@ async function enter(e){
     let res;
     if(DEMO){const r=await fetch('demo.json');res={token:null,data:await r.json()}}
     else{res=await rpc('wrapped_get_recap',{p_cedula:v});
-      if(res&&res.error==='no_encontrado'&&(/[-kK]/.test(ci.value)||v.length===9))res=await rpc('wrapped_get_recap',{p_cedula:v.slice(0,-1)})}
+      if(res&&res.error==='no_encontrado'&&rutOK(ci.value))res=await rpc('wrapped_get_recap',{p_cedula:v.slice(0,-1)})}
     if(!res||res.error){
-      msg.textContent=res&&res.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':(++FAILS)>=2?'No encontramos ese número. Escríbelo sin puntos ni guiones. Si sigue sin aparecer, escríbele a Talento Humano de tu país y lo revisamos.':'No encontramos esa cédula. Revisa el número e intenta otra vez.';
+      msg.textContent=res&&res.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':(++FAILS)>=2?'No encontramos ese número. Revisa que esté completo. Si sigue sin aparecer, escríbele a Talento Humano de tu país y lo revisamos.':'No encontramos esa cédula. Revisa el número e intenta otra vez.';
       if(audio){audio.el.pause()}
     }else{
       const want=TH.themeOf(res.data.empresa);
