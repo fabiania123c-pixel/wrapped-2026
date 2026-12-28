@@ -63,6 +63,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <div class="feed" id="feed"><style>
 .hl{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.9;letter-spacing:-.005em;margin:0;font-size:12.5cqw;text-transform:uppercase}
 .num{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.8;margin:0;font-size:42cqw;letter-spacing:-.02em}
+.unit{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.9;margin:1cqw 0 0;font-size:11cqw;text-transform:uppercase}
+.sx{font-size:max(14px,4.1cqw);font-weight:600;margin:2.4cqw 0 0;line-height:1.4}
 .ft{margin-top:auto;font-size:max(11px,3cqw);opacity:.6;font-weight:600;letter-spacing:.01em}
 .kk{font-size:max(14px,4.2cqw);font-weight:700;margin:0 0 1.5cqw;opacity:.85}
 .gold{color:var(--g)}
@@ -85,7 +87,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .it .hl{font-size:16cqw}
 /* plantel */
 .pl{background:#fff;color:var(--d);gap:2cqw}
-.pl .num{color:var(--m)}
+.pl .num{color:var(--m);font-size:37cqw}
 .crowd{display:grid;grid-template-columns:repeat(48,1fr);gap:.45cqw;margin:4cqw 0 3cqw}
 .crowd b{aspect-ratio:1;border-radius:50%;background:#e8effa;transition:background .25s}
 .crowd b.lit{background:var(--m)}.crowd b.lit.pe{background:#d91023}.crowd b.lit.cl{background:#0b2556}.crowd b.lit.bo{background:#1f9d55}
@@ -109,8 +111,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .shirts svg{width:100%;opacity:0}.in .shirts svg{animation:drop .45s cubic-bezier(.3,1.4,.5,1) forwards}
 /* generaciones */
 .ge{background:var(--ice);color:var(--d);gap:2cqw}
-.ge .hl{color:var(--m);font-size:11cqw}
-.team{display:grid;gap:4.4cqw;margin:6cqw 0 5cqw}
+.ge .hl{color:var(--m);font-size:10.5cqw}
+.team{display:grid;gap:3.6cqw;margin:4cqw 0 3cqw}
 .gr{display:grid;grid-template-columns:23cqw 1fr 14cqw;align-items:center;gap:3cqw;opacity:0;transform:translateX(-12cqw);transition:opacity .5s,transform .7s cubic-bezier(.2,1.1,.3,1)}
 .in .gr{opacity:1;transform:none}
 .gr .yr{white-space:nowrap;font:900 6.2cqw/1 "Big Shoulders Display",sans-serif;color:var(--m)}
@@ -118,7 +120,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .gr .ppl{display:flex;flex-wrap:wrap;gap:.5cqw;align-items:center}
 .gr .ppl svg{width:3.2cqw;height:4.8cqw}
 .gr > b{font:900 8.4cqw/1 "Big Shoulders Display",sans-serif;text-align:right}
-.ge .close{font:900 8cqw/1 "Big Shoulders Display",sans-serif;color:var(--m);margin-top:0;opacity:0;transform:scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.ge .close{font:900 6.6cqw/1 "Big Shoulders Display",sans-serif;color:var(--m);margin-top:0;opacity:0;transform:scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
 .in .ge .close,.ge.in .close{opacity:1;transform:none}
 /* leyendas */
 .le{background:var(--m);gap:2cqw}
@@ -134,18 +136,20 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 /* talento */
 .ta{background:var(--n);gap:2cqw}
 .ta .num{color:var(--g)}
-.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;width:56cqw;aspect-ratio:1;align-self:center;margin:auto 0}
+.nbox{margin:auto 0;align-self:center;display:grid;grid-template-columns:auto 44cqw;grid-template-rows:44cqw auto;gap:1.6cqw}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;width:44cqw;aspect-ratio:1}
+.ax{font-size:max(10px,2.7cqw);font-weight:700;opacity:.6}.ax.y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}.ax.x{grid-column:2;text-align:center}
 .nine i{border-radius:2cqw;background:rgba(255,255,255,.08);transition:background .4s,box-shadow .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
 .in .nine i.key{background:var(--g);box-shadow:0 0 6cqw rgba(255,194,51,.55);transform:scale(1.04)}
 /* formacion */
 .fo{background:var(--d);gap:2cqw}
 .fo .num{font-size:25cqw;white-space:nowrap}
 .yrs{display:grid;grid-template-columns:repeat(5,1fr);gap:2cqw;margin:auto 0}
-.yrs i{aspect-ratio:1;border-radius:2cqw;background:rgba(255,255,255,.08);display:grid;place-items:center;font:900 6cqw/1 "Big Shoulders Display",sans-serif;color:rgba(255,255,255,.25);transition:background .3s,color .3s}
+.yrs i{aspect-ratio:1;border-radius:2cqw;background:rgba(255,255,255,.08);display:grid;place-items:center;text-align:center;font:900 4.6cqw/1 "Big Shoulders Display",sans-serif;color:rgba(255,255,255,.25);transition:background .3s,color .3s}
 .in .yrs i{background:var(--sky);color:var(--d)}
 /* gc */
 .gc{background:linear-gradient(170deg,var(--m),var(--d) 80%);gap:2cqw}
-.gc .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:4cqw;margin:auto 0}
+.gc .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:4cqw;margin:4cqw 0 2cqw}
 .gc .num{color:var(--g);font-size:40cqw}
 .tower{display:flex;flex-direction:column-reverse;align-items:center}
 .tower svg{width:80%;margin-top:-8cqw;opacity:0}.in .tower svg{animation:drop .5s cubic-bezier(.3,1.3,.5,1) forwards}
@@ -173,7 +177,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .in .sb div{opacity:1;transform:none}
 .sb b{display:block;font:900 12cqw/1 "Big Shoulders Display",sans-serif;color:var(--g)}
 .sb span{font-weight:600;font-size:max(12px,3.3cqw);opacity:.85}
-@container (max-height:700px){.team{gap:2.6cqw;margin:3cqw 0 3cqw}.ge .hl{font-size:9.6cqw}.gr .ppl svg{width:2.9cqw;height:4.3cqw}.ge .close{font-size:7cqw}.steps{margin-top:2cqw}.le .close{margin-top:2cqw}}
+@container (max-height:700px){.team{gap:1.8cqw;margin:2cqw 0 2cqw}.ge .hl{font-size:9cqw}.ge .kk{margin-bottom:.5cqw}.gr .ppl svg{width:2.9cqw;height:4.3cqw}.ge .close{font-size:7cqw}.steps{margin-top:2cqw}.le .close{margin-top:2cqw}}
 /* gracias / 2027 */
 .gx{background:var(--d);justify-content:space-between;align-items:center;text-align:center;padding-bottom:7cqh}
 .gx canvas{width:100%;flex:1;display:block}
@@ -183,7 +187,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 
 <section class="sec s0" data-ink="light" data-lvl="0">
 <div class="mq disp" id="mq" aria-hidden="true"></div>
-<div class="card rv"><p class="k">Andrés.</p><h1 class="disp" style="margin-top:2cqw">SEGUNDA TEMPORADA COMO DT</h1>
+<div class="card rv"><p class="k">Andrés, terminó tu segunda temporada como DT. Esto es lo que construiste con tu equipo.</p><h1 class="disp" style="margin-top:2cqw">TU TEMPORADA 2026</h1>
 <button class="go" id="go" type="button"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>Salir a la cancha</button></div>
 <span class="hint">Desliza hacia abajo</span>
 </section>
@@ -195,76 +199,87 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <section class="sec pl" data-ink="dark" data-lvl="1">
 <p class="kk rv">Tu plantel 2026</p>
 <p class="num rv d1 pulse" data-count="5560">0</p>
-<p class="hl rv d2" style="color:var(--d)">TE SIGUEN.</p>
+<p class="unit rv d1" style="color:var(--d)">COLABORADORES</p>
+<p class="sx rv d2">Cuatro países. Una sola camiseta. Y todos juegan en tu equipo.</p>
 <div class="crowd" id="crowd" aria-hidden="true"></div>
 <div class="leg2 rv d3"><span><i style="background:var(--m)"></i>Ecuador 3.354</span><span><i style="background:#d91023"></i>Perú 1.408</span><span><i style="background:#0b2556"></i>Chile 703</span><span><i style="background:#1f9d55"></i>Bolivia 95</span></div>
-<p class="ft rv d4">4 países. Una sola camiseta.</p>
+<p class="ft rv d4">Cada punto = 5 colaboradores · cierre de noviembre 2026</p>
 </section>
 
 <section class="sec ot" data-ink="light" data-lvl="2">
-<p class="hl rv">TU ONCE TITULAR</p>
+<div><p class="kk rv">Tu once titular</p><p class="hl rv d1" style="font-size:12cqw">4 VERTICALES, UN SOLO EQUIPO</p></div>
 <div class="pitch" id="pitch"><i class="bx t"></i><i class="bx b"></i></div>
-<p class="ft rv d4">Colaboradores por vertical · cierre de noviembre 2026</p>
+<p class="sx rv d4" style="margin:0">Cada una con su estilo. Todas con la misma camiseta.</p>
+<p class="ft rv d4" style="margin-top:1cqw">Colaboradores por vertical · cierre de noviembre 2026</p>
 </section>
 
 <section class="sec fi" data-ink="light" data-lvl="2">
+<p class="kk rv">Este año le diste trabajo a</p>
 <p class="num rv d1 pulse" data-count="243">0</p>
-<p class="hl rv d2">FAMILIAS EMPEZARON EL AÑO CON TRABAJO</p>
+<p class="unit rv d1">FAMILIAS</p>
+<p class="sx rv d2">Casi 5 fichajes por semana. Detrás de cada uno, una familia que empezó el año con trabajo.</p>
 <div class="shirts" id="shirts" aria-hidden="true"></div>
-<p class="ft rv d4">Fichajes 2026 del equipo administrativo</p>
+<p class="ft rv d4">Fichajes 2026 del equipo administrativo · Ecuador 164 · Perú 45 · Bolivia 18 · Chile 16</p>
 </section>
 
 <section class="sec ge" data-ink="dark" data-lvl="3">
-<p class="hl rv">CUATRO GENERACIONES. UN SOLO VESTUARIO.</p>
+<p class="kk rv">Tu vestuario</p><p class="hl rv d1">4 GENERACIONES EN LA MISMA CANCHA</p>
 <div class="team" id="team"></div>
-<p class="close">DEL DE 18 AL DE 75.</p>
+<p class="close">DE 18 A 75 AÑOS. UN SOLO EQUIPO.</p>
 <p class="ft" style="margin-top:0">1 figura = 20 personas · equipo administrativo</p>
 </section>
 
 <section class="sec le" data-ink="light" data-lvl="3">
-<p class="hl rv">HAY QUIENES NUNCA SE FUERON.</p>
+<p class="kk rv">Las leyendas del equipo</p>
+<p class="hl rv d1">GENTE QUE SE QUEDA</p><p class="sx rv d2" style="margin-top:1cqw">La lealtad no se compra: se construye.</p>
 <div class="steps">
-<div class="stp"><b data-count="371" style="transition-delay:.5s">0</b><i style="--h:30cqh;transition-delay:.4s"></i><span>+10 años</span></div>
-<div class="stp"><b data-count="113" style="transition-delay:1.2s">0</b><i style="--h:22cqh;transition-delay:1.1s"></i><span>+20 años</span></div>
-<div class="stp"><b data-count="36" style="transition-delay:1.9s">0</b><i style="--h:14cqh;transition-delay:1.8s"></i><span>+30 años</span></div>
+<div class="stp"><b data-count="371" style="transition-delay:.5s">0</b><i style="--h:26cqh;transition-delay:.4s"></i><span>con más de 10 años</span></div>
+<div class="stp"><b data-count="113" style="transition-delay:1.2s">0</b><i style="--h:19cqh;transition-delay:1.1s"></i><span>con más de 20 años</span></div>
+<div class="stp"><b data-count="36" style="transition-delay:1.9s">0</b><i style="--h:12cqh;transition-delay:1.8s"></i><span>con más de 30 años</span></div>
 </div>
-<p class="close" style="transition-delay:2.6s">UNO, DESDE 1982.</p>
-<p class="ft">Equipo administrativo</p>
+<p class="close" style="transition-delay:2.6s;font-size:7.6cqw">EL MÁS ANTIGUO ESTÁ CON NOSOTROS DESDE 1982.</p>
+<p class="ft">Colaboradores del equipo administrativo</p>
 </section>
 
 <section class="sec it" data-ink="light" data-lvl="5" data-wh="1"><div class="beams"></div>
-<div class="clock">2T</div><p class="hl rv d2">SEGUNDO TIEMPO</p><p class="kk rv d3">Tu juego</p>
+<div class="clock">2T</div><p class="hl rv d2">SEGUNDO TIEMPO</p><p class="kk rv d3">Lo que lograron juntos</p>
 </section>
 
 <section class="sec ta" data-ink="light" data-lvl="3">
-<p class="num rv d1 pulse" data-count="147">0</p>
-<p class="hl rv d2">JUGADORES QUE NO PUEDES PERDER.</p>
-<div class="nine" id="nine" aria-label="9-box con la L de talento iluminada"></div>
-<p class="ft rv d4">La L de talento · de 240 posiciones administrativas evaluadas</p>
+<p class="kk rv">Tus jugadores clave</p>
+<p class="num rv d1 pulse" data-count="147" style="font-size:36cqw">0</p>
+<p class="unit rv d1 gold">TALENTOS EN LA L</p>
+<p class="sx rv d2">Alto desempeño y alto potencial: el talento que sostiene el negocio hoy y lo va a liderar mañana.</p>
+<div class="nbox"><span class="ax y">Potencial ↑</span><div class="nine" id="nine" aria-label="9-box con la L de talento iluminada"></div><span class="ax x">Desempeño →</span></div>
+<p class="ft rv d4">De 240 posiciones administrativas analizadas con sus líderes · 3.646 colaboradores evaluados en Play2Win</p>
 </section>
 
 <section class="sec fo" data-ink="light" data-lvl="3">
-<p class="hl rv">TU EQUIPO ENTRENÓ 10 AÑOS SIN PARAR.</p>
+<p class="kk rv">Tu equipo entrenó</p>
+<p class="num rv d1 pulse" style="font-size:25cqw;white-space:nowrap"><span data-count="88275">0</span> H</p>
+<p class="unit rv d1">DE FORMACIÓN</p>
+<p class="sx rv d2">Es como entrenar <b>10 años seguidos</b>, día y noche, sin parar. Tu equipo lo hizo en uno solo.</p>
 <div class="yrs" id="yrs" aria-hidden="true"></div>
-<p class="num rv d2 pulse"><span data-count="88275">0</span> H</p>
-<p class="ft rv d4">Horas de formación del equipo administrativo</p>
+<p class="ft rv d4">Cada cuadro = 1 año sin parar · 766 colaboradores del equipo administrativo se capacitaron</p>
 </section>
 
 <section class="sec gc" data-ink="light" data-lvl="3">
-<div class="row"><p class="num rv d1 pulse" data-count="504">0</p><div class="tower" id="tower" aria-hidden="true"></div></div>
-<p class="hl rv d2">VECES ALGUIEN DIJO: GRACIAS, CRACK.</p>
-<p class="ft rv d4">Game Changers entre compañeros · Ecuador</p>
+<p class="kk rv">Una cultura que se reconoce</p>
+<div class="row"><div><p class="num rv d1 pulse" data-count="504">0</p><p class="unit rv d1">GAME CHANGERS</p></div><div class="tower" id="tower" aria-hidden="true"></div></div>
+<p class="sx rv d2">504 veces un compañero le dijo a otro: <b>gracias, crack</b>. 180 personas reconocidas por su trabajo en equipo. Esa cultura se contagia desde arriba.</p>
+<p class="ft rv d4">Game Changers 2026 · Ecuador</p>
 </section>
 
 <section class="sec hi" data-ink="light" data-lvl="4">
-<p class="hl rv">TU EQUIPO TAMBIÉN ES TU HINCHA.</p>
-<div class="big2"><div style="transition-delay:.5s"><b data-count="20116">0</b><span>compras con su código</span></div><div style="transition-delay:1.1s"><b data-count="9927">0</b><span>veces eligieron Marathon</span></div></div>
-<p class="ft rv d4">Equipo administrativo</p>
+<p class="kk rv">Tu equipo también es tu hincha</p>
+<div class="big2"><div style="transition-delay:.4s"><b data-count="20116">0</b><span>compras con su código de colaborador</span></div><div style="transition-delay:1s"><b data-count="9927">0</b><span>veces eligieron Marathon</span></div></div>
+<p class="sx rv d3">Cuando tu gente compra lo que vende, la marca está viva por dentro.</p>
+<p class="ft rv d4">Compras 2026 del equipo administrativo</p>
 </section>
 
 <section class="sec me" data-ink="light" data-lvl="4">
-<p class="hl rv">Y AFUERA TAMBIÉN SE NOTA.</p>
-<div class="plaque"><small>Ranking Merco Empresas Ecuador 2026</small><b>#77</b><p>de las 100 empresas con mejor reputación del país</p><hr><b class="b2">#7</b><p>en comercio al por mayor y menor</p></div>
+<p class="kk rv">Los goles del año</p><p class="hl rv d1">Y AFUERA TAMBIÉN SE NOTA.</p>
+<div class="plaque"><small>Ranking Merco Empresas Ecuador 2026</small><b>#77</b><p>de las 100 empresas con mejor reputación del país</p><hr><b class="b2">#7</b><p>en comercio al por mayor y menor</p></div><p class="sx rv d4" style="margin:0">Los goles los mete el equipo. La táctica, el DT.</p>
 </section>
 
 <section class="sec mk" data-ink="light" data-lvl="4" data-wh="3">
@@ -290,7 +305,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 </style>
 <section class="sec s12" data-ink="light" data-lvl="5">
 <div class="lights"></div>
-<div><p class="hl rv" style="font-size:14cqw">ESTA ES TUYA, DT.</p></div>
+<div><p class="kk rv">El que arma el equipo</p><p class="hl rv d1" style="font-size:14cqw">ESTA ES TUYA, DT.</p></div>
 <div class="kitbox" id="kitbox" aria-label="Camiseta 3D de Andrés"></div>
 <p class="why rv d2">Cuatro rayas: las cuatro verticales. Arrástrala para girarla.</p>
 <div class="acts rv d3"><button class="btn" id="again" type="button">Ver de nuevo</button><button class="btn pri" id="share" type="button">Guardar mi camiseta</button></div>
@@ -304,7 +319,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 
 <section class="sec fin" data-ink="light" data-lvl="2">
 <p class="kk rv">El próximo partido ya empezó.</p>
-<p class="hl rv d1 pulse">TEMPORADA 2027</p>
+<p class="hl rv d1 pulse">TEMPORADA 2027</p><p class="sx rv d2" style="max-width:80%">Gracias por armar el equipo, Andrés. Ahora, a ganar la siguiente.</p>
 </section>
 
 </div>
@@ -330,13 +345,13 @@ function lightCrowd(){cancelAnimationFrame(ct);cEls.forEach(b=>b.className='');i
 const shirt='M38 8 L48 4 Q60 12 72 4 L82 8 L108 24 L98 48 L86 42 L86 116 L34 116 L34 42 L22 48 L12 24 Z';
 document.getElementById('shirts').innerHTML=Array.from({length:243},(_,k)=>`<svg viewBox="0 0 120 120" style="animation-delay:${.8+k*.008}s"><path d="${shirt}" fill="${k%5?'#8cc0ff':'#ffffff'}"/></svg>`).join('');
 const jer=(c,s)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}"><path d="${shirt}" fill="${c}"/><path d="M48 4 Q60 12 72 4" stroke="#fff" stroke-width="5" fill="none"/></svg>`;
-const VT=[['Marathon',2812,'#1b5fb0',50,21],['Equinox',1486,'#111',23,51],['Fibran',957,'#ffffff',77,51],['Medeport',305,'#3a3a3a',50,80]],vmx=2812;
+const VT=[['Marathon',2812,'#1b5fb0',50,21],['Equinox',1486,'#e8641f',23,51],['Fibran',957,'#ffffff',77,51],['Medeport',305,'#111111',50,80]],vmx=2812;
 document.getElementById('pitch').insertAdjacentHTML('beforeend',VT.map(([n,h,c,x,y],k)=>{const s=Math.round(46+56*Math.sqrt(h/vmx));return `<div class="ply" style="left:${x}%;top:${y}%;transition-delay:${.4+k*.45}s">${jer(c,s)}<b data-count="${h}">0</b><span>${n}</span></div>`}).join(''));
 const person=c=>`<svg viewBox="0 0 10 15"><circle cx="5" cy="3.2" r="3" fill="${c}"/><path d="M0 15 Q0 7 5 7 Q10 7 10 15Z" fill="${c}"/></svg>`;
 const GEN=[['1946–64','Baby Boomers',16,'#8cc0ff'],['1965–80','Gen X',204,'#2f7be0'],['1981–96','Millennials',554,'#0b2556'],['1997–08','Gen Z',358,'#1b5fb0']];
 document.getElementById('team').innerHTML=GEN.map(([y,n,v,c],k)=>`<div class="gr" style="transition-delay:${.6+k*.75}s"><p class="yr">${y}<small>${n}</small></p><div class="ppl">${Array.from({length:Math.max(1,Math.round(v/20))},()=>person(c)).join('')}</div><b data-count="${v}" data-delay="${.6+k*.75}">0</b></div>`).join('');
 document.querySelector('.ge .close').style.transitionDelay='3.7s';
-document.getElementById('yrs').innerHTML=Array.from({length:10},(_,k)=>`<i style="transition-delay:${.5+k*.22}s">${2017+k}</i>`).join('');
+document.getElementById('yrs').innerHTML=Array.from({length:10},(_,k)=>`<i style="transition-delay:${.9+k*.22}s">AÑO ${k+1}</i>`).join('');
 const coin=t=>`<svg viewBox="0 0 100 40"><ellipse cx="50" cy="24" rx="46" ry="13" fill="#b9791a"/><rect x="4" y="16" width="92" height="8" fill="#b9791a"/><ellipse cx="50" cy="16" rx="46" ry="13" fill="#ffc233"/><ellipse cx="50" cy="16" rx="34" ry="9" fill="none" stroke="#e09a1f" stroke-width="3"/>${t?'<text x="50" y="21" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="15" fill="#8a5a10">GC</text>':''}</svg>`;
 const tw=document.getElementById('tower');tw.innerHTML=Array.from({length:9},(_,k)=>coin(k===8)).join('');[...tw.children].forEach((c,k)=>c.style.animationDelay=(.5+k*.13)+'s');
 const nine=document.getElementById('nine');const KEY=[1,2,5];nine.innerHTML=Array.from({length:9},(_,k)=>`<i class="${KEY.includes(k)?'key':''}" style="transition-delay:${KEY.includes(k)?(.9+KEY.indexOf(k)*.45):0}s"></i>`).join('');
