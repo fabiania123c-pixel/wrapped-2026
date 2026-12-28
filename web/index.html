@@ -323,7 +323,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <span class="demo" id="demo" hidden>Modo demo</span>
 <div><p class="k" style="font-weight:600">Terminó la temporada</p><h1 class="disp">TU TEMPORADA 2026</h1></div>
 <form id="lform" autocomplete="off"><label for="ci">Ingresa tu cédula, DNI o RUT</label>
-<input id="ci" name="ci" inputmode="numeric" pattern="[0-9]*" maxlength="13" placeholder="Solo números" required>
+<input id="ci" name="ci" inputmode="numeric" pattern="[0-9]*" maxlength="13" required>
 <button id="lbtn" type="submit">Ver mi temporada</button>
 <p class="lmsg" id="lmsg" role="alert"></p></form>
 </div>
@@ -337,6 +337,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <script src="three.min.js"></script>
 <script src="Tone.js"></script>
 <script type="text/plain" id="app">
+var FAILS=0;
 {
 document.documentElement.classList.add('js');
 const CFG=window.CFG||{};
@@ -932,7 +933,7 @@ async function enter(e){
     else{res=await rpc('wrapped_get_recap',{p_cedula:v});
       if(res&&res.error==='no_encontrado'&&(/[-kK]/.test(ci.value)||v.length===9))res=await rpc('wrapped_get_recap',{p_cedula:v.slice(0,-1)})}
     if(!res||res.error){
-      msg.textContent=res&&res.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':'No encontramos esa cédula. Revisa el número e intenta otra vez.';
+      msg.textContent=res&&res.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos e intenta de nuevo.':(++FAILS)>=2?'No encontramos ese número. Escríbelo sin puntos ni guiones. Si sigue sin aparecer, escríbele a Talento Humano de tu país y lo revisamos.':'No encontramos esa cédula. Revisa el número e intenta otra vez.';
       if(audio){audio.el.pause()}
     }else{
       const want=TH.themeOf(res.data.empresa);
