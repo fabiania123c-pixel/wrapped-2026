@@ -285,6 +285,18 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .crowd{display:grid;grid-template-columns:repeat(19,1fr);gap:1cqw}
 .s7 .huge{font-size:36cqw}
 .s9 .disp{font-size:19cqw}
+.dt1{background:var(--w);color:var(--d);justify-content:center;gap:2cqw}.dt1 .big{color:var(--m);font-size:15cqw}.dt1 .huge{font-size:62cqw;line-height:.78;color:var(--d)}
+.dto{background:var(--d);color:#fff;gap:3cqw}.dto .big{font-size:12cqw;color:var(--sky)}
+.pitch{position:relative;flex:1;min-height:0;border:2px solid rgba(255,255,255,.35);border-radius:3cqw;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 12.5%,transparent 12.5% 25%),var(--m)}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.35)}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:22cqw;height:22cqw;margin:-11cqw;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.pitch .ar{position:absolute;left:25%;right:25%;height:10%;border:2px solid rgba(255,255,255,.35)}.pitch .ar.t{top:-2px;border-top:0}.pitch .ar.b{bottom:-2px;border-bottom:0}
+.pl{position:absolute;z-index:1;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;text-align:center}
+.in .pl{transform:translate(-50%,-50%);opacity:1}.pl b{display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--d);font:900 7cqw/1 "Big Shoulders Display",Impact,sans-serif;box-shadow:0 2cqw 5cqw rgba(0,0,0,.3)}
+.pl span{font-weight:800;font-size:max(13px,3.8cqw);background:var(--d);padding:.8cqw 2.6cqw;border-radius:99px;white-space:nowrap}.pl small{display:block;font-weight:500;font-size:max(11px,2.9cqw);opacity:.85;max-width:36cqw;line-height:1.2}
+.dtf{background:var(--ice);color:var(--d);gap:3cqw}.dtf .huge{color:var(--m);font-size:44cqw}.dtf .u{font-size:9cqw;color:var(--d);margin-top:-2cqw}
+.bars{display:grid;gap:2.6cqw;margin-top:2cqw}.bars div{display:grid;grid-template-columns:7.5cqw 1fr 12cqw;align-items:center;gap:2.6cqw;font-weight:800;font-size:max(14px,4cqw)}
+.bars .flag{width:7.5cqw;height:5cqw;border-radius:.8cqw}.bars i{height:3.6cqw;border-radius:99px;background:var(--m);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}.in .bars i{transform:scaleX(var(--p))}.bars em{font-style:normal;text-align:right}
+.nota{font-size:max(12px,3.2cqw);opacity:.75;margin:0}
 .s7.vt{justify-content:space-between;text-align:left;align-items:stretch;gap:4cqw}.s7.vt .huge{font-size:44cqw;color:var(--m)}.s7.vt .u{font-size:11cqw;color:var(--sky);margin-top:-2cqw}.s7.vt .sub{font-size:max(15px,4.3cqw)}
 </style>
 <style>
@@ -528,7 +540,8 @@ function secRegion(){const {R,tot,np}=regData();
   return `<section class="sec sreg" data-ink="light" data-lvl="4"><div><p class="k rv">Tu cumpleaños no tiene fronteras</p><p class="disp big rv d1">${U(R.fecha)}</p><p class="sub rv d1" style="font-weight:600">Ese día también soplan velas en:</p></div>
 <div class="ctry">${PAISES.map(([p,f],k)=>{const n=R.gemelos[p]||0;return `<div class="${n?'on':''}" style="transition-delay:${.4+k*.25}s"><em>${flagSVG(p)}</em><b>${E(p.toUpperCase())}</b><small>${n?`${n} ${n===1?'persona':'personas'}`:'—'}</small></div>`}).join('')}</div>
 <p class="sub rv d3" style="font-weight:600"><b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.</p></section>`}
-function selData(){const R=D.region;return R&&R.tam?R:null}
+const HC={Ecuador:3354,'Perú':1408,Chile:703,Bolivia:95};/* headcount regional cierre nov 2026 */
+function selData(){const R=D.region;if(R)R.tam=HC;return R&&R.tam?R:null}
 function secSeleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl=D.pais&&FLAGS[D.pais]?flagSVG(D.pais):'';
   return `<section class="sec ssel" data-ink="light" data-lvl="4"><div><p class="k rv">Y no jugaste solo</p><p class="disp huge rv d1 pulse" data-count="${tot}">0</p><p class="sub rv d1" style="font-weight:600">colaboradores en 4 países. <b>Una sola camiseta.</b></p></div>
 <div class="ctry">${PAISES.map(([p,f],k)=>`<div class="on${p===D.pais?' me':''}" style="transition-delay:${.4+k*.2}s"><em>${flagSVG(p)}</em><b data-count="${R.tam[p]||0}">0</b><small>${E(p)}</small></div>`).join('')}</div>
@@ -553,12 +566,36 @@ function secCol(){const K=D.colectivo;
 ${colItems().map(([n,l],k)=>`<div class="st rv d${k+1}"><p class="disp" data-count="${n}">0</p><p>${l}</p></div>`).join('')}</section>`}
 function secVideo(){return `<section class="sec s11" data-ink="light" data-lvl="1"><p class="disp rv" style="font-size:14cqw">ANTES DEL PITAZO FINAL, ALGUIEN QUIERE DECIRTE ALGO</p>
 <div class="vid rv d1" style="aspect-ratio:9/16;height:60cqh;align-self:center;width:auto"><video id="ceo" src="${E(CFG.VIDEO_URL)}" poster="${E(CFG.VIDEO_URL.replace(/\.mp4$/,'.jpg'))}" playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div class="lower">${CFG.VIDEO_NOMBRE?`<b>${E(CFG.VIDEO_NOMBRE)}</b>`:''}<span>${E(CFG.VIDEO_CARGO||'')}</span></div></div></section>`}
+/* ---------- versión DT (CEO) ---------- */
+function ceoIntro(){return `<section class="sec s0" data-ink="light" data-lvl="0"><div class="mq disp" aria-hidden="true">${[row('TEMPORADA','o'),row('2026','f'),row(NAME,'dk'),row('DT','o'),row('MARATHON','f'),row('SEGUNDA TEMPORADA','o'),row('5.560','dk')].join('')}</div>
+<div class="card rv"><p class="k">${E(D.nombre)}, terminó tu segunda temporada como DT.<br>Tenemos un regalo para ti.</p><h1 class="disp" style="margin-top:2cqw">TU TEMPORADA 2026</h1>
+<button class="go" id="go" type="button"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>Empezar</button></div><span class="hint">Desliza hacia abajo</span></section>`}
+function ceoDT(){return `<section class="sec s1 dt1" data-ink="dark" data-lvl="1"><p class="k rv">${E(D.nombre)}, esta fue tu</p><p class="disp big rv d1">SEGUNDA TEMPORADA<br>COMO DT</p><p class="disp huge rv d2 pulse" data-count="2">0</p>
+<p class="sub rv d3" style="font-weight:600">Dos temporadas al frente del grupo. Esto es lo que construiste con tu equipo en 2026. ⚽</p></section>`}
+function ceoPlantel(){const C=D.ceo,tot=Object.values(C.hc).reduce((a,b)=>a+b,0);
+  return `<section class="sec s9 ssel" data-ink="light" data-lvl="2"><div><p class="k rv">Tu plantel 2026</p><p class="disp huge rv d1 pulse" data-count="${tot}">0</p><p class="sub rv d1" style="font-weight:600">colaboradores en 4 países. <b>Un solo equipo.</b></p></div>
+<div class="ctry">${PAISES.map(([p],k)=>`<div class="on" style="transition-delay:${.4+k*.2}s"><em>${flagSVG(p)}</em><b data-count="${C.hc[p]||0}">0</b><small>${E(p)}</small></div>`).join('')}</div>
+<p class="nota rv d3">Headcount a cierre de noviembre 2026.</p></section>`}
+function ceoOnce(){const V=D.ceo.verticales,mx=Math.max(...V.map(v=>v.hc)),pos=[[50,20],[25,55],[75,55],[50,84]];
+  return `<section class="sec dto" data-ink="dark" data-lvl="3"><div><p class="k rv">Tu once titular</p><p class="disp big rv d1">4 VERTICALES<br>EN LA CANCHA</p></div>
+<div class="pitch rv d1"><i class="ar t"></i><i class="ar b"></i>${V.map((v,k)=>{const sz=Math.round(13+13*Math.sqrt(v.hc/mx));return `<div class="pl" style="left:${pos[k][0]}%;top:${pos[k][1]}%;transition-delay:${.5+k*.25}s"><b style="width:${sz}cqw;height:${sz}cqw" data-count="${v.hc}">0</b><span>${E(v.nombre)}</span><small>${E(v.donde)}</small></div>`}).join('')}</div></section>`}
+function ceoFichajes(){const F=D.ceo.fichajes,mx=Math.max(...F.pais.map(p=>p[1]));
+  return `<section class="sec dtf" data-ink="light" data-lvl="3"><div><p class="k rv">Nuevos fichajes 2026</p><p class="disp huge rv d1 pulse" data-count="${F.total}">0</p><p class="disp u rv d1">FAMILIAS CON UN NUEVO TRABAJO</p></div>
+<p class="sub rv d2" style="font-weight:600">Este año sumaste <b>${fmt(F.total)} fichajes</b> al equipo administrativo. Detrás de cada uno hay una familia que hoy tiene un trabajo gracias a tu equipo.</p>
+<div class="bars rv d2">${F.pais.map(([p,n],k)=>`<div>${flagSVG(p)}<i style="--p:${Math.max(.04,n/mx)};transition-delay:${.7+k*.15}s"></i><em data-count="${n}">0</em></div>`).join('')}</div>
+<p class="nota rv d3">Ingresos 2026 del equipo administrativo en los 4 países.</p></section>`}
+function ceoAdmin(){const A=D.ceo.admin,it=[[A.personas,'colaboradores administrativos'],[A.horas,'horas de formación'],[A.compras,'compras con el código de colaborador'],[A.gc,'Game Changers entregados']];
+  return `<section class="sec s10" data-ink="dark" data-lvl="4"><p class="disp t rv">TU EQUIPO ADMINISTRATIVO EN 2026</p>
+${it.map(([n,l],k)=>`<div class="st rv d${k+1}"><p class="disp" data-count="${n}">0</p><p>${l}</p></div>`).join('')}<p class="nota rv d4">Compras y formación corresponden solo al equipo administrativo.</p></section>`}
 function secKit(){return `<section class="sec s12" data-ink="light" data-lvl="5"><div class="lights"></div><div><p class="k rv">Y esto es solo tuyo</p><p class="disp rv d1">TU CAMISETA 2026</p></div>
 <div class="kitbox" id="kitbox" aria-label="Tu camiseta 3D"></div><p class="why rv d2" id="why"></p>
 <div class="acts rv d3"><button class="btn" id="again" type="button">Ver de nuevo</button><button class="btn pri" id="share" type="button">Compartir</button></div></section>`}
 
 function build(){
   NAME=D.camiseta;NUM=D.camiseta_num||'26';STRIPES=D.rayas||3;TEN.share=TEN.share||[fmt(D.ingreso?D.ingreso.dias:365),'días en la cancha'];
+  if(D.ceo){const S=[ceoIntro(),ceoDT(),ceoPlantel(),ceoOnce(),ceoFichajes(),ceoAdmin(),secKit()];TEN.done=true;feed.innerHTML=S.join('');secs=[...feed.querySelectorAll('.sec')];TEN.q=-1;
+    const dots=document.getElementById('dots');dots.innerHTML=secs.map(()=>'<i></i>').join('');dEls=[...dots.children];wire();
+    const sh=document.getElementById('share');if(sh)sh.remove();fitText();if(document.fonts)document.fonts.ready.then(fitText);return}
   const S=[secIntro(),secQuestion()];
   if(D.formacion)S.push(secForm());
   if(D.gc)S.push(secGC());
@@ -638,14 +675,14 @@ function wire(){
       if(audio){audio.level(+s.dataset.lvl);if(i!==cur)audio.swoosh();if(s.classList.contains('s3'))audio.coins(Math.min(D.gc.n,10));audio.duck(s.classList.contains('s11')?.3:1)}if(!s.classList.contains('s11')){const v=document.getElementById('ceo');if(v&&!v.paused)v.pause()}
       const key=[...s.classList].find(c=>/^(s\d+|tf)$/.test(c));if(key&&!seen.has(key)){seen.add(key);log('historia',{s:key})}
     }
-    cur=i;ph.dataset.ink=s.dataset.ink;shotBtn.hidden=!slideFor(s);feed.classList.toggle('lock',i===TEN.q&&!TEN.done);dEls.forEach((d,k)=>d.classList.toggle('on',k===i));
+    cur=i;ph.dataset.ink=s.dataset.ink;shotBtn.hidden=!!D.ceo||!slideFor(s);feed.classList.toggle('lock',i===TEN.q&&!TEN.done);dEls.forEach((d,k)=>d.classList.toggle('on',k===i));
     if(s.classList.contains('s12')){kitIn();if(!seen.has('fin')){seen.add('fin');log('fin')}}
   })},{root:feed,threshold:.6});
   secs.forEach(s=>io.observe(s));
   document.getElementById('again').onclick=()=>{secs[0].scrollIntoView({behavior:'smooth'});if(audio){audio.el.currentTime=0;audio.el.play().catch(()=>{})}log('reinicio')};
   document.getElementById('share').onclick=()=>{openShare();log('camiseta')};
   const v=document.getElementById('ceo');if(v){const lw=v.parentNode.querySelector('.lower');v.addEventListener('timeupdate',()=>{if(lw)lw.style.opacity=v.currentTime>9&&!v.paused?0:1});v.addEventListener('play',()=>{if(audio)audio.duck(0);log('historia',{s:'video_play'})});v.addEventListener('pause',()=>{if(audio)audio.duck(.3)});v.addEventListener('ended',()=>{if(audio)audio.duck(1)})}
-  document.getElementById('why').textContent=D.compras?`Diseño único con tus datos: número = tu año de debut, rayas = las ${STRIPES} marcas donde compraste. Arrástrala para girarla.`:'Diseño único con tus datos: el número es tu año de debut. Arrástrala para girarla.';
+  document.getElementById('why').textContent=D.ceo?'Diseño único para el DT: el número es el de tu segunda temporada. Arrástrala para girarla.':D.compras?`Diseño único con tus datos: número = tu año de debut, rayas = las ${STRIPES} marcas donde compraste. Arrástrala para girarla.`:'Diseño único con tus datos: el número es tu año de debut. Arrástrala para girarla.';
 }
 const STG=document.querySelector('.stage');let lastBg='';
 function syncBg(){if(!matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches)return;const L=document.getElementById('login');let el=null;
@@ -1013,6 +1050,7 @@ function makeVideo(ac,onP){return new Promise(async(res,rej)=>{
 const lg=document.getElementById('login'),ci=document.getElementById('ci'),msg=document.getElementById('lmsg'),btn=document.getElementById('lbtn');
 async function enter(e){
   e.preventDefault();
+  if(CEOD){btn.disabled=true;startMusic();TOKEN=null;D=CEOD;build();lg.classList.add('out');setTimeout(()=>lg.remove(),700);return}
   /* RUT chileno: solo se prueba sin dígito verificador si el dígito es correcto (evita abrir el recap de otra persona por un error de tipeo) */
   const rutOK=t=>{const r=String(t).toUpperCase().replace(/[^0-9K]/g,'');if(r.length<8||r.length>9||/K./.test(r))return false;const b=r.slice(0,-1),d=r.slice(-1);let m=2,sum=0;for(let i=b.length-1;i>=0;i--){sum+=+b[i]*m;m=m===7?2:m+1}const x=11-sum%11,dv=x===11?'0':x===10?'K':String(x);return dv===d&&d!=='K'};
   const v=ci.value.replace(/\D/g,'');
@@ -1036,6 +1074,9 @@ async function enter(e){
   btn.disabled=false;btn.textContent='Ver mi temporada';
 }
 document.getElementById('lform').addEventListener('submit',enter);
+const DTK=new URLSearchParams(location.search).get('dt');let CEOD=null;
+if(DTK&&/^[a-z0-9]{12,40}$/.test(DTK))fetch('dt-'+DTK+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;CEOD=j;
+  const lf=document.getElementById('lform');lf.querySelectorAll('label,input').forEach(el=>el.remove());lf.insertAdjacentHTML('afterbegin',`<p style="margin:0 0 2cqw;font-weight:600">${E(j.nombre)}, esta es tu temporada como DT.</p>`);btn.textContent='Ver mi temporada'}).catch(()=>{});
 if(DEMO)document.getElementById('demo').hidden=false;
 try{const pre=sessionStorage.getItem('wr_ci');if(pre){sessionStorage.removeItem('wr_ci');ci.value=pre;document.getElementById('lform').requestSubmit()}}catch(_){}
 }
