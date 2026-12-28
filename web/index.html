@@ -110,6 +110,10 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .meds{display:grid;grid-template-columns:repeat(12,1fr);gap:1.4cqw}
 .meds i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--sky) 55%,var(--m));opacity:0}
 .in .meds i{animation:drop .5s cubic-bezier(.3,1.4,.5,1) forwards}
+.tks{display:grid;grid-template-columns:repeat(10,1fr);gap:1.6cqw 2cqw}
+.tks i{aspect-ratio:3/4;border-radius:.8cqw;background:var(--m);opacity:0;-webkit-mask:radial-gradient(circle at 50% 0,transparent 22%,#000 23%) top/100% 51% no-repeat,radial-gradient(circle at 50% 100%,transparent 22%,#000 23%) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 50% 0,transparent 22%,#000 23%) top/100% 51% no-repeat,radial-gradient(circle at 50% 100%,transparent 22%,#000 23%) bottom/100% 51% no-repeat}
+.tks i:nth-child(3n){background:var(--sky)}
+.in .tks i{animation:drop .5s cubic-bezier(.3,1.4,.5,1) forwards}
 .vs{display:flex;gap:3cqw;align-items:flex-end;height:22cqh}
 .vs div{flex:1;border-radius:2cqw 2cqw 0 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:2cqw;font:800 max(12px,3.3cqw)/1.1 Inter;text-align:center;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1) .5s}
 .in .vs div{height:var(--h)}
@@ -281,6 +285,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .crowd{display:grid;grid-template-columns:repeat(19,1fr);gap:1cqw}
 .s7 .huge{font-size:36cqw}
 .s9 .disp{font-size:19cqw}
+.s7.vt{justify-content:space-between;text-align:left;align-items:stretch;gap:4cqw}.s7.vt .huge{font-size:44cqw;color:var(--m)}.s7.vt .u{font-size:11cqw;color:var(--sky);margin-top:-2cqw}.s7.vt .sub{font-size:max(15px,4.3cqw)}
 </style>
 <style>
 @container (max-height:700px){
@@ -530,7 +535,15 @@ function secOnline(){const O=D.online_solo,nb=Math.min(O.productos,45),cols=nb>3
   const extra=(O.jugadores>=1?` Con eso vistes a <b>${O.jugadores} ${O.jugadores===1?'jugador':'jugadores'}</b> de pies a cabeza.`:'')+(O.mas_que>=50?` Más que el <b>${O.mas_que}% de tus compañeros</b>.`:'');
   return `<section class="sec s4 son" data-ink="dark" data-lvl="3"><div><p class="k rv">Este año sumaste</p><p class="disp huge rv d1 pulse" data-count="${O.productos}">0</p><p class="disp rv d1" style="font-size:13cqw">${O.productos===1?'PRODUCTO':'PRODUCTOS'}</p></div>
 <div class="bags" aria-hidden="true" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:nb},(_,k)=>bag(k)).join('')}</div><p class="sub rv d3" style="font-weight:600">desde ${E(O.canal)}.${extra}</p></section>`}
-function secVisita(){const O=D.online_solo;
+function visTxt(O){const T=O.tienda||0,P=O.productos||0,mas=O.tienda_mas>=50?` Más que el <b>${O.tienda_mas}% de tus compañeros</b>.`:'';
+  if(!T)return null;
+  return {k:P?'Y también jugaste de local':'Tu cancha favorita fue la tienda',T,u:T===1?'COMPRA EN TIENDA':'COMPRAS EN TIENDA',
+    sub:(P?`Sumadas a tus <b>${P} ${P===1?'producto':'productos'}</b> de ${O.canal}, la camiseta no se te despegó en todo el año.`:'Pasaste por caja con tu código, como local.')+mas,
+    card:P?'':'<b>¿Sabías que tu código también funciona online?</b> La próxima temporada, compra desde donde estés en '+O.canal+'.'}}
+function secVisita(){const O=D.online_solo,V=visTxt(O);
+  if(V)return `<section class="sec s7 svis vt" data-ink="light" data-lvl="3"><div><p class="k rv">${V.k}</p><p class="disp huge rv d1 pulse" data-count="${V.T}">0</p><p class="disp u rv d1">${V.u}</p></div>
+<div class="tks" aria-hidden="true">${Array.from({length:Math.min(V.T,50)},(_,k)=>`<i style="animation-delay:${.6+k*.03}s"></i>`).join('')}</div>
+<p class="sub rv d2" style="font-weight:600">${V.sub}</p>${V.card?`<p class="rare rv d3">${V.card}</p>`:''}</section>`;
   return `<section class="sec s7 svis" data-ink="light" data-lvl="3"><p class="k rv">Tu cancha favorita este año</p><p class="disp huge rv d1 pulse" style="font-size:22cqw">${U(O.canal)}</p>
 <p class="sub rv d2" style="max-width:84%">Sumaste ${O.productos} ${O.productos===1?'producto':'productos'} online este año.</p><p class="rare rv d3" style="max-width:88%"><b>Y recuerda:</b> la tienda también es tu casa. Pruébatelo, siéntelo y llévatelo cuando quieras.</p></section>`}
 function secCol(){const K=D.colectivo;
@@ -551,7 +564,7 @@ function build(){
   if(D.gc)S.push(secGC());
   const C=D.compras;
   if(C){S.push(secCompras());if(C.n>=3)S.push(secMarca());if(C.topfan)S.push(secTopfan());if(C.tienda)S.push(secTienda());S.push(secEstilo())}
-  else if(D.online_solo)S.push(secOnline(),secVisita());
+  else if(D.online_solo){if(D.online_solo.productos>0)S.push(secOnline());S.push(secVisita())}
   else if(D.colectivo&&D.colectivo.compradores)S.push(secSinCompras());
   if(D.cumple||regData()||(D.region&&D.region.fecha))S.push(secCumple());
   if(C&&C.arquetipo&&C.n>=3)S.push(secArq());
@@ -907,7 +920,11 @@ function makeDrawer(x,K,PH){
       x.strokeStyle=i%3?COL.sky:COL.d;x.lineWidth=3;x.beginPath();x.moveTo(13,14);x.lineTo(13,10);x.arc(20,10,7,Math.PI,0);x.lineTo(27,14);x.stroke();x.fillStyle=i%3?COL.m:COL.d;x.beginPath();x.moveTo(5,14);x.lineTo(35,14);x.lineTo(33,46);x.lineTo(7,46);x.fill();x.restore()}
     const extra=(O.jugadores>=1?` Con eso vistes a <b>${O.jugadores} ${O.jugadores===1?'jugador':'jugadores'}</b> de pies a cabeza.`:'')+(O.mas_que>=50?` Más que el <b>${O.mas_que}% de tus compañeros</b>.`:'');
     dy=rv(.8);rich(`desde ${O.canal}.${extra}`,7*U,BOT-90+dy,CW,Math.max(14,4.1*U),COL.d,600);x.globalAlpha=1},
-  visita(){const O=D.online_solo;x.fillStyle=COL.d;x.fillRect(0,0,390,PH);x.textAlign='center';let y=PH*.22;
+  visita(){const O=D.online_solo,V=visTxt(O);x.fillStyle=COL.d;x.fillRect(0,0,390,PH);
+    if(V){let y=k(V.k,66,'#fff');let dy=rv(.2);const yb=BOT-170;y=disp([count(V.T,.2)],7*U,y+14+dy,44*U,COL.m,{pulse:true});y=disp([V.u],7*U,y-6,11*U,COL.sky)+18;x.globalAlpha=1;
+      {const nb=Math.min(V.T,50),cols=10,g=2*U,cw=(CW-(cols-1)*g)/cols,ch=cw*4/3;for(let i=0;i<nb;i++){const p=ease((LT-.6-i*.03)/.35);if(p<=0)continue;const bx=7*U+(i%cols)*(cw+g),by=y+Math.floor(i/cols)*(ch+1.6*U)+(1-p)*10;if(by+ch>yb-16)break;x.globalAlpha=p;x.fillStyle=i%3===2?COL.sky:COL.m;rr(bx,by,cw,ch,.8*U);x.fill();x.fillStyle=COL.d;x.beginPath();x.arc(bx+cw/2,by,cw*.22,0,Math.PI*2);x.fill();x.beginPath();x.arc(bx+cw/2,by+ch,cw*.22,0,Math.PI*2);x.fill()}x.globalAlpha=1}
+      dy=rv(.5);y=rich(V.sub,7*U,Math.max(y,yb)+dy,CW,Math.max(14,4.1*U),'#fff',600)-dy;x.globalAlpha=1;if(V.card)card(V.card,y+20,.8);return}
+    x.textAlign='center';let y=PH*.22;
     y=k('Tu cancha favorita este año',y,'#fff',0,'center')+10;let dy=rv(.2);y=disp([O.canal.toUpperCase()],195,y+dy,22*U,'#fff',{pulse:true,align:'center'})-dy;x.globalAlpha=1;
     dy=rv(.45);y=rich(`Sumaste ${O.productos} ${O.productos===1?'producto':'productos'} online este año.`,195,y+16+dy,CW*.86,Math.max(14,4.1*U),'#fff',400,null,'center')-dy;x.globalAlpha=1;x.textAlign='left';
     card('<b>Y recuerda:</b> la tienda también es tu casa. Pruébatelo, siéntelo y llévatelo cuando quieras.',y+20,.8)},
