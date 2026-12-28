@@ -88,11 +88,16 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .path small{display:block;font-size:.7em;font-weight:600;opacity:.75;margin-bottom:2px}
 .chips button{min-height:40px;flex:1 1 40%;font-size:max(13px,3.8cqw);border-width:2px;padding:8px 12px;line-height:1.15}
 .yr .go{margin-top:2cqw}
+.qsec{overflow-y:auto!important;scrollbar-width:none}.qsec::-webkit-scrollbar{display:none}
+.qn .q{font-size:6.2cqw!important}.qn #qbox>.k{display:none}.qn .qopts{grid-template-columns:1fr 1fr;margin-top:2.6cqw}.qn .qopts button{min-height:40px}
+.qn .yr{margin-top:2.6cqw;gap:1.8cqw}.qn .yr select{min-height:40px}
+.qn .chips{gap:1.6cqw}.qn .chips button{min-height:36px;flex:1 1 40%;font-size:max(12px,3.3cqw);padding:5px 6px}
+.qn .yr .go{min-height:42px}
 .ticket{border:2px dashed var(--sky);border-radius:4cqw;padding:4cqw 5cqw;display:grid;grid-template-columns:auto 1fr;gap:3cqw;align-items:center;margin-top:5cqw}
 .ticket b{font:900 13cqw/1 "Big Shoulders Display",sans-serif;color:var(--m)}
 .ticket p{margin:0;font-weight:600;font-size:max(14px,3.8cqw)}
-.path{display:flex;align-items:center;gap:3cqw;margin-top:5cqw;flex-wrap:wrap}
-.path span{background:var(--d);color:#fff;border-radius:99px;padding:2.4cqw 4.4cqw;font-weight:800;font-size:max(14px,4cqw)}
+.path{display:flex;align-items:center;gap:2.4cqw;margin-top:5cqw;flex-wrap:nowrap}.path span{white-space:nowrap;min-width:0}
+.path span{background:var(--d);color:#fff;border-radius:99px;padding:2.2cqw 3.8cqw;font-weight:800;font-size:max(13px,3.7cqw)}
 .path span.now{background:var(--m)}
 .path i{font-style:normal;font-weight:900;font-size:6cqw;color:var(--m)}
 .mini{font-size:12px;opacity:.6;margin:4cqw 0 0}
@@ -175,7 +180,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .ssel{background:var(--m);justify-content:space-between}.ssel .huge{font-size:34cqw;color:#fff}
 .ctry{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .ctry div{background:rgba(255,255,255,.07);border-radius:4cqw;padding:3.4cqw 3.8cqw;display:flex;flex-direction:column;gap:.6cqw;opacity:.4;transform:translateY(12px);transition:opacity .5s,transform .5s,background .5s}
-.ctry em{font-style:normal;font-size:8cqw;line-height:1}.ctry b{font:900 7.4cqw/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em}.ctry small{font-weight:600;font-size:max(12px,3.4cqw);opacity:.85}
+.ctry em{font-style:normal;font-size:8cqw;line-height:1;display:flex}.ctry em .flag{width:9cqw;height:6cqw;border-radius:1cqw;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.ctry b{font:900 7.4cqw/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em}.ctry small{font-weight:600;font-size:max(12px,3.4cqw);opacity:.85}
 .sreg.in .ctry div,.ssel.in .ctry div{transform:none}.sreg.in .ctry div.on{opacity:1;background:#fff;color:var(--d)}.ssel.in .ctry div.on{opacity:1;background:rgba(255,255,255,.14)}
 .ssel .ctry div.me{background:#fff!important;color:var(--d)}
 .hl{margin:0;font:900 8.4cqw/.95 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;max-width:86%;text-align:center;color:#fff}
@@ -400,7 +405,7 @@ function secPromo(){const P=D.promo;
 <div class="names">${P.nombres.map((n,k)=>`<span style="transition-delay:${.6+k*.12}s">${E(n)}</span>`).join('')}${P.n>P.nombres.length?`<span class="mas">+${P.n-P.nombres.length} más</span>`:''}</div></section>`}
 function secQuestion(){
   if(!D.ingreso){TEN.done=true;TEN.share=['365','días en la cancha'];TEN.vid=null;return `<section class="sec s1 neutral" data-ink="dark" data-lvl="1">${neutralHTML()}</section>`}
-  const otras=(EMPRESAS_PAIS[D.pais]||EMPRESAS_PAIS.Ecuador).filter(x=>x!==D.empresa);
+  const otras=['Superdeporte','Fibran','Medeport','Equinox'].filter(x=>!D.empresa.startsWith(x));
   return `<section class="sec s1 qsec" data-ink="dark" data-lvl="1" style="justify-content:flex-start;padding-top:64px"><div id="qbox">
 <p class="k rv">Antes de seguir, una pregunta rápida</p>
 <p class="disp q rv d1">¿HAS PERMANECIDO DE FORMA CONSECUTIVA EN ${U(D.empresa)} DESDE QUE INGRESASTE POR PRIMERA VEZ?</p>
@@ -514,13 +519,13 @@ function secEquipo(){const e=eqData();const {Q,ref,n}=e;const N=Math.min(Q.total
 function regData(){const R=D.region;if(!R||!R.gemelos||!R.fecha)return null;const tot=Object.values(R.gemelos).reduce((a,b)=>a+b,0);return tot?{R,tot,np:Object.keys(R.gemelos).length}:null}
 function secRegion(){const {R,tot,np}=regData();
   return `<section class="sec sreg" data-ink="light" data-lvl="4"><div><p class="k rv">Tu cumpleaños no tiene fronteras</p><p class="disp big rv d1">${U(R.fecha)}</p><p class="sub rv d1" style="font-weight:600">Ese día también soplan velas en:</p></div>
-<div class="ctry">${PAISES.map(([p,f],k)=>{const n=R.gemelos[p]||0;return `<div class="${n?'on':''}" style="transition-delay:${.4+k*.25}s"><em>${f}</em><b>${E(p.toUpperCase())}</b><small>${n?`${n} ${n===1?'persona':'personas'}`:'—'}</small></div>`}).join('')}</div>
+<div class="ctry">${PAISES.map(([p,f],k)=>{const n=R.gemelos[p]||0;return `<div class="${n?'on':''}" style="transition-delay:${.4+k*.25}s"><em>${flagSVG(p)}</em><b>${E(p.toUpperCase())}</b><small>${n?`${n} ${n===1?'persona':'personas'}`:'—'}</small></div>`}).join('')}</div>
 <p class="sub rv d3" style="font-weight:600"><b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.</p></section>`}
 function selData(){const R=D.region;return R&&R.tam?R:null}
-function secSeleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl=(PAISES.find(x=>x[0]===D.pais)||['',''])[1];
+function secSeleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl=D.pais&&FLAGS[D.pais]?flagSVG(D.pais):'';
   return `<section class="sec ssel" data-ink="light" data-lvl="4"><div><p class="k rv">Y no jugaste solo</p><p class="disp huge rv d1 pulse" data-count="${tot}">0</p><p class="sub rv d1" style="font-weight:600">colaboradores en 4 países. <b>Una sola camiseta.</b></p></div>
-<div class="ctry">${PAISES.map(([p,f],k)=>`<div class="on${p===D.pais?' me':''}" style="transition-delay:${.4+k*.2}s"><em>${f}</em><b data-count="${R.tam[p]||0}">0</b><small>${E(p)}</small></div>`).join('')}</div>
-<p class="sub rv d3" style="font-weight:600">Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${E(D.pais||'')} ${fl}</p></section>`}
+<div class="ctry">${PAISES.map(([p,f],k)=>`<div class="on${p===D.pais?' me':''}" style="transition-delay:${.4+k*.2}s"><em>${flagSVG(p)}</em><b data-count="${R.tam[p]||0}">0</b><small>${E(p)}</small></div>`).join('')}</div>
+<p class="sub rv d3" style="font-weight:600">Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${E(D.pais||'')} <span style="display:inline-flex;vertical-align:-3px">${fl}</span></p></section>`}
 function secOnline(){const O=D.online_solo,nb=Math.min(O.productos,45),cols=nb>30?9:nb>16?7:6;
   const extra=(O.jugadores>=1?` Con eso vistes a <b>${O.jugadores} ${O.jugadores===1?'jugador':'jugadores'}</b> de pies a cabeza.`:'')+(O.mas_que>=50?` Más que el <b>${O.mas_que}% de tus compañeros</b>.`:'');
   return `<section class="sec s4 son" data-ink="dark" data-lvl="3"><div><p class="k rv">Este año sumaste</p><p class="disp huge rv d1 pulse" data-count="${O.productos}">0</p><p class="disp rv d1" style="font-size:13cqw">${O.productos===1?'PRODUCTO':'PRODUCTOS'}</p></div>
@@ -648,15 +653,15 @@ function wireQuestion(){
   qs.querySelector('#qyes').onclick=e=>{e.target.classList.add('sel');NUM=D.camiseta_num;TEN.share=[fmt(I.dias),'días en la cancha'];saveAnswer(true);
     const tk=I.anio>=2026?`Llegaste en ${E(I.mes_anio.split(' de ')[0])} y ya juegas como local.`:`Desde ${E(I.mes_anio)} juegas con la camiseta de ${E(D.empresa)}.`;
     TEN.vid={k:I.texto,big:['DESDE TU','PRIMER DÍA'],n:I.dias,l:'días con la camiseta de Marathon',tk:[I.anio,tk]};show(`<p class="k rv">${E(I.texto)}</p><p class="disp big rv d1">DESDE TU<br>PRIMER DÍA</p><p class="disp huge rv d2 pulse" data-count="${I.dias}">0</p><p class="k rv d2">días con la camiseta de Marathon</p><div class="ticket rv d3"><b>${I.anio}</b><p>${tk}</p></div>`)};
-  qs.querySelector('#qno').onclick=e=>{e.target.classList.add('sel');qs.querySelector('#qyes').classList.remove('sel');yrbox.hidden=false;yr.focus()};
-  qs.querySelector('#qok').onclick=()=>{
+  qs.querySelector('#qno').onclick=e=>{e.target.classList.add('sel');qs.querySelector('#qyes').classList.remove('sel');yrbox.hidden=false;if(qs.scrollHeight>qs.clientHeight+2)qs.classList.add('qn');yr.focus()};
+  qs.querySelector('#qok').onclick=()=>{qs.scrollTop=0;
     const y=+yr.value;if(!y||y>=I.anio){yr.style.borderColor='#d93a33';return}
-    const t=2026-y+1;NUM=String(y).slice(-2);TEN.share=[String(t),'temporadas en el grupo'];TEN.vid={k:`Desde ${y} con el Grupo Marathon`,big:['GRAN','RECORRIDO'],n:t,l:'temporadas con el grupo',tk:[I.anio,`Desde ${I.mes_anio} juegas de forma consecutiva con ${D.empresa}.`]};saveAnswer(false,y,origin);
+    const t=2026-y+1;NUM=String(y).slice(-2);TEN.share=[String(t),'temporadas en el grupo'];TEN.vid={k:`Desde ${y} con ${TH.themeOf(D.empresa)==='marathon'?'el Grupo Marathon':'el grupo'}`,big:['GRAN','RECORRIDO'],n:t,l:'temporadas con el grupo',tk:[I.anio,`Desde ${I.mes_anio} juegas de forma consecutiva con ${D.empresa}.`]};saveAnswer(false,y,origin);
     const path=origin&&origin!=='Otra'?`<div class="path rv d3"><span><small>Antes</small>${E(origin)}</span><i>→</i><span class="now"><small>Hoy</small>${E(D.empresa)}</span></div>`:'';
-    show(`<p class="k rv">Desde ${y} con el Grupo Marathon</p><p class="disp big rv d1">GRAN<br>RECORRIDO</p><p class="disp huge rv d2 pulse" data-count="${t}">0</p><p class="k rv d2">temporadas con el grupo</p>${path}<p class="sub rv d3" style="margin-top:5cqw;font-weight:600">Tu experiencia y todo tu recorrido por el grupo hacen más grande a este equipo.</p><div class="ticket rv d4"><b>${I.anio}</b><p>Desde ${E(I.mes_anio)} juegas de forma consecutiva con ${E(D.empresa)}.</p></div>`)};
+    show(`<p class="k rv">Desde ${y} con ${TH.themeOf(D.empresa)==='marathon'?'el Grupo Marathon':'el grupo'}</p><p class="disp big rv d1">GRAN<br>RECORRIDO</p><p class="disp huge rv d2 pulse" data-count="${t}">0</p><p class="k rv d2">temporadas con el grupo</p>${path}<p class="sub rv d3" style="margin-top:5cqw;font-weight:600">Tu experiencia y todo tu recorrido por el grupo hacen más grande a este equipo.</p><div class="ticket rv d4"><b>${I.anio}</b><p>Desde ${E(I.mes_anio)} juegas de forma consecutiva con ${E(D.empresa)}.</p></div>`)};
   qs.querySelector('#qskip').onclick=()=>{if(TEN.done)return;TEN.share=['365','días en la cancha'];TEN.vid=null;show(neutralHTML())};
   feed.addEventListener('scroll',()=>{const top=qs.offsetTop;if(!TEN.done&&feed.scrollTop>top+4){feed.scrollTop=top;feed.classList.add('lock')}},{passive:true});
-  abox.addEventListener('click',e=>{if(e.target.id!=='qre')return;TEN.done=false;NUM=D.camiseta_num;abox.hidden=true;abox.innerHTML='';qbox.hidden=false;yrbox.hidden=true;yr.value='';origin='';qs.querySelectorAll('.qopts button,#chips button').forEach(b=>b.classList.remove('sel'));feed.classList.add('lock')});
+  abox.addEventListener('click',e=>{if(e.target.id!=='qre')return;qs.classList.remove('qn');TEN.done=false;NUM=D.camiseta_num;abox.hidden=true;abox.innerHTML='';qbox.hidden=false;yrbox.hidden=true;yr.value='';origin='';qs.querySelectorAll('.qopts button,#chips button').forEach(b=>b.classList.remove('sel'));feed.classList.add('lock')});
 }
 /* ---------- jersey ---------- */
 const P=[[95,20],[122,8],[150,30],[178,8],[205,20],[272,62],[246,124],[214,108],[214,304],[86,304],[86,108],[54,124],[28,62]];
@@ -813,7 +818,7 @@ function makeDrawer(x,K,PH){
   function card(html,y,d,bg,col,bcol){const dy=rv(d);const sz=Math.max(14,3.9*U),pad=4.4*U,h=richH(html,CW-2*pad,sz,600)+2*pad-sz*.3;x.fillStyle=bg||'#fff';rr(7*U,y+dy,CW,h,4*U);x.fill();rich(html,7*U+pad,y+dy+pad-4,CW-2*pad,sz,col||COL.d,600,null,null,bcol||COL.m);x.globalAlpha=1;return y+h}
   function tiles(y,items,mode){const tw=(CW-3*U)/2,th=86;items.forEach((it,i)=>{const p=ease((LT-.4-i*.22)/.5),tx=7*U+(i%2)*(tw+3*U),ty=y+Math.floor(i/2)*(th+3*U)+(1-p)*12;
       const lit=mode==='reg'?it.on&&p>.5:true;x.globalAlpha=mode==='reg'&&!it.on?.4:Math.max(.4,p);x.fillStyle=it.me||(mode==='reg'&&lit)?'#fff':'rgba(255,255,255,'+(mode==='sel'?.14:.07)+')';rr(tx,ty,tw,th,4*U);x.fill();
-      const fc=it.me||(mode==='reg'&&lit)?COL.d:'#fff';x.textAlign='left';font(8*U*.9,400);x.fillStyle=fc;x.fillText(it.f,tx+3.8*U,ty+32);font(7.4*U,900,'"Big Shoulders Display", Impact, sans-serif');x.fillText(it.t,tx+3.8*U,ty+60);font(Math.max(12,3.4*U),600);x.fillText(it.s,tx+3.8*U,ty+78);x.globalAlpha=1})}
+      const fc=it.me||(mode==='reg'&&lit)?COL.d:'#fff';x.textAlign='left';font(8*U*.9,400);x.fillStyle=fc;if(it.p&&FLAGS[it.p]){x.save();rr(tx+3.8*U,ty+12,30,20,3);x.clip();drawFlag(x,it.p,tx+3.8*U,ty+12,30,20);x.restore();x.fillStyle=fc}else x.fillText(it.f,tx+3.8*U,ty+32);font(7.4*U,900,'"Big Shoulders Display", Impact, sans-serif');x.fillText(it.t,tx+3.8*U,ty+60);font(Math.max(12,3.4*U),600);x.fillText(it.s,tx+3.8*U,ty+78);x.globalAlpha=1})}
   const DR={
   intro(){x.fillStyle=COL.m;x.fillRect(0,0,390,PH);
     const rows=[['TEMPORADA','o'],['2026','f'],[NAME,'dk'],['EN LA CANCHA','o'],['MARATHON','f'],['TEMPORADA','o'],[D.empresa.toUpperCase(),'dk']],sz=21*U;
@@ -914,12 +919,12 @@ function makeDrawer(x,K,PH){
     dy=rv(.8);rich((ref?'Cada punto claro llegó después de ti.':'Cada punto oscuro ya estaba cuando llegaste.')+' El blanco eres tú.',7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',400);x.globalAlpha=1},
   region(){const {R,tot,np}=regData();x.fillStyle=COL.n;x.fillRect(0,0,390,PH);let y=k('Tu cumpleaños no tiene fronteras',66,'#fff');
     let dy=rv(.2);y=disp([R.fecha.toUpperCase()],7*U,y+dy,17*U,'#fff')-dy;x.globalAlpha=1;y=k('Ese día también soplan velas en:',y+4,'#fff',.2)+14;
-    tiles(y,PAISES.map(([p,f])=>{const n=R.gemelos[p]||0;return {f,t:p.toUpperCase(),s:n?`${n} ${n===1?'persona':'personas'}`:'—',on:!!n}}),'reg');
+    tiles(y,PAISES.map(([p,f])=>{const n=R.gemelos[p]||0;return {f,p,t:p.toUpperCase(),s:n?`${n} ${n===1?'persona':'personas'}`:'—',on:!!n}}),'reg');
     dy=rv(.9);rich(`<b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.`,7*U,BOT-60+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
-  seleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl=(PAISES.find(z=>z[0]===D.pais)||['',''])[1];x.fillStyle=COL.m;x.fillRect(0,0,390,PH);let y=k('Y no jugaste solo',66,'#fff');
+  seleccion(){const R=D.region,tot=Object.values(R.tam).reduce((a,b)=>a+b,0),fl='';x.fillStyle=COL.m;x.fillRect(0,0,390,PH);let y=k('Y no jugaste solo',66,'#fff');
     let dy=rv(.2);y=disp([count(tot,.2)],7*U,y+12+dy,34*U,'#fff',{pulse:true})-dy;x.globalAlpha=1;y=rich('colaboradores en 4 países. <b>Una sola camiseta.</b>',7*U,y,CW,Math.max(14,4.1*U),'#fff',600)+14;
-    tiles(y,PAISES.map(([p,f])=>({f,t:count(R.tam[p]||0,.5),s:p,on:true,me:p===D.pais})),'sel');
-    dy=rv(.9);rich(`Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${D.pais} ${fl}`,7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
+    tiles(y,PAISES.map(([p,f])=>({f,p,t:count(R.tam[p]||0,.5),s:p,on:true,me:p===D.pais})),'sel');
+    dy=rv(.9);rich(`Tú eres uno de los <b>${fmt(R.tam[D.pais]||0)}</b> de ${D.pais}.`,7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
 
   cumple(){const Cu=D.cumple,rg=regData(),fecha=Cu?Cu.fecha:D.region.fecha;x.fillStyle=COL.b;x.fillRect(0,0,390,PH);
     for(let i=0;i<30;i++){const sd=Math.sin(i*99.13)*.5+.5,sd2=Math.sin(i*41.7)*.5+.5,dur=3+sd2*3,ph=((LT+sd*5)/dur)%1;x.fillStyle=sd>.5?'#fff':COL.sky;x.save();x.translate(390*Math.abs(Math.sin(i*12.9898)),-PH*.06+ph*PH*1.12);x.rotate(ph*12+i);x.fillRect(-U,-2*U,2*U,4*U);x.restore()}
@@ -984,9 +989,6 @@ function makeVideo(ac,onP){return new Promise(async(res,rej)=>{
 
 /* ---------- login ---------- */
 const lg=document.getElementById('login'),ci=document.getElementById('ci'),msg=document.getElementById('lmsg'),btn=document.getElementById('lbtn');
-document.addEventListener('keydown',e=>{if(!feed||!secs||!secs.length||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))return;
-  const k=e.key;if(!['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(k))return;e.preventDefault();
-  const i=Math.round(feed.scrollTop/feed.clientHeight)+(k==='ArrowUp'||k==='PageUp'?-1:1);const t=secs[Math.max(0,Math.min(secs.length-1,i))];if(t)t.scrollIntoView({behavior:'smooth'})});
 async function enter(e){
   e.preventDefault();
   const v=ci.value.replace(/\D/g,'');
