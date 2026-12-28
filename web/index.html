@@ -26,13 +26,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .stage{height:100%;display:grid;place-items:center;padding:16px;gap:10px;grid-template-rows:1fr auto}
 .phone{position:relative;height:100%;max-height:1000px;aspect-ratio:9/16;max-width:100%;border-radius:30px;overflow:hidden;background:var(--n);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 2px rgba(217,58,51,.55);container-type:size}
 .note{font-size:13px;color:#a9bdf5;margin:0;text-align:center}
-.side{display:none}
-@media(min-width:1000px){.stage{grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;column-gap:5vw;padding:2.5vh 3vw}
- .phone{grid-column:2}.note{grid-column:2}
- .side{display:flex;flex-direction:column;gap:18px;color:#fff;max-width:340px}.side.l{grid-column:1;grid-row:1;justify-self:end;align-items:flex-end;text-align:right}.side.r{grid-column:3;grid-row:1;justify-self:start}
- .side img{height:40px;width:auto;border-radius:4px}.side h2{margin:0;font:900 clamp(44px,5vw,84px)/.88 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em}
- .side p{margin:0;font:500 16px/1.45 Inter,sans-serif;opacity:.8}.side kbd{display:inline-block;padding:2px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.4);font:700 14px Inter,sans-serif}
- .side .tag{font-weight:800;opacity:1;color:var(--sky)}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.stage{padding:0;grid-template-rows:1fr;transition:background .6s}.phone{height:100vh;max-height:none;border-radius:0;box-shadow:none}.note{display:none}
+ .stage.fill{background:var(--fillbg)}.stage.lg{background:radial-gradient(60% 70% at 50% 20%,#2f7be0,var(--m) 50%,var(--d))}.stage.lg .phone,.stage.lg .login{background:transparent}.stage.lg .top,.stage.lg .dots,.stage.lg #feed{visibility:hidden}}
 @media(max-width:600px){.stage{padding:0;grid-template-rows:1fr}.phone{height:100%;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}.note{display:none}}
 .feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .feed::-webkit-scrollbar{display:none}
@@ -329,8 +324,6 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 </script>
 
 <div class="stage">
-<aside class="side l" aria-hidden="true"><img alt=""><script>(function(i){i.src=TH.logo})(document.currentScript.previousElementSibling)</script><h2>TU<br>TEMPORADA<br>2026</h2><p>Tu año, tus números y tu camiseta.</p></aside>
-<aside class="side r" aria-hidden="true"><p>Baja con la rueda del mouse o con <kbd>↓</kbd></p><p>Se disfruta más en tu celular 📱</p><p class="tag"><script>document.write(TH.tag)</script></p></aside>
 <div class="phone" id="ph" data-ink="light">
 <div class="top"><img alt=""><script>(function(i){i.src=TH.logo;i.alt=TH.name})(document.currentScript.previousElementSibling)</script><span style="display:flex;gap:8px"><button class="mute" id="shot" type="button" aria-label="Compartir esta pantalla" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="mute" id="mute" type="button" aria-label="Silenciar música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></span></div>
 <div class="dots" id="dots"></div>
@@ -407,14 +400,14 @@ function secPromo(){const P=D.promo;
 <div class="names">${P.nombres.map((n,k)=>`<span style="transition-delay:${.6+k*.12}s">${E(n)}</span>`).join('')}${P.n>P.nombres.length?`<span class="mas">+${P.n-P.nombres.length} más</span>`:''}</div></section>`}
 function secQuestion(){
   if(!D.ingreso){TEN.done=true;TEN.share=['365','días en la cancha'];TEN.vid=null;return `<section class="sec s1 neutral" data-ink="dark" data-lvl="1">${neutralHTML()}</section>`}
-  const otras=(EMPRESAS_PAIS[D.pais]||EMPRESAS_PAIS.Ecuador).filter(x=>x!==D.empresa).concat(D.pais&&D.pais!=='Ecuador'?['Otro país del grupo']:[]);
+  const otras=(EMPRESAS_PAIS[D.pais]||EMPRESAS_PAIS.Ecuador).filter(x=>x!==D.empresa);
   return `<section class="sec s1 qsec" data-ink="dark" data-lvl="1" style="justify-content:flex-start;padding-top:64px"><div id="qbox">
 <p class="k rv">Antes de seguir, una pregunta rápida</p>
 <p class="disp q rv d1">¿HAS PERMANECIDO DE FORMA CONSECUTIVA EN ${U(D.empresa)} DESDE QUE INGRESASTE POR PRIMERA VEZ?</p>
 <div class="qopts rv d2"><button type="button" id="qyes">Sí</button><button type="button" id="qno">No</button></div>
 <div class="yr" id="yrbox" hidden><label for="yr">¿En qué año ingresaste por primera vez?</label><select id="yr"></select>
 <p class="lb">¿Dónde jugaste antes? <span style="font-weight:400;opacity:.7">(opcional)</span></p>
-<div class="chips" id="chips">${otras.map(o=>`<button type="button">${E(o)}</button>`).join('')}<button type="button">Otra etapa en ${E(D.empresa)}</button></div>
+<div class="chips" id="chips">${otras.map(o=>`<button type="button">${E(o)}</button>`).join('')}<button type="button">Otra</button></div>
 <button class="go" id="qok" type="button">Ver mi recorrido</button></div>
 <button class="skip" id="qskip" type="button">Prefiero saltar esta pregunta</button></div><div id="abox" hidden></div></section>`}
 function neutralHTML(){return `<p class="k rv">Este año</p><p class="disp big rv d1">TEMPORADA<br>2026</p><p class="disp huge rv d2 pulse" data-count="365">0</p><p class="k rv d2">días con la camiseta de Marathon</p>`}
@@ -636,6 +629,12 @@ function wire(){
   const v=document.getElementById('ceo');if(v){const lw=v.parentNode.querySelector('.lower');v.addEventListener('timeupdate',()=>{if(lw)lw.style.opacity=v.currentTime>9&&!v.paused?0:1});v.addEventListener('play',()=>{if(audio)audio.duck(0);log('historia',{s:'video_play'})});v.addEventListener('pause',()=>{if(audio)audio.duck(.3)});v.addEventListener('ended',()=>{if(audio)audio.duck(1)})}
   document.getElementById('why').textContent=D.compras?`Diseño único con tus datos: número = tu año de debut, rayas = las ${STRIPES} marcas donde compraste. Arrástrala para girarla.`:'Diseño único con tus datos: el número es tu año de debut. Arrástrala para girarla.';
 }
+const STG=document.querySelector('.stage');let lastBg='';
+function syncBg(){if(!matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches)return;const L=document.getElementById('login');let el=null;
+  const lg=!!(L&&getComputedStyle(L).display!=='none'&&!L.hidden&&getComputedStyle(L).opacity!=='0');STG.classList.toggle('lg',lg);if(lg)return;if(secs&&secs.length)el=secs[Math.max(0,Math.min(secs.length-1,Math.round(feed.scrollTop/feed.clientHeight)))];
+  const cs=getComputedStyle(el||ph);let bg=cs.backgroundImage!=='none'?cs.backgroundImage:cs.backgroundColor;if(!bg||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(ph).backgroundColor;
+  if(bg!==lastBg){lastBg=bg;STG.style.setProperty('--fillbg',bg);STG.classList.add('fill')}}
+feed.addEventListener('scroll',()=>requestAnimationFrame(syncBg),{passive:true});addEventListener('resize',syncBg);setInterval(syncBg,700);setTimeout(syncBg,50);
 document.addEventListener('keydown',e=>{if(!secs.length||e.target.closest&&e.target.closest('select,input'))return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();if(feed.classList.contains('lock'))return;secs[Math.min(secs.length-1,cur+1)].scrollIntoView({behavior:'smooth'})}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();secs[Math.max(0,cur-1)].scrollIntoView({behavior:'smooth'})}});
 
 /* ---------- tenure question ---------- */
@@ -653,7 +652,7 @@ function wireQuestion(){
   qs.querySelector('#qok').onclick=()=>{
     const y=+yr.value;if(!y||y>=I.anio){yr.style.borderColor='#d93a33';return}
     const t=2026-y+1;NUM=String(y).slice(-2);TEN.share=[String(t),'temporadas en el grupo'];TEN.vid={k:`Desde ${y} con el Grupo Marathon`,big:['GRAN','RECORRIDO'],n:t,l:'temporadas con el grupo',tk:[I.anio,`Desde ${I.mes_anio} juegas de forma consecutiva con ${D.empresa}.`]};saveAnswer(false,y,origin);
-    const antes=origin.startsWith('Otra etapa')?D.empresa:origin;const path=origin?`<div class="path rv d3"><span><small>Antes</small>${E(antes)}</span><i>→</i><span class="now"><small>Hoy</small>${E(D.empresa)}</span></div>`:'';
+    const path=origin&&origin!=='Otra'?`<div class="path rv d3"><span><small>Antes</small>${E(origin)}</span><i>→</i><span class="now"><small>Hoy</small>${E(D.empresa)}</span></div>`:'';
     show(`<p class="k rv">Desde ${y} con el Grupo Marathon</p><p class="disp big rv d1">GRAN<br>RECORRIDO</p><p class="disp huge rv d2 pulse" data-count="${t}">0</p><p class="k rv d2">temporadas con el grupo</p>${path}<p class="sub rv d3" style="margin-top:5cqw;font-weight:600">Tu experiencia y todo tu recorrido por el grupo hacen más grande a este equipo.</p><div class="ticket rv d4"><b>${I.anio}</b><p>Desde ${E(I.mes_anio)} juegas de forma consecutiva con ${E(D.empresa)}.</p></div>`)};
   qs.querySelector('#qskip').onclick=()=>{if(TEN.done)return;TEN.share=['365','días en la cancha'];TEN.vid=null;show(neutralHTML())};
   feed.addEventListener('scroll',()=>{const top=qs.offsetTop;if(!TEN.done&&feed.scrollTop>top+4){feed.scrollTop=top;feed.classList.add('lock')}},{passive:true});
