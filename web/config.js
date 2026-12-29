@@ -14,6 +14,6 @@ window.CFG = {
   CANCIONES: {
     marathon: "marathon.mp3",
     equinox:  { file: "equinox.mp3", bpm: 126, off: 0.355 },
-    medeport: "marathon.mp3"
+    medeport: { file: "medeport.mp3", bpm: 128, off: 0.14 }
   }
 };
