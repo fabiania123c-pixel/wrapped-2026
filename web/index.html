@@ -186,7 +186,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .ctry div{background:rgba(255,255,255,.07);border-radius:4cqw;padding:3.4cqw 3.8cqw;display:flex;flex-direction:column;gap:.6cqw;opacity:.4;transform:translateY(12px);transition:opacity .5s,transform .5s,background .5s}
 .ctry em{font-style:normal;font-size:8cqw;line-height:1;display:flex}.ctry em .flag{width:9cqw;height:6cqw;border-radius:1cqw;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.ctry b{font:900 7.4cqw/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em}.ctry small{font-weight:600;font-size:max(12px,3.4cqw);opacity:.85}
 .sreg.in .ctry div,.ssel.in .ctry div{transform:none}.sreg.in .ctry div.on{opacity:1;background:#fff;color:var(--d)}.ssel.in .ctry div.on{opacity:1;background:rgba(255,255,255,.14)}
-.ssel .ctry div.me{background:#fff!important;color:var(--d)}
+.ctry.one{grid-template-columns:1fr}.ssel .ctry div.me{background:#fff!important;color:var(--d)}
 .hl{margin:0;font:900 8.4cqw/.95 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;max-width:86%;text-align:center;color:#fff}
 .split{width:78%;display:flex;flex-direction:column;gap:1.6cqw}.split div{height:3.2cqw;border-radius:99px;background:var(--sky);overflow:hidden}
 .split i{display:block;height:100%;background:#fff;border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .5s}.in .split i{transform:none}
@@ -263,7 +263,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .login p{margin:0}
 .login form{display:grid;gap:3cqw;margin-top:2cqw}
 .login label{font-weight:700;font-size:max(14px,4cqw)}
-.login input{min-height:54px;border-radius:14px;border:0;padding:0 16px;font:800 20px Inter,sans-serif;letter-spacing:.06em;color:var(--d);width:100%}
+.login input{min-height:54px;border-radius:14px;border:0;padding:0 16px;font:800 20px Inter,sans-serif;letter-spacing:.06em;color:#111;-webkit-text-fill-color:#111;caret-color:#111;background:#fff;color-scheme:light;opacity:1;width:100%;-webkit-appearance:none;appearance:none}
+.login input::placeholder{color:#888;-webkit-text-fill-color:#888}
 .login input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 .login button{min-height:54px;border-radius:99px;border:0;background:#fff;color:var(--m);font:800 max(16px,4.6cqw)/1 Inter,sans-serif;cursor:pointer}
 .login button:disabled{opacity:.7}
@@ -285,9 +286,6 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .crowd{display:grid;grid-template-columns:repeat(19,1fr);gap:1cqw}
 .s7 .huge{font-size:36cqw}
 .s9 .disp{font-size:19cqw}
-.vcrowd{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:1cqw;align-content:center;flex:1;min-height:0;margin:3cqw 0}
-.vcrowd i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18);transform:scale(.3);transition:background .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
-.in .vcrowd i{background:#fff;transform:none}.in .vcrowd i:nth-child(7n+3){background:var(--sky)}
 .dt1{background:var(--w);color:var(--d);justify-content:center;gap:2cqw}.dt1 .big{color:var(--m);font-size:15cqw}.dt1 .huge{font-size:62cqw;line-height:.78;color:var(--d)}
 .dto{background:var(--d);color:#fff;gap:3cqw}.dto .big{font-size:12cqw;color:var(--sky)}
 .pitch{position:relative;flex:1;min-height:0;border:2px solid rgba(255,255,255,.35);border-radius:3cqw;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 12.5%,transparent 12.5% 25%),var(--m)}
@@ -543,13 +541,14 @@ function secRegion(){const {R,tot,np}=regData();
   return `<section class="sec sreg" data-ink="light" data-lvl="4"><div><p class="k rv">Tu cumpleaños no tiene fronteras</p><p class="disp big rv d1">${U(R.fecha)}</p><p class="sub rv d1" style="font-weight:600">Ese día también soplan velas en:</p></div>
 <div class="ctry">${PAISES.map(([p,f],k)=>{const n=R.gemelos[p]||0;return `<div class="${n?'on':''}" style="transition-delay:${.4+k*.25}s"><em>${flagSVG(p)}</em><b>${E(p.toUpperCase())}</b><small>${n?`${n} ${n===1?'persona':'personas'}`:'—'}</small></div>`}).join('')}</div>
 <p class="sub rv d3" style="font-weight:600"><b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.</p></section>`}
-const VERT={marathon:['Marathon',3732],equinox:['Equinox',1530],medeport:['Medeport',305]};/* colaboradores por vertical, cierre nov 2026 */
+const VERT={marathon:['Marathon',3732,{Ecuador:2871,'Perú':644,Chile:159,Bolivia:58}],equinox:['Equinox',1530,{Ecuador:178,'Perú':764,Chile:544,Bolivia:44}],medeport:['Medeport',305,{Ecuador:305}]};
+function vPaises(){const T=vertOf()[2];return PAISES.filter(([p])=>T[p])}/* colaboradores por vertical, cierre nov 2026 */
 function vertOf(){return VERT[TH.themeOf(D.empresa)]||VERT.marathon}
 function selData(){return D.region||true}
-function secSeleccion(){const [vn,tot]=vertOf(),nd=Math.round(tot/10);
-  return `<section class="sec ssel" data-ink="light" data-lvl="4"><div><p class="k rv">Y no jugaste solo</p><p class="disp huge rv d1 pulse" data-count="${tot}">0</p><p class="sub rv d1" style="font-weight:600">colaboradores en ${E(vn)}. <b>Una sola camiseta.</b></p></div>
-<div class="vcrowd" aria-hidden="true" style="--c:${nd>200?26:nd>100?18:12}">${Array.from({length:nd},(_,k)=>`<i style="transition-delay:${(.5+k*Math.min(.012,1.6/nd)).toFixed(3)}s"></i>`).join('')}</div>
-<p class="sub rv d3" style="font-weight:600">Cada punto, 10 compañeros. Y tú, uno de ellos.</p></section>`}
+function secSeleccion(){const [vn,tot,T]=vertOf(),PS=vPaises(),fl=D.pais&&FLAGS[D.pais]?flagSVG(D.pais):'';
+  return `<section class="sec ssel" data-ink="light" data-lvl="4"><div><p class="k rv">Y no jugaste solo</p><p class="disp huge rv d1 pulse" data-count="${tot}">0</p><p class="sub rv d1" style="font-weight:600">colaboradores en ${E(vn)}${PS.length>1?`, en ${PS.length} países`:''}. <b>Una sola camiseta.</b></p></div>
+<div class="ctry${PS.length===1?' one':''}">${PS.map(([p,f],k)=>`<div class="on${p===D.pais?' me':''}" style="transition-delay:${.4+k*.2}s"><em>${flagSVG(p)}</em><b data-count="${T[p]||0}">0</b><small>${E(p)}</small></div>`).join('')}</div>
+${T[D.pais]?`<p class="sub rv d3" style="font-weight:600">Tú eres uno de los <b>${fmt(T[D.pais])}</b> de ${E(vn)} en ${E(D.pais)} <span style="display:inline-flex;vertical-align:-3px">${fl}</span></p>`:''}</section>`}
 function secOnline(){const O=D.online_solo,nb=Math.min(O.productos,45),cols=nb>30?9:nb>16?7:6;
   const extra=(O.jugadores>=1?` Con eso vistes a <b>${O.jugadores} ${O.jugadores===1?'jugador':'jugadores'}</b> de pies a cabeza.`:'')+(O.mas_que>=50?` Más que el <b>${O.mas_que}% de tus compañeros</b>.`:'');
   return `<section class="sec s4 son" data-ink="dark" data-lvl="3"><div><p class="k rv">Este año sumaste</p><p class="disp huge rv d1 pulse" data-count="${O.productos}">0</p><p class="disp rv d1" style="font-size:13cqw">${O.productos===1?'PRODUCTO':'PRODUCTOS'}</p></div>
@@ -984,11 +983,10 @@ function makeDrawer(x,K,PH){
     let dy=rv(.2);y=disp([R.fecha.toUpperCase()],7*U,y+dy,17*U,'#fff')-dy;x.globalAlpha=1;y=k('Ese día también soplan velas en:',y+4,'#fff',.2)+14;
     tiles(y,PAISES.map(([p,f])=>{const n=R.gemelos[p]||0;return {f,p,t:p.toUpperCase(),s:n?`${n} ${n===1?'persona':'personas'}`:'—',on:!!n}}),'reg');
     dy=rv(.9);rich(`<b>${tot} ${tot===1?'persona':'personas'}</b> del grupo cumplen el mismo día que tú${np>1?`, en ${np} países`:''}. Un mismo pastel, ${np>1?'varias banderas':'una misma camiseta'}.`,7*U,BOT-60+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
-  seleccion(){const [vn,tot]=vertOf(),nd=Math.round(tot/10),cols=nd>200?26:nd>100?18:12;x.fillStyle=COL.m;x.fillRect(0,0,390,PH);let y=k('Y no jugaste solo',66,'#fff');
-    let dy=rv(.2);y=disp([count(tot,.2)],7*U,y+12+dy,34*U,'#fff',{pulse:true})-dy;x.globalAlpha=1;y=rich(`colaboradores en ${vn}. <b>Una sola camiseta.</b>`,7*U,y,CW,Math.max(14,4.1*U),'#fff',600)+18;
-    const g=1*U,cw=(CW-(cols-1)*g)/cols,rows=Math.ceil(nd/cols),avail=BOT-80-y,sz=Math.min(cw,(avail-(rows-1)*g)/rows),y0=y+(avail-(rows*(sz+g)))/2;
-    for(let i=0;i<nd;i++){const p=ease((LT-.5-i*Math.min(.012,1.6/nd))/.3);x.globalAlpha=1;x.fillStyle=p>0?(i%7===3?COL.sky:'#fff'):'rgba(255,255,255,.18)';const r=sz/2*(p>0?Math.min(1,.3+p*.7):.3);x.beginPath();x.arc(7*U+(i%cols)*(cw+g)+cw/2,y0+Math.floor(i/cols)*(sz+g)+sz/2,Math.max(.5,r),0,Math.PI*2);x.fill()}
-    dy=rv(.9);rich('Cada punto, 10 compañeros. Y tú, uno de ellos.',7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',600);x.globalAlpha=1},
+  seleccion(){const [vn,tot,T]=vertOf(),PS=vPaises(),fl='';x.fillStyle=COL.m;x.fillRect(0,0,390,PH);let y=k('Y no jugaste solo',66,'#fff');
+    let dy=rv(.2);y=disp([count(tot,.2)],7*U,y+12+dy,34*U,'#fff',{pulse:true})-dy;x.globalAlpha=1;y=rich(`colaboradores en ${vn}${PS.length>1?`, en ${PS.length} países`:''}. <b>Una sola camiseta.</b>`,7*U,y,CW,Math.max(14,4.1*U),'#fff',600)+14;
+    tiles(y,PS.map(([p,f])=>({f,p,t:count(T[p]||0,.5),s:p,on:true,me:p===D.pais})),'sel');
+    if(T[D.pais]){dy=rv(.9);rich(`Tú eres uno de los <b>${fmt(T[D.pais])}</b> de ${vn} en ${D.pais}.`,7*U,BOT-40+dy,CW,Math.max(14,4.1*U),'#fff',600);}x.globalAlpha=1},
 
   cumple(){const Cu=D.cumple,rg=regData(),fecha=Cu?Cu.fecha:D.region.fecha;x.fillStyle=COL.b;x.fillRect(0,0,390,PH);
     for(let i=0;i<30;i++){const sd=Math.sin(i*99.13)*.5+.5,sd2=Math.sin(i*41.7)*.5+.5,dur=3+sd2*3,ph=((LT+sd*5)/dur)%1;x.fillStyle=sd>.5?'#fff':COL.sky;x.save();x.translate(390*Math.abs(Math.sin(i*12.9898)),-PH*.06+ph*PH*1.12);x.rotate(ph*12+i);x.fillRect(-U,-2*U,2*U,4*U);x.restore()}
