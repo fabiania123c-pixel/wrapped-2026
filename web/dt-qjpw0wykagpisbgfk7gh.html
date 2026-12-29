@@ -114,7 +114,14 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .eplay svg{width:45%;height:45%;margin-left:6%}.evid.on .eplay{opacity:0;pointer-events:none}
 /* fichajes */
 .fi{background:var(--d);gap:2cqw}
-.fi .num{font-size:46cqw}
+.fi .num{font-size:30cqw;line-height:.85}
+.vx{display:flex;align-items:flex-end;gap:3cqw}.vx .unit{margin-bottom:2.4cqw}
+.vats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw;flex:1 0 auto;align-content:center}
+@container (max-height:700px){.fi{gap:1.4cqh}.fi .num{font-size:20cqw}.vats{gap:1.6cqw}.vats div{padding:1.2cqw 1cqw;gap:.3cqw}.vats svg{height:8cqh}.vats b{font-size:4.5cqw}}
+.vats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3cqw;padding:2cqw 1cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;opacity:0;transform:scale(.5) translateY(4cqw);transition:opacity .45s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.in .vats div{opacity:1;transform:none}
+.vats svg{height:min(17cqw,11cqh);width:auto;filter:drop-shadow(0 0 2cqw rgba(242,193,78,.35))}
+.vats b{font:900 max(14px,min(5.5cqw,4cqh))/1 "Big Shoulders Display",sans-serif}.vats small{font-size:max(10px,2.6cqw);font-weight:700;opacity:.85;text-align:center;line-height:1.15}
 .shirts{display:grid;grid-template-columns:repeat(27,1fr);gap:.5cqw;margin:auto 0 3cqw}
 .shirts svg{width:100%;opacity:0}.in .shirts svg{animation:drop .45s cubic-bezier(.3,1.4,.5,1) forwards}
 /* generaciones */
@@ -157,10 +164,10 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .in .yrs i{background:var(--sky);color:var(--d)}
 /* gc */
 .gc{background:linear-gradient(170deg,var(--m),var(--d) 80%);gap:2cqw}
-.gc .row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:4cqw;margin:4cqw 0 2cqw}
-.gc .num{color:var(--g);font-size:40cqw}
+.gc .row{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end;gap:4cqw;margin:4cqw 0 2cqw}
+.gc .num{color:var(--g);font-size:26cqw;white-space:nowrap}
 .tower{display:flex;flex-direction:column-reverse;align-items:center}
-.tower svg{width:80%;margin-top:-8cqw;opacity:0}.in .tower svg{animation:drop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+.tower svg{width:90%;margin-top:-4.6cqw;opacity:0}.in .tower svg{animation:drop .5s cubic-bezier(.3,1.3,.5,1) forwards}
 /* hinchas */
 .hi{background:var(--b);gap:3cqw}
 .big2{display:grid;gap:5cqw;margin:auto 0}
@@ -224,12 +231,12 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 </section>
 
 <section class="sec fi" data-ink="light" data-lvl="2">
-<p class="kk rv">Este año le diste trabajo a</p>
-<p class="num rv d1 pulse" data-count="243">0</p>
-<p class="unit rv d1">FAMILIAS</p>
-<p class="sx rv d2">Casi 5 fichajes por semana. Detrás de cada uno, una familia que empezó el año con trabajo.</p>
-<div class="shirts" id="shirts" aria-hidden="true"></div>
-<p class="ft rv d4">Fichajes 2026 del equipo administrativo · Ecuador 164 · Perú 45 · Bolivia 18 · Chile 16</p>
+<div><p class="kk rv">Este año le diste trabajo a</p><p class="hl rv d1" style="font-size:13cqw;white-space:nowrap">5.567 FAMILIAS</p></div>
+<p class="sx rv d2" style="margin:0">Todos los jugadores del Mundial 2026 juntos eran 1.248…</p>
+<div class="vats" id="vats" aria-hidden="true"></div>
+<div class="vx"><p class="num rv pulse" data-count="4" data-delay="2.9" style="transition-delay:2.8s">0</p><p class="unit rv" style="transition-delay:3s">MUNDIALES</p></div>
+<p class="sx rv" style="margin:0;transition-delay:3.4s">Tu plantel es más grande que 4 Mundiales enteros. Y detrás de cada camiseta hay una familia que hoy está tranquila <b>porque alguien en casa juega en tu equipo.</b></p>
+<p class="ft rv d4">Mundial 2026: 48 selecciones × 26 convocados = 1.248 jugadores · 5.567 colaboradores a noviembre 2026</p>
 </section>
 
 <section class="sec ge" data-ink="dark" data-lvl="3">
@@ -274,10 +281,10 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 </section>
 
 <section class="sec gc" data-ink="light" data-lvl="3">
-<p class="kk rv">Una cultura que se reconoce</p>
-<div class="row"><div><p class="num rv d1 pulse" data-count="504">0</p><p class="unit rv d1">GAME CHANGERS</p></div><div class="tower" id="tower" aria-hidden="true"></div></div>
-<p class="sx rv d2">504 veces un compañero le dijo a otro: <b>gracias, crack</b>. 180 personas reconocidas por su trabajo en equipo. Esa cultura se contagia desde arriba.</p>
-<p class="ft rv d4">Game Changers 2026 · Ecuador</p>
+<p class="kk rv">Una cultura que se reconoce en todo el grupo</p>
+<div class="row"><div><p class="num rv d1 pulse" data-count="2547">0</p><p class="unit rv d1">GAME CHANGERS</p></div><div class="tower" id="tower" aria-hidden="true"></div></div>
+<p class="sx rv d2">2.547 veces, en todo el grupo, un compañero le dijo a otro: <b>gracias, crack</b>. Esa cultura se contagia desde arriba.</p>
+<p class="ft rv d4">Game Changers 2026 · todas las empresas y marcas del grupo</p>
 </section>
 
 <section class="sec hi" data-ink="light" data-lvl="4">
@@ -359,7 +366,8 @@ document.getElementById('mq').innerHTML=[row('TEMPORADA','o'),row('2026','f'),ro
 const cr=document.getElementById('crowd');const CC=[['ec',671],['pe',282],['cl',141],['bo',20]].flatMap(([c,n])=>Array(n).fill(c));cr.innerHTML=CC.map(c=>`<b data-c="${c}"></b>`).join('');const cEls=[...cr.children];let ct=null;
 function lightCrowd(){cancelAnimationFrame(ct);cEls.forEach(b=>b.className='');if(reduce){cEls.forEach(b=>b.className='lit '+b.dataset.c);return}let k=0;const st=()=>{for(let j=0;j<22&&k<cEls.length;j++,k++)cEls[k].className='lit '+cEls[k].dataset.c;if(k<cEls.length)ct=requestAnimationFrame(st)};setTimeout(()=>ct=requestAnimationFrame(st),900)}
 const shirt='M38 8 L48 4 Q60 12 72 4 L82 8 L108 24 L98 48 L86 42 L86 116 L34 116 L34 42 L22 48 L12 24 Z';
-document.getElementById('shirts').innerHTML=Array.from({length:243},(_,k)=>`<svg viewBox="0 0 120 120" style="animation-delay:${.8+k*.008}s"><path d="${shirt}" fill="${k%5?'#8cc0ff':'#ffffff'}"/></svg>`).join('');
+{const cup='<svg viewBox="0 0 60 80"><path d="M14 6h32v14c0 11-7 19-16 19S14 31 14 20Z" fill="currentColor"/><path d="M14 10H6v6c0 8 5 13 11 14M46 10h8v6c0 8-5 13-11 14" stroke="currentColor" stroke-width="3.6" fill="none"/><path d="M20 10c0 10 3 17 8 21" stroke="#fff" stroke-width="2.4" fill="none" opacity=".45"/><rect x="26" y="39" width="8" height="12" fill="currentColor"/><path d="M19 51h22l3 10H16Z" fill="currentColor"/><rect x="12" y="61" width="36" height="10" rx="2" fill="currentColor" opacity=".8"/><rect x="18" y="64" width="24" height="3" rx="1" fill="#0b2556" opacity=".35"/></svg>';
+ document.getElementById('vats').innerHTML=Array.from({length:4},(_,k)=>`<div style="transition-delay:${(1+k*.42).toFixed(2)}s;color:#f2c14e">${cup}<b>×${k+1}</b><small>1.248 jugadores</small></div>`).join('')}
 const jer=(c,s)=>`<svg viewBox="0 0 120 120"><path d="${shirt}" fill="${c}"/><path d="M48 4 Q60 12 72 4" stroke="#fff" stroke-width="5" fill="none"/></svg>`;
 const VT=[['Marathon',3732,'#1b5fb0',50,23,'en 4 países'],['Equinox',1530,'#e8641f',26,75,'en 4 países'],['Medeport',305,'#111111',74,75,'en Ecuador']],vmx=3732;
 document.getElementById('pitch').insertAdjacentHTML('beforeend',VT.map(([n,h,c,x,y,w],k)=>{const s=(.62+.38*Math.sqrt(h/vmx)).toFixed(2);return `<div class="ply${k?'':' top'}" style="--k:${s};transition-delay:${.4+k*.5}s">${jer(c,s)}<b data-count="${h}">0</b><span>${n}</span><small>${w}</small></div>`}).join(''));
@@ -371,7 +379,7 @@ document.getElementById('yrs').innerHTML=Array.from({length:10},(_,k)=>`<i style
 const coin=t=>`<svg viewBox="0 0 100 40"><ellipse cx="50" cy="24" rx="46" ry="13" fill="#b9791a"/><rect x="4" y="16" width="92" height="8" fill="#b9791a"/><ellipse cx="50" cy="16" rx="46" ry="13" fill="#ffc233"/><ellipse cx="50" cy="16" rx="34" ry="9" fill="none" stroke="#e09a1f" stroke-width="3"/>${t?'<text x="50" y="21" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="15" fill="#8a5a10">GC</text>':''}</svg>`;
 const tw=document.getElementById('tower');tw.innerHTML=Array.from({length:9},(_,k)=>coin(k===8)).join('');[...tw.children].forEach((c,k)=>c.style.animationDelay=(.5+k*.13)+'s');
 const nine=document.getElementById('nine');const KEY=[1,2,5];nine.innerHTML=Array.from({length:9},(_,k)=>`<i class="${KEY.includes(k)?'key':''}" style="transition-delay:${KEY.includes(k)?(.9+KEY.indexOf(k)*.45):0}s"></i>`).join('');
-const SB=[['5.567','jugadores en el plantel'],['243','fichajes'],['88.275','horas de formación'],['504','Game Changers'],['20.116','compras del equipo'],['147','talentos en la L']];
+const SB=[['5.567','jugadores en el plantel'],['4','Mundiales de jugadores'],['88.275','horas de formación'],['2.547','Game Changers en el grupo'],['20.116','compras del equipo'],['147','talentos en la L']];
 document.getElementById('sb').innerHTML=SB.map(([v,l],k)=>`<div style="transition-delay:${.4+k*.2}s"><b>${v}</b><span>${l}</span></div>`).join('');
 let gDone=false;
 async function gracias(){
