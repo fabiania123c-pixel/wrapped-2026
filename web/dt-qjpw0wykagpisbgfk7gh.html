@@ -103,6 +103,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .in .ply{transform:translate(-50%,-50%);opacity:1}
 .ply svg{filter:drop-shadow(0 1.4cqw 0 rgba(0,0,0,.25))}
 .ply b{font:900 9cqw/1 "Big Shoulders Display",sans-serif}
+.ply small{font-weight:600;font-size:max(10px,2.7cqw);opacity:.85;max-width:40cqw;line-height:1.2}
 .ply span{font-weight:800;font-size:max(12px,3.4cqw);background:#fff;color:#0d5a2f;border-radius:99px;padding:.6cqw 2.6cqw}
 /* fichajes */
 .fi{background:var(--d);gap:2cqw}
@@ -178,6 +179,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .sb b{display:block;font:900 12cqw/1 "Big Shoulders Display",sans-serif;color:var(--g)}
 .sb span{font-weight:600;font-size:max(12px,3.3cqw);opacity:.85}
 @container (max-height:700px){.team{gap:1.8cqw;margin:2cqw 0 2cqw}.ge .hl{font-size:9cqw}.ge .kk{margin-bottom:.5cqw}.gr .ppl svg{width:2.9cqw;height:4.3cqw}.ge .close{font-size:7cqw}.steps{margin-top:2cqw}.le .close{margin-top:2cqw}}
+@container (max-height:700px){.ply svg{width:auto!important;height:15cqw!important}.ply:first-child svg{height:17cqw!important}.ply b{font-size:7.5cqw}.plaque{padding:4cqw 5cqw}.plaque b{font-size:24cqw;margin:1cqw 0}.plaque .b2{font-size:13cqw}.plaque hr{margin:2.4cqw 0}}
 /* gracias / 2027 */
 .gx{background:var(--d);justify-content:space-between;align-items:center;text-align:center;padding-bottom:7cqh}
 .gx canvas{width:100%;flex:1;display:block}
@@ -198,16 +200,16 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 
 <section class="sec pl" data-ink="dark" data-lvl="1">
 <p class="kk rv">Tu plantel 2026</p>
-<p class="num rv d1 pulse" data-count="5560">0</p>
+<p class="num rv d1 pulse" data-count="5567">0</p>
 <p class="unit rv d1" style="color:var(--d)">COLABORADORES</p>
 <p class="sx rv d2">Cuatro países. Una sola camiseta. Y todos juegan en tu equipo.</p>
 <div class="crowd" id="crowd" aria-hidden="true"></div>
-<div class="leg2 rv d3"><span><i style="background:var(--m)"></i>Ecuador 3.354</span><span><i style="background:#d91023"></i>Perú 1.408</span><span><i style="background:#0b2556"></i>Chile 703</span><span><i style="background:#1f9d55"></i>Bolivia 95</span></div>
+<div class="leg2 rv d3"><span><i style="background:var(--m)"></i>Ecuador 3.354</span><span><i style="background:#d91023"></i>Perú 1.408</span><span><i style="background:#0b2556"></i>Chile 703</span><span><i style="background:#1f9d55"></i>Bolivia 102</span></div>
 <p class="ft rv d4">Cada punto = 5 colaboradores · cierre de noviembre 2026</p>
 </section>
 
 <section class="sec ot" data-ink="light" data-lvl="2">
-<div><p class="kk rv">Tu once titular</p><p class="hl rv d1" style="font-size:12cqw">4 VERTICALES, UN SOLO EQUIPO</p></div>
+<div><p class="kk rv">Tu once titular</p><p class="hl rv d1" style="font-size:12cqw">3 VERTICALES, UN SOLO EQUIPO</p></div>
 <div class="pitch" id="pitch"><i class="bx t"></i><i class="bx b"></i></div>
 <p class="sx rv d4" style="margin:0">Cada una con su estilo. Todas con la misma camiseta.</p>
 <p class="ft rv d4" style="margin-top:1cqw">Colaboradores por vertical · cierre de noviembre 2026</p>
@@ -307,14 +309,14 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 <div class="lights"></div>
 <div><p class="kk rv">El que arma el equipo</p><p class="hl rv d1" style="font-size:14cqw">ESTA ES TUYA, DT.</p></div>
 <div class="kitbox" id="kitbox" aria-label="Camiseta 3D de Andrés"></div>
-<p class="why rv d2">Cuatro rayas: las cuatro verticales. Arrástrala para girarla.</p>
+<p class="why rv d2">Tres rayas: las tres verticales. Arrástrala para girarla.</p>
 <div class="acts rv d3"><button class="btn" id="again" type="button">Ver de nuevo</button><button class="btn pri" id="share" type="button">Guardar mi camiseta</button></div>
 </section>
 
 <section class="sec gx" data-ink="light" data-lvl="5">
 <p class="kk rv">Y un último mensaje</p>
 <canvas id="gcv" aria-label="Puntos que forman la palabra GRACIAS"></canvas>
-<p class="sub rv d3" style="font-weight:600">De parte de tus 5.560 jugadores.</p>
+<p class="sub rv d3" style="font-weight:600">De parte de tus 5.567 jugadores.</p>
 </section>
 
 <section class="sec fin" data-ink="light" data-lvl="2">
@@ -339,14 +341,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 const row=(t,c)=>`<div class="${c}">${`<span>${t}</span>`.repeat(4)}</div>`;
-document.getElementById('mq').innerHTML=[row('TEMPORADA','o'),row('2026','f'),row('ANDRÉS','dk'),row('DT','o'),row('MARATHON','f'),row('5.560 JUGADORES','dk'),row('SEGUNDA TEMPORADA','o')].join('');
-const cr=document.getElementById('crowd');const CC=[['ec',671],['pe',282],['cl',141],['bo',19]].flatMap(([c,n])=>Array(n).fill(c));cr.innerHTML=CC.map(c=>`<b data-c="${c}"></b>`).join('');const cEls=[...cr.children];let ct=null;
+document.getElementById('mq').innerHTML=[row('TEMPORADA','o'),row('2026','f'),row('ANDRÉS','dk'),row('DT','o'),row('MARATHON','f'),row('5.567 JUGADORES','dk'),row('SEGUNDA TEMPORADA','o')].join('');
+const cr=document.getElementById('crowd');const CC=[['ec',671],['pe',282],['cl',141],['bo',20]].flatMap(([c,n])=>Array(n).fill(c));cr.innerHTML=CC.map(c=>`<b data-c="${c}"></b>`).join('');const cEls=[...cr.children];let ct=null;
 function lightCrowd(){cancelAnimationFrame(ct);cEls.forEach(b=>b.className='');if(reduce){cEls.forEach(b=>b.className='lit '+b.dataset.c);return}let k=0;const st=()=>{for(let j=0;j<22&&k<cEls.length;j++,k++)cEls[k].className='lit '+cEls[k].dataset.c;if(k<cEls.length)ct=requestAnimationFrame(st)};setTimeout(()=>ct=requestAnimationFrame(st),900)}
 const shirt='M38 8 L48 4 Q60 12 72 4 L82 8 L108 24 L98 48 L86 42 L86 116 L34 116 L34 42 L22 48 L12 24 Z';
 document.getElementById('shirts').innerHTML=Array.from({length:243},(_,k)=>`<svg viewBox="0 0 120 120" style="animation-delay:${.8+k*.008}s"><path d="${shirt}" fill="${k%5?'#8cc0ff':'#ffffff'}"/></svg>`).join('');
-const jer=(c,s)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}"><path d="${shirt}" fill="${c}"/><path d="M48 4 Q60 12 72 4" stroke="#fff" stroke-width="5" fill="none"/></svg>`;
-const VT=[['Marathon',2812,'#1b5fb0',50,21],['Equinox',1486,'#e8641f',23,51],['Fibran',957,'#ffffff',77,51],['Medeport',305,'#111111',50,80]],vmx=2812;
-document.getElementById('pitch').insertAdjacentHTML('beforeend',VT.map(([n,h,c,x,y],k)=>{const s=Math.round(46+56*Math.sqrt(h/vmx));return `<div class="ply" style="left:${x}%;top:${y}%;transition-delay:${.4+k*.45}s">${jer(c,s)}<b data-count="${h}">0</b><span>${n}</span></div>`}).join(''));
+const jer=(c,s)=>`<svg viewBox="0 0 120 120" style="width:${s}cqw;height:${s}cqw"><path d="${shirt}" fill="${c}"/><path d="M48 4 Q60 12 72 4" stroke="#fff" stroke-width="5" fill="none"/></svg>`;
+const VT=[['Marathon',3732,'#1b5fb0',50,23,'Ecuador · Perú · Chile · Bolivia'],['Equinox',1530,'#e8641f',26,75,'Ecuador · Perú · Chile · Bolivia'],['Medeport',305,'#111111',74,75,'Ecuador']],vmx=3732;
+document.getElementById('pitch').insertAdjacentHTML('beforeend',VT.map(([n,h,c,x,y,w],k)=>{const s=Math.round(13+11*Math.sqrt(h/vmx));return `<div class="ply" style="left:${x}%;top:${y}%;transition-delay:${.4+k*.5}s">${jer(c,s)}<b data-count="${h}">0</b><span>${n}</span><small>${w}</small></div>`}).join(''));
 const person=c=>`<svg viewBox="0 0 10 15"><circle cx="5" cy="3.2" r="3" fill="${c}"/><path d="M0 15 Q0 7 5 7 Q10 7 10 15Z" fill="${c}"/></svg>`;
 const GEN=[['1946–64','Baby Boomers',16,'#8cc0ff'],['1965–80','Gen X',204,'#2f7be0'],['1981–96','Millennials',554,'#0b2556'],['1997–08','Gen Z',358,'#1b5fb0']];
 document.getElementById('team').innerHTML=GEN.map(([y,n,v,c],k)=>`<div class="gr" style="transition-delay:${.6+k*.75}s"><p class="yr">${y}<small>${n}</small></p><div class="ppl">${Array.from({length:Math.max(1,Math.round(v/20))},()=>person(c)).join('')}</div><b data-count="${v}" data-delay="${.6+k*.75}">0</b></div>`).join('');
@@ -355,7 +357,7 @@ document.getElementById('yrs').innerHTML=Array.from({length:10},(_,k)=>`<i style
 const coin=t=>`<svg viewBox="0 0 100 40"><ellipse cx="50" cy="24" rx="46" ry="13" fill="#b9791a"/><rect x="4" y="16" width="92" height="8" fill="#b9791a"/><ellipse cx="50" cy="16" rx="46" ry="13" fill="#ffc233"/><ellipse cx="50" cy="16" rx="34" ry="9" fill="none" stroke="#e09a1f" stroke-width="3"/>${t?'<text x="50" y="21" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="15" fill="#8a5a10">GC</text>':''}</svg>`;
 const tw=document.getElementById('tower');tw.innerHTML=Array.from({length:9},(_,k)=>coin(k===8)).join('');[...tw.children].forEach((c,k)=>c.style.animationDelay=(.5+k*.13)+'s');
 const nine=document.getElementById('nine');const KEY=[1,2,5];nine.innerHTML=Array.from({length:9},(_,k)=>`<i class="${KEY.includes(k)?'key':''}" style="transition-delay:${KEY.includes(k)?(.9+KEY.indexOf(k)*.45):0}s"></i>`).join('');
-const SB=[['5.560','jugadores en el plantel'],['243','fichajes'],['88.275','horas de formación'],['504','Game Changers'],['20.116','compras del equipo'],['147','talentos en la L']];
+const SB=[['5.567','jugadores en el plantel'],['243','fichajes'],['88.275','horas de formación'],['504','Game Changers'],['20.116','compras del equipo'],['147','talentos en la L']];
 document.getElementById('sb').innerHTML=SB.map(([v,l],k)=>`<div style="transition-delay:${.4+k*.2}s"><b>${v}</b><span>${l}</span></div>`).join('');
 let gDone=false;
 async function gracias(){
@@ -431,7 +433,7 @@ document.getElementById('again').onclick=()=>{secs[0].scrollIntoView({behavior:'
 
 
 /* ---------- jersey ---------- */
-const NAME='ANDRÉS',NUM='DT',STRIPES=4;
+const NAME='ANDRÉS',NUM='DT',STRIPES=3;
 const P=[[95,20],[122,8],[150,30],[178,8],[205,20],[272,62],[246,124],[214,108],[214,304],[86,304],[86,108],[54,124],[28,62]];
 function face(back){
   const c=document.createElement('canvas');c.width=600;c.height=640;const x=c.getContext('2d');x.scale(2,2);
@@ -491,7 +493,7 @@ function shareImg(noLogo){
   x.fillStyle='#fff';x.textAlign='center';x.font='900 104px "Big Shoulders Display", Impact';x.fillText('TEMPORADA 2026',540,330);
   const src=kit&&kit.R?kit.R.domElement:face(true);
   try{const s=Math.min(820/src.width,820/src.height);x.drawImage(src,540-src.width*s/2,380,src.width*s,src.height*s)}catch(_){}
-  const st=[['5.560','jugadores'],['4','países'],['88.275 h','de formación'],['147','talentos en la L']];
+  const st=[['5.567','jugadores'],['3','verticales'],['88.275 h','de formación'],['147','talentos en la L']];
   st.forEach(([v,l],k)=>{const cx=k%2?780:300,cy=1360+Math.floor(k/2)*250;x.fillStyle='#fff';x.font='900 '+(v.length>6?84:120)+'px "Big Shoulders Display", Impact';x.fillText(v,cx,cy);x.font='600 38px Inter, sans-serif';x.fillStyle='rgba(255,255,255,.85)';x.fillText(l,cx,cy+56)});
   x.font='800 36px Inter, sans-serif';x.fillStyle='#fff';x.fillText('#TuTemporadaMarathon',540,1850);
   try{return c.toDataURL('image/png')}catch(_){return noLogo?'':shareImg(true)}
