@@ -112,6 +112,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .evid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .eplay{position:absolute;left:50%;bottom:6cqw;width:16cqw;height:16cqw;margin-left:-8cqw;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--m);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2cqw rgba(255,255,255,.25);transition:opacity .3s}
 .eplay svg{width:45%;height:45%;margin-left:6%}.evid.on .eplay{opacity:0;pointer-events:none}
+.lt{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;padding:2.2cqw 3cqw;border-radius:2.4cqw;background:rgba(8,20,48,.78);backdrop-filter:blur(4px);border-left:1.2cqw solid var(--g,#f2c14e);opacity:0;transform:translateY(3cqw);transition:opacity .35s,transform .35s;pointer-events:none;z-index:2}
+.lt.on{opacity:1;transform:none}.lt b{display:block;font:900 max(15px,5cqw)/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em}.lt span{display:block;font-size:max(11px,3cqw);font-weight:600;opacity:.9;margin-top:.6cqw;line-height:1.25}
 /* fichajes */
 .fi{background:var(--d);gap:2cqw}
 .fi .num{font-size:30cqw;line-height:.85}
@@ -330,8 +332,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 
 <section class="sec eq" data-ink="light" data-lvl="2">
 <div><p class="kk rv">Antes del pitazo final</p><p class="hl rv d1">TU EQUIPO TIENE ALGO QUE DECIRTE</p></div>
-<div class="evid rv d2"><video id="eqv" src="dt-equipo.mp4" poster="dt-equipo.jpg" playsinline preload="metadata"></video><button class="eplay" id="eplay" type="button" aria-label="Ver mensaje"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></button></div>
-<p class="ft rv d3" style="margin-top:0">Desde las oficinas, la bodega y las tiendas.</p>
+<div class="evid rv d2"><video id="eqv" src="dt-equipo.mp4" poster="dt-equipo.jpg" playsinline preload="metadata"></video><div class="lt" id="eqlt"><b></b><span></span></div><button class="eplay" id="eplay" type="button" aria-label="Ver mensaje"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></button></div>
+<p class="ft rv d3" style="margin-top:0">Desde Perú, Chile, Ecuador y Bolivia.</p>
 </section>
 
 <section class="sec gx" data-ink="light" data-lvl="5">
@@ -529,7 +531,10 @@ secs[0].classList.add('in');
  v.onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause()};
  v.onplay=()=>{bx.classList.add('on');v.controls=true;if(audio&&!audio.el.paused){was=true;audio.el.pause()}try{audio&&audio.level(0)}catch(_){}};
  const back=()=>{bx.classList.remove('on');if(was&&audio&&!muted){audio.el.play().catch(()=>{})}was=false};
- v.onpause=back;v.onended=()=>{v.currentTime=0;back()};
+ v.onpause=back;
+ const LT=[[0,2.43,'Ursula Valdez','Gerente de Operaciones · Perú'],[2.43,4.8,'María Paz Rojas','Tienda Nike Costanera Center · Chile'],[4.8,7.33,'Fabricio Ramírez','Jefe de Tienda Marathon Scala · Ecuador'],[7.33,99,'Christian Martínez','Supervisor de Retail Marathon · Bolivia']],lt=document.getElementById('eqlt');let cur=-1;
+ v.addEventListener('timeupdate',()=>{const t=v.currentTime,i=LT.findIndex(x=>t>=x[0]&&t<x[1]);if(i!==cur){cur=i;lt.classList.remove('on');if(i>=0){setTimeout(()=>{if(cur!==i)return;lt.children[0].textContent=LT[i][2];lt.children[1].textContent=LT[i][3];lt.classList.add('on')},180)}}});
+ v.addEventListener('ended',()=>{cur=-1;lt.classList.remove('on')});v.onended=()=>{v.currentTime=0;back()};
  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:.3}).observe(bx)}
 }
 </script>
