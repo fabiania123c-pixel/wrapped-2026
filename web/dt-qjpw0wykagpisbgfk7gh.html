@@ -116,7 +116,13 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 .lt.on{opacity:1;transform:none}.lt b{display:block;font:900 max(15px,5cqw)/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em}.lt span{display:block;font-size:max(11px,3cqw);font-weight:600;opacity:.9;margin-top:.6cqw;line-height:1.25}
 /* fichajes */
 .fi{background:var(--d);gap:2cqw}
-.fi .num{font-size:30cqw;line-height:.85}
+.fi .num{font-size:19cqw;line-height:.85}.fi .vx .unit{font-size:9cqw}
+.stad{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.stad svg{width:100%;height:100%;max-height:100%}
+.stad .seat{fill:rgba(255,255,255,.1);transition:fill .25s}
+.in .stad .seat{fill:var(--sc)}
+.lleno{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);opacity:0;font:900 max(20px,9cqw)/1 "Big Shoulders Display",sans-serif;color:#0b2556;background:#f2c14e;padding:1.4cqw 3.6cqw;border-radius:2cqw;box-shadow:0 1cqw 4cqw rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.3,1.6,.5,1) 3s,opacity .3s 3s}
+.in .lleno{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
 .vx{display:flex;align-items:flex-end;gap:3cqw}.vx .unit{margin-bottom:2.4cqw}
 .vats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw;flex:1 0 auto;align-content:center}
 @container (max-height:700px){.fi{gap:1.4cqh}.fi .num{font-size:20cqw}.vats{gap:1.6cqw}.vats div{padding:1.2cqw 1cqw;gap:.3cqw}.vats svg{height:8cqh}.vats b{font-size:4.5cqw}}
@@ -233,12 +239,11 @@ body{background:radial-gradient(120% 80% at 50% 0%,#14408a,#040e26 70%);color:#f
 </section>
 
 <section class="sec fi" data-ink="light" data-lvl="2">
-<div><p class="kk rv">Este año le diste trabajo a</p><p class="hl rv d1" style="font-size:13cqw;white-space:nowrap">5.567 FAMILIAS</p></div>
-<p class="sx rv d2" style="margin:0">Todos los jugadores del Mundial 2026 juntos eran 1.248…</p>
-<div class="vats" id="vats" aria-hidden="true"></div>
-<div class="vx"><p class="num rv pulse" data-count="4" data-delay="2.9" style="transition-delay:2.8s">0</p><p class="unit rv" style="transition-delay:3s">MUNDIALES</p></div>
-<p class="sx rv" style="margin:0;transition-delay:3.4s">Tu plantel es más grande que 4 Mundiales enteros. Y detrás de cada camiseta hay una familia que hoy está tranquila <b>porque alguien en casa juega en tu equipo.</b></p>
-<p class="ft rv d4">Mundial 2026: 48 selecciones × 26 convocados = 1.248 jugadores · 5.567 colaboradores a noviembre 2026</p>
+<div><p class="kk rv">Este año le diste trabajo a</p><p class="hl rv d1" style="font-size:10cqw;white-space:nowrap">5.567 COLABORADORES</p></div>
+<p class="sx rv d2" style="margin:0">Con sus familias, son cerca de</p>
+<div class="vx"><p class="num rv pulse" data-count="19500" data-delay="1.1" style="transition-delay:1s">0</p><p class="unit rv" style="transition-delay:1.2s">PERSONAS</p></div>
+<div class="stad rv" style="transition-delay:.9s" aria-hidden="true"><svg id="stad" viewBox="0 0 300 190"></svg><span class="lleno">¡LLENO!</span></div>
+<p class="sx rv" style="margin:0;transition-delay:3.3s">Llenarían el estadio de Aucas: <b>un estadio entero de familias tranquilas porque alguien en casa juega en tu equipo.</b></p>
 </section>
 
 <section class="sec ge" data-ink="dark" data-lvl="3">
@@ -368,10 +373,14 @@ document.getElementById('mq').innerHTML=[row('TEMPORADA','o'),row('2026','f'),ro
 const cr=document.getElementById('crowd');const CC=[['ec',671],['pe',282],['cl',141],['bo',20]].flatMap(([c,n])=>Array(n).fill(c));cr.innerHTML=CC.map(c=>`<b data-c="${c}"></b>`).join('');const cEls=[...cr.children];let ct=null;
 function lightCrowd(){cancelAnimationFrame(ct);cEls.forEach(b=>b.className='');if(reduce){cEls.forEach(b=>b.className='lit '+b.dataset.c);return}let k=0;const st=()=>{for(let j=0;j<22&&k<cEls.length;j++,k++)cEls[k].className='lit '+cEls[k].dataset.c;if(k<cEls.length)ct=requestAnimationFrame(st)};setTimeout(()=>ct=requestAnimationFrame(st),900)}
 const shirt='M38 8 L48 4 Q60 12 72 4 L82 8 L108 24 L98 48 L86 42 L86 116 L34 116 L34 42 L22 48 L12 24 Z';
-{const cup='<svg viewBox="0 0 60 80"><path d="M14 6h32v14c0 11-7 19-16 19S14 31 14 20Z" fill="currentColor"/><path d="M14 10H6v6c0 8 5 13 11 14M46 10h8v6c0 8-5 13-11 14" stroke="currentColor" stroke-width="3.6" fill="none"/><path d="M20 10c0 10 3 17 8 21" stroke="#fff" stroke-width="2.4" fill="none" opacity=".45"/><rect x="26" y="39" width="8" height="12" fill="currentColor"/><path d="M19 51h22l3 10H16Z" fill="currentColor"/><rect x="12" y="61" width="36" height="10" rx="2" fill="currentColor" opacity=".8"/><rect x="18" y="64" width="24" height="3" rx="1" fill="#0b2556" opacity=".35"/></svg>';
- document.getElementById('vats').innerHTML=Array.from({length:4},(_,k)=>`<div style="transition-delay:${(1+k*.42).toFixed(2)}s;color:#f2c14e">${cup}<b>×${k+1}</b><small>1.248 jugadores</small></div>`).join('')}
+{let h='<rect x="92" y="58" width="116" height="74" rx="3" fill="#2f8a4a"/><rect x="92" y="58" width="116" height="74" rx="3" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><line x1="150" y1="58" x2="150" y2="132" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><circle cx="150" cy="95" r="11" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><rect x="92" y="78" width="14" height="34" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><rect x="194" y="78" width="14" height="34" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>';
+ const C=['#ffffff','#8cc0ff','#f2c14e','#ffffff','#5aa9ff'];let all=[];
+ for(let r=0;r<6;r++){const A=80+r*11,B=50+r*8.4,n=Math.round(46+r*8);for(let i=0;i<n;i++){const t=i/n*2*Math.PI;all.push([150+A*Math.cos(t),95+B*Math.sin(t),r,t])}}
+ all.sort((p,q)=>((p[3]+Math.PI/2)%(2*Math.PI))-((q[3]+Math.PI/2)%(2*Math.PI))||p[2]-q[2]);
+ all.forEach((d,k)=>{h+=`<circle class="seat" cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="2.6" style="--sc:${C[(k*7)%5]};transition-delay:${(1.1+k/all.length*1.8).toFixed(2)}s"/>`});
+ document.getElementById('stad').innerHTML=h}
 const jer=(c,s)=>`<svg viewBox="0 0 120 120"><path d="${shirt}" fill="${c}"/><path d="M48 4 Q60 12 72 4" stroke="#fff" stroke-width="5" fill="none"/></svg>`;
-const VT=[['Marathon',3732,'#1b5fb0',50,23,'en 4 países'],['Equinox',1530,'#e8641f',26,75,'en 4 países'],['Medeport',305,'#111111',74,75,'en Ecuador']],vmx=3732;
+const VT=[['Marathon',3732,'#1b5fb0',50,23,'en 4 países'],['Equinox',1530,'#e8641f',26,75,'en 4 países'],['Brands',305,'#111111',74,75,'en Ecuador']],vmx=3732;
 document.getElementById('pitch').insertAdjacentHTML('beforeend',VT.map(([n,h,c,x,y,w],k)=>{const s=(.62+.38*Math.sqrt(h/vmx)).toFixed(2);return `<div class="ply${k?'':' top'}" style="--k:${s};transition-delay:${.4+k*.5}s">${jer(c,s)}<b data-count="${h}">0</b><span>${n}</span><small>${w}</small></div>`}).join(''));
 const person=c=>`<svg viewBox="0 0 10 15"><circle cx="5" cy="3.2" r="3" fill="${c}"/><path d="M0 15 Q0 7 5 7 Q10 7 10 15Z" fill="${c}"/></svg>`;
 const GEN=[['1946–64','Baby Boomers',16,'#8cc0ff'],['1965–80','Gen X',204,'#2f7be0'],['1981–96','Millennials',554,'#0b2556'],['1997–08','Gen Z',358,'#1b5fb0']];
@@ -381,7 +390,7 @@ document.getElementById('yrs').innerHTML=Array.from({length:10},(_,k)=>`<i style
 const coin=t=>`<svg viewBox="0 0 100 40"><ellipse cx="50" cy="24" rx="46" ry="13" fill="#b9791a"/><rect x="4" y="16" width="92" height="8" fill="#b9791a"/><ellipse cx="50" cy="16" rx="46" ry="13" fill="#ffc233"/><ellipse cx="50" cy="16" rx="34" ry="9" fill="none" stroke="#e09a1f" stroke-width="3"/>${t?'<text x="50" y="21" text-anchor="middle" font-family="Big Shoulders Display,Impact" font-weight="900" font-size="15" fill="#8a5a10">GC</text>':''}</svg>`;
 const tw=document.getElementById('tower');tw.innerHTML=Array.from({length:9},(_,k)=>coin(k===8)).join('');[...tw.children].forEach((c,k)=>c.style.animationDelay=(.5+k*.13)+'s');
 const nine=document.getElementById('nine');const KEY=[1,2,5];nine.innerHTML=Array.from({length:9},(_,k)=>`<i class="${KEY.includes(k)?'key':''}" style="transition-delay:${KEY.includes(k)?(.9+KEY.indexOf(k)*.45):0}s"></i>`).join('');
-const SB=[['5.567','jugadores en el plantel'],['4','Mundiales de jugadores'],['88.275','horas de formación'],['2.547','Game Changers en el grupo'],['20.116','compras del equipo'],['147','talentos en la L']];
+const SB=[['5.567','jugadores en el plantel'],['19.500','personas con sus familias'],['88.275','horas de formación'],['2.547','Game Changers en el grupo'],['20.116','compras del equipo'],['147','talentos en la L']];
 document.getElementById('sb').innerHTML=SB.map(([v,l],k)=>`<div style="transition-delay:${.4+k*.2}s"><b>${v}</b><span>${l}</span></div>`).join('');
 let gDone=false;
 async function gracias(){
